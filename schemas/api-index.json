@@ -8,19 +8,27 @@
       "actions": [
         {
           "action": "CreateTopic",
-          "url": "https://cloud.tencent.com/api/614/56456"
+          "name": "创建主题",
+          "purpose": "创建日志或指标主题",
+          "url": "https://cloud.tencent.com/document/api/614/56456"
         },
         {
           "action": "ModifyTopic",
-          "url": "https://cloud.tencent.com/api/614/56453"
+          "name": "修改主题",
+          "purpose": "修改日志或指标主题",
+          "url": "https://cloud.tencent.com/document/api/614/56453"
         },
         {
           "action": "DeleteTopic",
-          "url": "https://cloud.tencent.com/api/614/56455"
+          "name": "删除主题",
+          "purpose": "删除日志或指标主题",
+          "url": "https://cloud.tencent.com/document/api/614/56455"
         },
         {
           "action": "DescribeTopics",
-          "url": "https://cloud.tencent.com/api/614/56454"
+          "name": "获取主题列表",
+          "purpose": "获取日志或指标主题列表",
+          "url": "https://cloud.tencent.com/document/api/614/56454"
         }
       ]
     },
@@ -30,19 +38,27 @@
       "actions": [
         {
           "action": "CreateLogset",
-          "url": "https://cloud.tencent.com/api/614/58626"
+          "name": "创建日志集",
+          "purpose": "创建日志集",
+          "url": "https://cloud.tencent.com/document/api/614/58626"
         },
         {
           "action": "DeleteLogset",
-          "url": "https://cloud.tencent.com/api/614/58625"
+          "name": "删除日志集",
+          "purpose": "删除日志集",
+          "url": "https://cloud.tencent.com/document/api/614/58625"
         },
         {
           "action": "ModifyLogset",
-          "url": "https://cloud.tencent.com/api/614/58623"
+          "name": "修改日志集",
+          "purpose": "修改日志集信息默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/58623"
         },
         {
           "action": "DescribeLogsets",
-          "url": "https://cloud.tencent.com/api/614/58624"
+          "name": "获取日志集列表",
+          "purpose": "获取日志集信息列表",
+          "url": "https://cloud.tencent.com/document/api/614/58624"
         }
       ]
     },
@@ -52,35 +68,51 @@
       "actions": [
         {
           "action": "CreateIndex",
-          "url": "https://cloud.tencent.com/api/614/56445"
+          "name": "创建索引",
+          "purpose": "创建索引默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/56445"
         },
         {
           "action": "DeleteIndex",
-          "url": "https://cloud.tencent.com/api/614/56444"
+          "name": "删除索引配置",
+          "purpose": "删除日志主题的索引配置",
+          "url": "https://cloud.tencent.com/document/api/614/56444"
         },
         {
           "action": "ModifyIndex",
-          "url": "https://cloud.tencent.com/api/614/56442"
+          "name": "修改索引",
+          "purpose": "修改腾讯云CLS日志主题的索引配置",
+          "url": "https://cloud.tencent.com/document/api/614/56442"
         },
         {
           "action": "DescribeIndex",
-          "url": "https://cloud.tencent.com/api/614/56443"
+          "name": "获取索引配置信息",
+          "purpose": "获取索引配置信息默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/56443"
         },
         {
           "action": "CreateRebuildIndexTask",
-          "url": "https://cloud.tencent.com/api/614/127536"
+          "name": "创建重建索引任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/127536"
         },
         {
           "action": "CancelRebuildIndexTask",
-          "url": "https://cloud.tencent.com/api/614/127537"
+          "name": "取消重建索引任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/127537"
         },
         {
           "action": "EstimateRebuildIndexTask",
-          "url": "https://cloud.tencent.com/api/614/127534"
+          "name": "预估重建索引任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/127534"
         },
         {
           "action": "DescribeRebuildIndexTasks",
-          "url": "https://cloud.tencent.com/api/614/127535"
+          "name": "获取重建索引任务列表",
+          "purpose": "获取索引重建任务列表",
+          "url": "https://cloud.tencent.com/document/api/614/127535"
         }
       ]
     },
@@ -90,23 +122,33 @@
       "actions": [
         {
           "action": "CreateDashboardSubscribe",
-          "url": "https://cloud.tencent.com/api/614/105781"
+          "name": "创建仪表盘订阅",
+          "purpose": "创建仪表盘订阅默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/105781"
         },
         {
           "action": "DeleteDashboardSubscribe",
-          "url": "https://cloud.tencent.com/api/614/105780"
+          "name": "删除仪表盘订阅",
+          "purpose": "删除仪表盘订阅默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/105780"
         },
         {
           "action": "ModifyDashboardSubscribe",
-          "url": "https://cloud.tencent.com/api/614/105778"
+          "name": "修改仪表盘订阅",
+          "purpose": "修改仪表盘订阅默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/105778"
         },
         {
           "action": "DescribeDashboardSubscribes",
-          "url": "https://cloud.tencent.com/api/614/105779"
+          "name": "获取仪表盘订阅列表",
+          "purpose": "获取仪表盘订阅列表",
+          "url": "https://cloud.tencent.com/document/api/614/105779"
         },
         {
           "action": "SearchDashboardSubscribe",
-          "url": "https://cloud.tencent.com/api/614/105777"
+          "name": "预览仪表盘订阅",
+          "purpose": "预览仪表盘订阅默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/105777"
         }
       ]
     },
@@ -116,15 +158,21 @@
       "actions": [
         {
           "action": "DescribePartitions",
-          "url": "https://cloud.tencent.com/api/614/56470"
+          "name": "获取分区列表",
+          "purpose": "获取日志主题分区列表",
+          "url": "https://cloud.tencent.com/document/api/614/56470"
         },
         {
           "action": "SplitPartition",
-          "url": "https://cloud.tencent.com/api/614/56468"
+          "name": "分裂主题分区",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/56468"
         },
         {
           "action": "MergePartition",
-          "url": "https://cloud.tencent.com/api/614/56469"
+          "name": "合并分区",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/56469"
         }
       ]
     },
@@ -134,31 +182,45 @@
       "actions": [
         {
           "action": "CreateMachineGroup",
-          "url": "https://cloud.tencent.com/api/614/56440"
+          "name": "创建机器组",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/56440"
         },
         {
           "action": "DeleteMachineGroup",
-          "url": "https://cloud.tencent.com/api/614/56439"
+          "name": "删除机器组",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/56439"
         },
         {
           "action": "ModifyMachineGroup",
-          "url": "https://cloud.tencent.com/api/614/56436"
+          "name": "修改机器组",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/56436"
         },
         {
           "action": "DescribeMachineGroups",
-          "url": "https://cloud.tencent.com/api/614/56438"
+          "name": "获取机器组列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/56438"
         },
         {
           "action": "DescribeMachines",
-          "url": "https://cloud.tencent.com/api/614/56437"
+          "name": "获取机器状态",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/56437"
         },
         {
           "action": "AddMachineGroupInfo",
-          "url": "https://cloud.tencent.com/api/614/82425"
+          "name": "添加机器组信息",
+          "purpose": "增量添加机器组IP或标签信息",
+          "url": "https://cloud.tencent.com/document/api/614/82425"
         },
         {
           "action": "DeleteMachineGroupInfo",
-          "url": "https://cloud.tencent.com/api/614/82424"
+          "name": "删除机器组信息",
+          "purpose": "删除机器组中的IP或标签信息",
+          "url": "https://cloud.tencent.com/document/api/614/82424"
         }
       ]
     },
@@ -168,7 +230,9 @@
       "actions": [
         {
           "action": "DescribeAgentConfigs",
-          "url": "https://cloud.tencent.com/api/614/134205"
+          "name": "获取采集配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/134205"
         }
       ]
     },
@@ -178,51 +242,75 @@
       "actions": [
         {
           "action": "CreateConfig",
-          "url": "https://cloud.tencent.com/api/614/58620"
+          "name": "创建采集规则配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58620"
         },
         {
           "action": "DeleteConfig",
-          "url": "https://cloud.tencent.com/api/614/58619"
+          "name": "删除采集规则配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58619"
         },
         {
           "action": "ModifyConfig",
-          "url": "https://cloud.tencent.com/api/614/58614"
+          "name": "修改采集规则配置",
+          "purpose": "修改采集规则配置",
+          "url": "https://cloud.tencent.com/document/api/614/58614"
         },
         {
           "action": "DescribeConfigs",
-          "url": "https://cloud.tencent.com/api/614/58616"
+          "name": "获取采集规则配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58616"
         },
         {
           "action": "ApplyConfigToMachineGroup",
-          "url": "https://cloud.tencent.com/api/614/58621"
+          "name": "应用采集配置到指定机器组",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58621"
         },
         {
           "action": "DeleteConfigFromMachineGroup",
-          "url": "https://cloud.tencent.com/api/614/58618"
+          "name": "删除应用到机器组的采集配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58618"
         },
         {
           "action": "DescribeConfigMachineGroups",
-          "url": "https://cloud.tencent.com/api/614/58617"
+          "name": "获取采集规则配置所绑定的机器组",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58617"
         },
         {
           "action": "DescribeMachineGroupConfigs",
-          "url": "https://cloud.tencent.com/api/614/58615"
+          "name": "获取机器组绑定的采集规则配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58615"
         },
         {
           "action": "DeleteConfigExtra",
-          "url": "https://cloud.tencent.com/api/614/71165"
+          "name": "删除特殊采集规则配置",
+          "purpose": "删除自建K8S环境中的特殊采集规则配置",
+          "url": "https://cloud.tencent.com/document/api/614/71165"
         },
         {
           "action": "DescribeConfigExtras",
-          "url": "https://cloud.tencent.com/api/614/71164"
+          "name": "获取特殊采集配置",
+          "purpose": "获取特殊采集配置",
+          "url": "https://cloud.tencent.com/document/api/614/71164"
         },
         {
           "action": "CreateConfigExtra",
-          "url": "https://cloud.tencent.com/api/614/71166"
+          "name": "创建特殊采集配置任务",
+          "purpose": "创建特殊采集配置任务",
+          "url": "https://cloud.tencent.com/document/api/614/71166"
         },
         {
           "action": "ModifyConfigExtra",
-          "url": "https://cloud.tencent.com/api/614/71163"
+          "name": "修改特殊采集配置任务",
+          "purpose": "修改特殊采集配置任务",
+          "url": "https://cloud.tencent.com/document/api/614/71163"
         }
       ]
     },
@@ -232,35 +320,51 @@
       "actions": [
         {
           "action": "SearchLog",
-          "url": "https://cloud.tencent.com/api/614/56447"
+          "name": "检索分析日志",
+          "purpose": "检索分析日志",
+          "url": "https://cloud.tencent.com/document/api/614/56447"
         },
         {
           "action": "DescribeLogHistogram",
-          "url": "https://cloud.tencent.com/api/614/71726"
+          "name": "获取日志数量直方图",
+          "purpose": "构建日志数量直方图默认接口请求频率限制：10000次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/71726"
         },
         {
           "action": "DescribeLogContext",
-          "url": "https://cloud.tencent.com/api/614/56448"
+          "name": "上下文检索",
+          "purpose": "搜索日志上下文附近的内容",
+          "url": "https://cloud.tencent.com/document/api/614/56448"
         },
         {
           "action": "UploadLog",
-          "url": "https://cloud.tencent.com/api/614/59470"
+          "name": "上传日志",
+          "purpose": "将日志数据写入指定日志主题",
+          "url": "https://cloud.tencent.com/document/api/614/59470"
         },
         {
           "action": "CreateExport",
-          "url": "https://cloud.tencent.com/api/614/56451"
+          "name": "创建日志下载任务",
+          "purpose": "创建日志下载任务",
+          "url": "https://cloud.tencent.com/document/api/614/56451"
         },
         {
           "action": "DeleteExport",
-          "url": "https://cloud.tencent.com/api/614/56450"
+          "name": "删除日志下载任务",
+          "purpose": "删除日志下载任务",
+          "url": "https://cloud.tencent.com/document/api/614/56450"
         },
         {
           "action": "DescribeExports",
-          "url": "https://cloud.tencent.com/api/614/56449"
+          "name": "获取日志下载任务列表",
+          "purpose": "获取日志下载任务列表",
+          "url": "https://cloud.tencent.com/document/api/614/56449"
         },
         {
           "action": "GetMetricLabelValues",
-          "url": "https://cloud.tencent.com/api/614/126717"
+          "name": "获取指标标签列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126717"
         }
       ]
     },
@@ -270,47 +374,69 @@
       "actions": [
         {
           "action": "CreateHostMetricConfig",
-          "url": "https://cloud.tencent.com/api/614/126735"
+          "name": "创建主机指标采集配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126735"
         },
         {
           "action": "CreateMetricConfig",
-          "url": "https://cloud.tencent.com/api/614/126734"
+          "name": "创建指标采集配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126734"
         },
         {
           "action": "DeleteHostMetricConfig",
-          "url": "https://cloud.tencent.com/api/614/126733"
+          "name": "删除主机指标采集配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126733"
         },
         {
           "action": "ModifyHostMetricConfig",
-          "url": "https://cloud.tencent.com/api/614/126726"
+          "name": "修改主机指标采集配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126726"
         },
         {
           "action": "DeleteMetricConfig",
-          "url": "https://cloud.tencent.com/api/614/126732"
+          "name": "删除指标采集配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126732"
         },
         {
           "action": "ModifyMetricConfig",
-          "url": "https://cloud.tencent.com/api/614/126725"
+          "name": "修改指标采集配置",
+          "purpose": "修改指标采集配置",
+          "url": "https://cloud.tencent.com/document/api/614/126725"
         },
         {
           "action": "DescribeClusterBaseMetricConfigs",
-          "url": "https://cloud.tencent.com/api/614/126731"
+          "name": "获取集群指标基础监控采集配置",
+          "purpose": "获取指标订阅配置",
+          "url": "https://cloud.tencent.com/document/api/614/126731"
         },
         {
           "action": "DescribeClusterMetricConfigs",
-          "url": "https://cloud.tencent.com/api/614/126730"
+          "name": "获取集群指标采集配置",
+          "purpose": "获取指标订阅配置",
+          "url": "https://cloud.tencent.com/document/api/614/126730"
         },
         {
           "action": "DescribeHostMetricConfigs",
-          "url": "https://cloud.tencent.com/api/614/126729"
+          "name": "获取主机指标采集配置列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126729"
         },
         {
           "action": "DescribeTopicBaseMetricConfigs",
-          "url": "https://cloud.tencent.com/api/614/126728"
+          "name": "获取指标基础监控采集配置",
+          "purpose": "获取指标订阅配置",
+          "url": "https://cloud.tencent.com/document/api/614/126728"
         },
         {
           "action": "DescribeTopicMetricConfigs",
-          "url": "https://cloud.tencent.com/api/614/126727"
+          "name": "获取指标采集配置",
+          "purpose": "获取指标订阅配置",
+          "url": "https://cloud.tencent.com/document/api/614/126727"
         }
       ]
     },
@@ -320,43 +446,63 @@
       "actions": [
         {
           "action": "QueryMetric",
-          "url": "https://cloud.tencent.com/api/614/98729"
+          "name": "指标查询（最新值查询）",
+          "purpose": "查询指定时刻指标的最新值",
+          "url": "https://cloud.tencent.com/document/api/614/98729"
         },
         {
           "action": "QueryRangeMetric",
-          "url": "https://cloud.tencent.com/api/614/98728"
+          "name": "指标查询（范围查询）",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/98728"
         },
         {
           "action": "DeleteRecordingRuleTask",
-          "url": "https://cloud.tencent.com/api/614/131369"
+          "name": "删除预聚合任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/131369"
         },
         {
           "action": "DeleteRecordingRuleYamlTask",
-          "url": "https://cloud.tencent.com/api/614/131368"
+          "name": "删除YAML预聚合任务",
+          "purpose": "删除YAML预聚合任务",
+          "url": "https://cloud.tencent.com/document/api/614/131368"
         },
         {
           "action": "DescribeRecordingRuleTask",
-          "url": "https://cloud.tencent.com/api/614/131367"
+          "name": "获取预聚合任务列表",
+          "purpose": "获取预聚合任务列表默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/131367"
         },
         {
           "action": "DescribeRecordingRuleYamlTask",
-          "url": "https://cloud.tencent.com/api/614/131366"
+          "name": "获取YAML预聚合任务列表",
+          "purpose": "获取yaml预聚合任务列表默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/131366"
         },
         {
           "action": "ModifyRecordingRuleTask",
-          "url": "https://cloud.tencent.com/api/614/131365"
+          "name": "修改预聚合任务",
+          "purpose": "修改定时预聚合任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/131365"
         },
         {
           "action": "CreateRecordingRuleTask",
-          "url": "https://cloud.tencent.com/api/614/131371"
+          "name": "创建预聚合任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/131371"
         },
         {
           "action": "CreateRecordingRuleYamlTask",
-          "url": "https://cloud.tencent.com/api/614/131370"
+          "name": "通过YAML批量创建预聚合任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/131370"
         },
         {
           "action": "ModifyRecordingRuleYamlTask",
-          "url": "https://cloud.tencent.com/api/614/131364"
+          "name": "修改YAML创建预聚合任务",
+          "purpose": "通过YAML文件修改指标预聚合任务",
+          "url": "https://cloud.tencent.com/document/api/614/131364"
         }
       ]
     },
@@ -366,11 +512,15 @@
       "actions": [
         {
           "action": "OpenClsService",
-          "url": "https://cloud.tencent.com/api/614/132611"
+          "name": "开通日志服务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/132611"
         },
         {
           "action": "GetClsService",
-          "url": "https://cloud.tencent.com/api/614/132612"
+          "name": "查询日志服务是否开通",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/132612"
         }
       ]
     },
@@ -380,91 +530,135 @@
       "actions": [
         {
           "action": "CreateAlarm",
-          "url": "https://cloud.tencent.com/api/614/56466"
+          "name": "创建告警策略",
+          "purpose": "配置监控对象、触发条件、告警级别及通知渠道",
+          "url": "https://cloud.tencent.com/document/api/614/56466"
         },
         {
           "action": "ModifyAlarm",
-          "url": "https://cloud.tencent.com/api/614/56459"
+          "name": "修改告警策略",
+          "purpose": "修改告警策略",
+          "url": "https://cloud.tencent.com/document/api/614/56459"
         },
         {
           "action": "DeleteAlarm",
-          "url": "https://cloud.tencent.com/api/614/56464"
+          "name": "删除告警策略",
+          "purpose": "删除告警策略",
+          "url": "https://cloud.tencent.com/document/api/614/56464"
         },
         {
           "action": "DescribeAlarms",
-          "url": "https://cloud.tencent.com/api/614/56461"
+          "name": "获取告警策略列表",
+          "purpose": "获取告警策略列表",
+          "url": "https://cloud.tencent.com/document/api/614/56461"
         },
         {
           "action": "CreateAlarmNotice",
-          "url": "https://cloud.tencent.com/api/614/56465"
+          "name": "创建通知渠道组",
+          "purpose": "创建腾讯云日志服务（CLS）的通知渠道组",
+          "url": "https://cloud.tencent.com/document/api/614/56465"
         },
         {
           "action": "CreateAlarmShield",
-          "url": "https://cloud.tencent.com/api/614/103652"
+          "name": "创建告警屏蔽规则",
+          "purpose": "创建告警屏蔽规则",
+          "url": "https://cloud.tencent.com/document/api/614/103652"
         },
         {
           "action": "DeleteAlarmShield",
-          "url": "https://cloud.tencent.com/api/614/103651"
+          "name": "删除告警屏蔽规则",
+          "purpose": "删除告警屏蔽规则",
+          "url": "https://cloud.tencent.com/document/api/614/103651"
         },
         {
           "action": "ModifyAlarmShield",
-          "url": "https://cloud.tencent.com/api/614/103649"
+          "name": "修改告警屏蔽规则",
+          "purpose": "修改告警屏蔽规则",
+          "url": "https://cloud.tencent.com/document/api/614/103649"
         },
         {
           "action": "CreateNoticeContent",
-          "url": "https://cloud.tencent.com/api/614/111716"
+          "name": "创建通知内容模板",
+          "purpose": "创建通知内容",
+          "url": "https://cloud.tencent.com/document/api/614/111716"
         },
         {
           "action": "CreateWebCallback",
-          "url": "https://cloud.tencent.com/api/614/115231"
+          "name": "创建告警渠道回调配置",
+          "purpose": "创建告警渠道回调配置",
+          "url": "https://cloud.tencent.com/document/api/614/115231"
         },
         {
           "action": "DeleteAlarmNotice",
-          "url": "https://cloud.tencent.com/api/614/56463"
+          "name": "删除通知渠道组",
+          "purpose": "删除腾讯云CLS（日志服务）中的通知渠道组",
+          "url": "https://cloud.tencent.com/document/api/614/56463"
         },
         {
           "action": "DeleteNoticeContent",
-          "url": "https://cloud.tencent.com/api/614/111715"
+          "name": "删除通知内容模板",
+          "purpose": "删除通知内容配置默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/111715"
         },
         {
           "action": "DeleteWebCallback",
-          "url": "https://cloud.tencent.com/api/614/115230"
+          "name": "删除告警渠道回调配置",
+          "purpose": "删除告警渠道回调配置",
+          "url": "https://cloud.tencent.com/document/api/614/115230"
         },
         {
           "action": "ModifyAlarmNotice",
-          "url": "https://cloud.tencent.com/api/614/56458"
+          "name": "修改通知渠道组",
+          "purpose": "修改通知渠道组",
+          "url": "https://cloud.tencent.com/document/api/614/56458"
         },
         {
           "action": "ModifyNoticeContent",
-          "url": "https://cloud.tencent.com/api/614/111713"
+          "name": "修改通知内容模板",
+          "purpose": "修改通知内容模板配置",
+          "url": "https://cloud.tencent.com/document/api/614/111713"
         },
         {
           "action": "ModifyWebCallback",
-          "url": "https://cloud.tencent.com/api/614/115228"
+          "name": "修改告警渠道回调配置",
+          "purpose": "修改告警渠道回调配置",
+          "url": "https://cloud.tencent.com/document/api/614/115228"
         },
         {
           "action": "DescribeAlarmNotices",
-          "url": "https://cloud.tencent.com/api/614/56462"
+          "name": "获取通知渠道组列表",
+          "purpose": "获取腾讯云日志服务（CLS）的通知渠道组列表",
+          "url": "https://cloud.tencent.com/document/api/614/56462"
         },
         {
           "action": "DescribeNoticeContents",
-          "url": "https://cloud.tencent.com/api/614/111714"
+          "name": "获取通知内容模板",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/111714"
         },
         {
           "action": "DescribeWebCallbacks",
-          "url": "https://cloud.tencent.com/api/614/115229"
+          "name": "获取告警渠道回调配置列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/115229"
         },
         {
           "action": "DescribeAlertRecordHistory",
-          "url": "https://cloud.tencent.com/api/614/90291"
+          "name": "获取告警历史",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/90291"
         },
         {
           "action": "GetAlarmLog",
-          "url": "https://cloud.tencent.com/api/614/56460"
+          "name": "获取告警策略执行详情",
+          "purpose": "获取告警策略执行详情默认接口请求频率限制：30次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/56460"
         },
         {
           "action": "DescribeAlarmShields",
-          "url": "https://cloud.tencent.com/api/614/103650"
+          "name": "获取告警屏蔽配置规则",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/103650"
         }
       ]
     },
@@ -474,23 +668,33 @@
       "actions": [
         {
           "action": "DeleteDataTransform",
-          "url": "https://cloud.tencent.com/api/614/72183"
+          "name": "删除数据加工任务",
+          "purpose": "删除数据加工任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/72183"
         },
         {
           "action": "CheckFunction",
-          "url": "https://cloud.tencent.com/api/614/101381"
+          "name": "语法校验接口",
+          "purpose": "验证加工语句合法性",
+          "url": "https://cloud.tencent.com/document/api/614/101381"
         },
         {
           "action": "CreateDataTransform",
-          "url": "https://cloud.tencent.com/api/614/72184"
+          "name": "创建数据加工任务",
+          "purpose": "创建数据加工任务",
+          "url": "https://cloud.tencent.com/document/api/614/72184"
         },
         {
           "action": "DescribeDataTransformInfo",
-          "url": "https://cloud.tencent.com/api/614/72182"
+          "name": "获取数据加工任务列表基本信息",
+          "purpose": "获取数据加工任务列表基本信息默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/72182"
         },
         {
           "action": "ModifyDataTransform",
-          "url": "https://cloud.tencent.com/api/614/72181"
+          "name": "修改数据加工任务",
+          "purpose": "修改数据加工任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/72181"
         }
       ]
     },
@@ -500,59 +704,87 @@
       "actions": [
         {
           "action": "CreateConsole",
-          "url": "https://cloud.tencent.com/api/614/129856"
+          "name": "创建DataSight控制台",
+          "purpose": "创建DataSight控制台默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/129856"
         },
         {
           "action": "DeleteConsole",
-          "url": "https://cloud.tencent.com/api/614/129855"
+          "name": "删除DataSight控制台",
+          "purpose": "删除DataSight控制台默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/129855"
         },
         {
           "action": "ModifyConsole",
-          "url": "https://cloud.tencent.com/api/614/129853"
+          "name": "编辑DataSight控制台",
+          "purpose": "编辑DataSight控制台默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/129853"
         },
         {
           "action": "CreateMetricSubscribe",
-          "url": "https://cloud.tencent.com/api/614/126723"
+          "name": "创建指标订阅配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126723"
         },
         {
           "action": "DeleteMetricSubscribe",
-          "url": "https://cloud.tencent.com/api/614/126722"
+          "name": "删除指标订阅配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126722"
         },
         {
           "action": "DescribeMetricSubscribePreview",
-          "url": "https://cloud.tencent.com/api/614/126720"
+          "name": "指标订阅数据预览",
+          "purpose": "创建指标订阅配置预览",
+          "url": "https://cloud.tencent.com/document/api/614/126720"
         },
         {
           "action": "ModifyMetricSubscribe",
-          "url": "https://cloud.tencent.com/api/614/126718"
+          "name": "修改指标订阅配置",
+          "purpose": "更新指标采集任务",
+          "url": "https://cloud.tencent.com/document/api/614/126718"
         },
         {
           "action": "DescribeMetricCorrectDimension",
-          "url": "https://cloud.tencent.com/api/614/126721"
+          "name": "获取指标校准维度信息",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126721"
         },
         {
           "action": "DescribeMetricSubscribes",
-          "url": "https://cloud.tencent.com/api/614/126719"
+          "name": "获取指标订阅配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126719"
         },
         {
           "action": "DescribeConsoles",
-          "url": "https://cloud.tencent.com/api/614/129854"
+          "name": "查询DataSight控制台实例列表",
+          "purpose": "查询DataSight控制台实例列表",
+          "url": "https://cloud.tencent.com/document/api/614/129854"
         },
         {
           "action": "CreateConsoleSharing",
-          "url": "https://cloud.tencent.com/api/614/109800"
+          "name": "创建免密分享",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/109800"
         },
         {
           "action": "DeleteConsoleSharing",
-          "url": "https://cloud.tencent.com/api/614/109799"
+          "name": "删除免密分享",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/109799"
         },
         {
           "action": "DescribeConsoleSharingList",
-          "url": "https://cloud.tencent.com/api/614/109798"
+          "name": "获取免密分享列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/109798"
         },
         {
           "action": "ModifyConsoleSharing",
-          "url": "https://cloud.tencent.com/api/614/109797"
+          "name": "修改免密分享",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/109797"
         }
       ]
     },
@@ -562,39 +794,57 @@
       "actions": [
         {
           "action": "CloseKafkaConsumer",
-          "url": "https://cloud.tencent.com/api/614/72340"
+          "name": "关闭Kafka协议消费",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/72340"
         },
         {
           "action": "DescribeKafkaConsumerGroupDetail",
-          "url": "https://cloud.tencent.com/api/614/123312"
+          "name": "获取Kafka协议消费组详情",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/123312"
         },
         {
           "action": "DescribeKafkaConsumerGroupList",
-          "url": "https://cloud.tencent.com/api/614/123311"
+          "name": "获取Kafka协议消费组列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/123311"
         },
         {
           "action": "ModifyKafkaConsumer",
-          "url": "https://cloud.tencent.com/api/614/95720"
+          "name": "修改Kafka协议消费信息",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/95720"
         },
         {
           "action": "ModifyKafkaConsumerGroupOffset",
-          "url": "https://cloud.tencent.com/api/614/123310"
+          "name": "修改Kafka协议消费组点位",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/123310"
         },
         {
           "action": "OpenKafkaConsumer",
-          "url": "https://cloud.tencent.com/api/614/72339"
+          "name": "打开Kafka协议消费",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/72339"
         },
         {
           "action": "DescribeKafkaConsumerPreview",
-          "url": "https://cloud.tencent.com/api/614/126751"
+          "name": "kafka协议消费预览接口",
+          "purpose": "预览日",
+          "url": "https://cloud.tencent.com/document/api/614/126751"
         },
         {
           "action": "DescribeKafkaConsumerTopics",
-          "url": "https://cloud.tencent.com/api/614/126750"
+          "name": "获取kafka协议消费主题信息列表",
+          "purpose": "获取kafka协议消费主题信息列表默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/126750"
         },
         {
           "action": "DescribeKafkaConsumer",
-          "url": "https://cloud.tencent.com/api/614/95719"
+          "name": "获取Kafka协议消费信息",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/95719"
         }
       ]
     },
@@ -604,27 +854,39 @@
       "actions": [
         {
           "action": "CreateConsumer",
-          "url": "https://cloud.tencent.com/api/614/66228"
+          "name": "创建投递Ckafka任务",
+          "purpose": "创建投递CKafka任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/66228"
         },
         {
           "action": "DeleteConsumer",
-          "url": "https://cloud.tencent.com/api/614/66227"
+          "name": "删除投递Ckafka任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/66227"
         },
         {
           "action": "DescribeConsumerPreview",
-          "url": "https://cloud.tencent.com/api/614/126737"
+          "name": "投递kafka数据预览",
+          "purpose": "kafka投递数据预览默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/126737"
         },
         {
           "action": "DescribeConsumers",
-          "url": "https://cloud.tencent.com/api/614/126736"
+          "name": "获取投递到Ckafka的任务配置列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126736"
         },
         {
           "action": "ModifyConsumer",
-          "url": "https://cloud.tencent.com/api/614/66225"
+          "name": "修改投递Ckafka任务",
+          "purpose": "修改投递Ckafka任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/66225"
         },
         {
           "action": "DescribeConsumer",
-          "url": "https://cloud.tencent.com/api/614/66226"
+          "name": "获取投递配置",
+          "purpose": "获取投递配置",
+          "url": "https://cloud.tencent.com/document/api/614/66226"
         }
       ]
     },
@@ -634,27 +896,39 @@
       "actions": [
         {
           "action": "DescribeKafkaRecharges",
-          "url": "https://cloud.tencent.com/api/614/94446"
+          "name": "获取Kafka数据订阅任务列表",
+          "purpose": "获取Kafka数据订阅任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/94446"
         },
         {
           "action": "CreateKafkaRecharge",
-          "url": "https://cloud.tencent.com/api/614/94448"
+          "name": "创建Kafka数据订阅任务",
+          "purpose": "创建Kafka数据订阅任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/94448"
         },
         {
           "action": "ModifyKafkaRecharge",
-          "url": "https://cloud.tencent.com/api/614/94445"
+          "name": "修改Kafka数据订阅任务",
+          "purpose": "修改Kafka数据订阅任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/94445"
         },
         {
           "action": "DeleteKafkaRecharge",
-          "url": "https://cloud.tencent.com/api/614/94447"
+          "name": "删除Kafka数据订阅任务",
+          "purpose": "删除Kafka数据订阅任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/94447"
         },
         {
           "action": "PreviewKafkaRecharge",
-          "url": "https://cloud.tencent.com/api/614/94444"
+          "name": "Kafka数据订阅日志预览",
+          "purpose": "预览Kafka数据订阅任务客户日志信息默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/94444"
         },
         {
           "action": "CheckRechargeKafkaServer",
-          "url": "https://cloud.tencent.com/api/614/94449"
+          "name": "Kafka服务集群连通性校验",
+          "purpose": "校验Kafka服务集群是否可以正常访问默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/94449"
         }
       ]
     },
@@ -664,27 +938,39 @@
       "actions": [
         {
           "action": "CreateShipper",
-          "url": "https://cloud.tencent.com/api/614/58747"
+          "name": "新建投递到COS的任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58747"
         },
         {
           "action": "DeleteShipper",
-          "url": "https://cloud.tencent.com/api/614/58746"
+          "name": "删除投递COS任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58746"
         },
         {
           "action": "DescribeShipperTasks",
-          "url": "https://cloud.tencent.com/api/614/58745"
+          "name": "获取投递任务列表",
+          "purpose": "获取投递任务列表",
+          "url": "https://cloud.tencent.com/document/api/614/58745"
         },
         {
           "action": "DescribeShippers",
-          "url": "https://cloud.tencent.com/api/614/58744"
+          "name": "获取投递到COS的任务配置信息",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58744"
         },
         {
           "action": "ModifyShipper",
-          "url": "https://cloud.tencent.com/api/614/58743"
+          "name": "修改投递COS任务",
+          "purpose": "修改现有投递规则",
+          "url": "https://cloud.tencent.com/document/api/614/58743"
         },
         {
           "action": "RetryShipperTask",
-          "url": "https://cloud.tencent.com/api/614/58742"
+          "name": "重试失败的投递任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/58742"
         }
       ]
     },
@@ -694,19 +980,27 @@
       "actions": [
         {
           "action": "DeleteDashboard",
-          "url": "https://cloud.tencent.com/api/614/127510"
+          "name": "删除仪表盘",
+          "purpose": "删除仪表盘默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/127510"
         },
         {
           "action": "DescribeDashboards",
-          "url": "https://cloud.tencent.com/api/614/95636"
+          "name": "获取仪表盘",
+          "purpose": "获取仪表盘默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/95636"
         },
         {
           "action": "CreateDashboard",
-          "url": "https://cloud.tencent.com/api/614/127511"
+          "name": "创建仪表盘",
+          "purpose": "创建仪表盘默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/127511"
         },
         {
           "action": "ModifyDashboard",
-          "url": "https://cloud.tencent.com/api/614/127509"
+          "name": "修改仪表盘",
+          "purpose": "修改仪表盘默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/127509"
         }
       ]
     },
@@ -716,7 +1010,9 @@
       "actions": [
         {
           "action": "CreateDeliverCloudFunction",
-          "url": "https://cloud.tencent.com/api/614/101967"
+          "name": "创建投递SCF任务",
+          "purpose": "创建投递SCF任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/101967"
         }
       ]
     },
@@ -726,19 +1022,27 @@
       "actions": [
         {
           "action": "DeleteScheduledSql",
-          "url": "https://cloud.tencent.com/api/614/95520"
+          "name": "删除定时SQL分析任务",
+          "purpose": "删除定时SQL分析任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/95520"
         },
         {
           "action": "DescribeScheduledSqlInfo",
-          "url": "https://cloud.tencent.com/api/614/95519"
+          "name": "获取定时SQL分析任务列表",
+          "purpose": "获取腾讯云日志服务（CLS）的定时SQL分析任务列表",
+          "url": "https://cloud.tencent.com/document/api/614/95519"
         },
         {
           "action": "CreateScheduledSql",
-          "url": "https://cloud.tencent.com/api/614/95138"
+          "name": "创建定时SQL分析任务",
+          "purpose": "创建定时SQL分析任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/95138"
         },
         {
           "action": "ModifyScheduledSql",
-          "url": "https://cloud.tencent.com/api/614/95518"
+          "name": "修改定时SQL分析任务",
+          "purpose": "修改定时SQL分析任务",
+          "url": "https://cloud.tencent.com/document/api/614/95518"
         }
       ]
     },
@@ -748,23 +1052,33 @@
       "actions": [
         {
           "action": "SearchCosRechargeInfo",
-          "url": "https://cloud.tencent.com/api/614/97126"
+          "name": "预览cos导入信息",
+          "purpose": "预览cos导入信息默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/97126"
         },
         {
           "action": "CreateCosRecharge",
-          "url": "https://cloud.tencent.com/api/614/88100"
+          "name": "创建cos导入任务",
+          "purpose": "创建cos导入任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/88100"
         },
         {
           "action": "DeleteCosRecharge",
-          "url": "https://cloud.tencent.com/api/614/117835"
+          "name": "删除cos导入任务",
+          "purpose": "删除cos导入任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/117835"
         },
         {
           "action": "ModifyCosRecharge",
-          "url": "https://cloud.tencent.com/api/614/88098"
+          "name": "修改cos导入任务",
+          "purpose": "修改cos导入任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/88098"
         },
         {
           "action": "DescribeCosRecharges",
-          "url": "https://cloud.tencent.com/api/614/88099"
+          "name": "获取cos导入配置",
+          "purpose": "获取cos导入配置默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/88099"
         }
       ]
     },
@@ -774,19 +1088,27 @@
       "actions": [
         {
           "action": "DescribeRemoteWriteTasks",
-          "url": "https://cloud.tencent.com/api/614/134201"
+          "name": "获取RemoteWrite投递任务列表页",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/134201"
         },
         {
           "action": "DeleteRemoteWriteTask",
-          "url": "https://cloud.tencent.com/api/614/134202"
+          "name": "删除RemoteWrite任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/134202"
         },
         {
           "action": "CreateRemoteWriteTask",
-          "url": "https://cloud.tencent.com/api/614/134203"
+          "name": "创建RemoteWrite任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/134203"
         },
         {
           "action": "ModifyRemoteWriteTask",
-          "url": "https://cloud.tencent.com/api/614/134200"
+          "name": "修改RemoteWrite任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/134200"
         }
       ]
     },
@@ -796,19 +1118,27 @@
       "actions": [
         {
           "action": "DescribeCloudProductLogTasks",
-          "url": "https://cloud.tencent.com/api/614/117419"
+          "name": "查看云产品日志投递任务列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/117419"
         },
         {
           "action": "CreateCloudProductLogCollection",
-          "url": "https://cloud.tencent.com/api/614/117421"
+          "name": "创建云产品日志投递",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/117421"
         },
         {
           "action": "DeleteCloudProductLogCollection",
-          "url": "https://cloud.tencent.com/api/614/117420"
+          "name": "删除云产品日志投递",
+          "purpose": "删除云产品日志投递任务",
+          "url": "https://cloud.tencent.com/document/api/614/117420"
         },
         {
           "action": "ModifyCloudProductLogCollection",
-          "url": "https://cloud.tencent.com/api/614/117418"
+          "name": "修改云产品日志投递",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/117418"
         }
       ]
     },
@@ -818,31 +1148,45 @@
       "actions": [
         {
           "action": "CommitConsumerOffsets",
-          "url": "https://cloud.tencent.com/api/614/126716"
+          "name": "提交消费点位",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126716"
         },
         {
           "action": "CreateConsumerGroup",
-          "url": "https://cloud.tencent.com/api/614/126715"
+          "name": "创建消费组",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126715"
         },
         {
           "action": "DeleteConsumerGroup",
-          "url": "https://cloud.tencent.com/api/614/126714"
+          "name": "删除消费组",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126714"
         },
         {
           "action": "DescribeConsumerGroups",
-          "url": "https://cloud.tencent.com/api/614/126713"
+          "name": "获取消费组列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126713"
         },
         {
           "action": "DescribeConsumerOffsets",
-          "url": "https://cloud.tencent.com/api/614/126712"
+          "name": "获取消费组点位信息",
+          "purpose": "获取消费组点位信息",
+          "url": "https://cloud.tencent.com/document/api/614/126712"
         },
         {
           "action": "ModifyConsumerGroup",
-          "url": "https://cloud.tencent.com/api/614/126711"
+          "name": "更新消费组信息",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126711"
         },
         {
           "action": "SendConsumerHeartbeat",
-          "url": "https://cloud.tencent.com/api/614/126710"
+          "name": "消费组心跳",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126710"
         }
       ]
     },
@@ -852,7 +1196,9 @@
       "actions": [
         {
           "action": "ChatCompletions",
-          "url": "https://cloud.tencent.com/api/614/130043"
+          "name": "对话",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/130043"
         }
       ]
     },
@@ -862,19 +1208,27 @@
       "actions": [
         {
           "action": "DescribeDlcDelivers",
-          "url": "https://cloud.tencent.com/api/614/125884"
+          "name": "获取DLC投递任务列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/125884"
         },
         {
           "action": "CreateDlcDeliver",
-          "url": "https://cloud.tencent.com/api/614/125886"
+          "name": "创建DLC投递任务",
+          "purpose": "创建DLC投递任务",
+          "url": "https://cloud.tencent.com/document/api/614/125886"
         },
         {
           "action": "DeleteDlcDeliver",
-          "url": "https://cloud.tencent.com/api/614/125885"
+          "name": "删除DLC投递任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/125885"
         },
         {
           "action": "ModifyDlcDeliver",
-          "url": "https://cloud.tencent.com/api/614/125883"
+          "name": "修改DLC投递任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/125883"
         }
       ]
     },
@@ -884,23 +1238,33 @@
       "actions": [
         {
           "action": "CreateEsRecharge",
-          "url": "https://cloud.tencent.com/api/614/126743"
+          "name": "创建es导入任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126743"
         },
         {
           "action": "DescribeEsRechargePreview",
-          "url": "https://cloud.tencent.com/api/614/126741"
+          "name": "es导入预览",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126741"
         },
         {
           "action": "ModifyEsRecharge",
-          "url": "https://cloud.tencent.com/api/614/126739"
+          "name": "修改es导入任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126739"
         },
         {
           "action": "DeleteEsRecharge",
-          "url": "https://cloud.tencent.com/api/614/126742"
+          "name": "删除es导入配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126742"
         },
         {
           "action": "DescribeEsRecharges",
-          "url": "https://cloud.tencent.com/api/614/126740"
+          "name": "获取es导入配置",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126740"
         }
       ]
     },
@@ -910,23 +1274,33 @@
       "actions": [
         {
           "action": "CreateSplunkDeliver",
-          "url": "https://cloud.tencent.com/api/614/126749"
+          "name": "创建Splunk投递任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126749"
         },
         {
           "action": "DeleteSplunkDeliver",
-          "url": "https://cloud.tencent.com/api/614/126748"
+          "name": "删除Splunk投递任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126748"
         },
         {
           "action": "DescribeSplunkDelivers",
-          "url": "https://cloud.tencent.com/api/614/126747"
+          "name": "获取Splunk投递任务列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126747"
         },
         {
           "action": "DescribeSplunkPreview",
-          "url": "https://cloud.tencent.com/api/614/126746"
+          "name": "Splunk投递任务预览",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126746"
         },
         {
           "action": "ModifySplunkDeliver",
-          "url": "https://cloud.tencent.com/api/614/126745"
+          "name": "修改splunk任务投递信息",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/126745"
         }
       ]
     },
@@ -936,31 +1310,45 @@
       "actions": [
         {
           "action": "CreateResourceGraph",
-          "url": "https://cloud.tencent.com/api/614/137648"
+          "name": "创建资源图谱",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137648"
         },
         {
           "action": "DeleteResourceGraph",
-          "url": "https://cloud.tencent.com/api/614/137647"
+          "name": "删除资源图谱",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137647"
         },
         {
           "action": "DescribeResourceGraphDetail",
-          "url": "https://cloud.tencent.com/api/614/137646"
+          "name": "查询资源图谱详情",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137646"
         },
         {
           "action": "DescribeResourceGraphs",
-          "url": "https://cloud.tencent.com/api/614/137644"
+          "name": "查询资源图谱列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137644"
         },
         {
           "action": "ModifyResourceGraph",
-          "url": "https://cloud.tencent.com/api/614/137643"
+          "name": "编辑资源图谱",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137643"
         },
         {
           "action": "DescribeResourceGraphFailureDetail",
-          "url": "https://cloud.tencent.com/api/614/137645"
+          "name": "查询资源图谱失败详情",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137645"
         },
         {
           "action": "RetryResourceGraph",
-          "url": "https://cloud.tencent.com/api/614/137642"
+          "name": "重试资源图谱",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137642"
         }
       ]
     },
@@ -970,35 +1358,51 @@
       "actions": [
         {
           "action": "CreateResourceGraphProductIngestTask",
-          "url": "https://cloud.tencent.com/api/614/137662"
+          "name": "创建资源图谱的产品接入任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137662"
         },
         {
           "action": "DescribeResourceGraphProductIngestTaskDetail",
-          "url": "https://cloud.tencent.com/api/614/137659"
+          "name": "查询资源图谱的产品接入任务详情",
+          "purpose": "查询腾讯云日志服务（CLS）中单个云产品接入任务的详情",
+          "url": "https://cloud.tencent.com/document/api/614/137659"
         },
         {
           "action": "DescribeResourceGraphProductIngestTaskList",
-          "url": "https://cloud.tencent.com/api/614/137658"
+          "name": "查询资源图谱的产品接入任务列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137658"
         },
         {
           "action": "ModifyResourceGraphProductIngestTask",
-          "url": "https://cloud.tencent.com/api/614/137656"
+          "name": "编辑资源图谱的产品接入任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137656"
         },
         {
           "action": "DeleteResourceGraphProductIngestTask",
-          "url": "https://cloud.tencent.com/api/614/137661"
+          "name": "删除资源图谱的产品接入任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137661"
         },
         {
           "action": "DescribeResourceGraphIngestTaskFailureDetail",
-          "url": "https://cloud.tencent.com/api/614/137660"
+          "name": "查询资源图谱接入任务失败详情",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137660"
         },
         {
           "action": "DescribeResourceGraphTkeClusterStatus",
-          "url": "https://cloud.tencent.com/api/614/137657"
+          "name": "查询资源图谱tke集群接入状态",
+          "purpose": "查询TKE集群接入状态",
+          "url": "https://cloud.tencent.com/document/api/614/137657"
         },
         {
           "action": "RetryResourceGraphProductIngestTask",
-          "url": "https://cloud.tencent.com/api/614/137655"
+          "name": "重试资源图谱接入任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137655"
         }
       ]
     },
@@ -1008,19 +1412,27 @@
       "actions": [
         {
           "action": "DescribeResourceGraphEntities",
-          "url": "https://cloud.tencent.com/api/614/137653"
+          "name": "查询实体列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137653"
         },
         {
           "action": "DescribeResourceGraphEntityDependency",
-          "url": "https://cloud.tencent.com/api/614/137652"
+          "name": "查询实体依赖拓扑",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137652"
         },
         {
           "action": "DescribeResourceGraphEntityDetail",
-          "url": "https://cloud.tencent.com/api/614/137651"
+          "name": "查询实体详情",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137651"
         },
         {
           "action": "ModifyResourceGraphEntityTopicsRelation",
-          "url": "https://cloud.tencent.com/api/614/137650"
+          "name": "修改资源图谱实体与日志主题关系",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/137650"
         }
       ]
     },
@@ -1030,19 +1442,27 @@
       "actions": [
         {
           "action": "CreateAgentApplication",
-          "url": "https://cloud.tencent.com/api/614/134210"
+          "name": "创建Agent应用",
+          "purpose": "创建Agent应用默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/134210"
         },
         {
           "action": "DeleteAgentApplication",
-          "url": "https://cloud.tencent.com/api/614/134209"
+          "name": "删除Agent应用",
+          "purpose": "删除Agent应用默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/134209"
         },
         {
           "action": "ModifyAgentApplication",
-          "url": "https://cloud.tencent.com/api/614/134207"
+          "name": "修改Agent应用",
+          "purpose": "修改Agent应用默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/134207"
         },
         {
           "action": "DescribeAgentApplications",
-          "url": "https://cloud.tencent.com/api/614/134208"
+          "name": "获取Agent应用列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/134208"
         }
       ]
     },
@@ -1052,7 +1472,9 @@
       "actions": [
         {
           "action": "OpenClawService",
-          "url": "https://cloud.tencent.com/api/614/129456"
+          "name": "创建OpenClaw服务",
+          "purpose": "创建OpenClaw依赖的资源与索引默认接口请求频率限制：200次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/129456"
         }
       ]
     },
@@ -1062,19 +1484,27 @@
       "actions": [
         {
           "action": "CreateCLSDeliverTask",
-          "url": "https://cloud.tencent.com/api/614/138200"
+          "name": "新建CLS投递任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/138200"
         },
         {
           "action": "DeleteCLSDeliverTask",
-          "url": "https://cloud.tencent.com/api/614/138199"
+          "name": "删除CLS投递任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/138199"
         },
         {
           "action": "ModifyCLSDeliverTask",
-          "url": "https://cloud.tencent.com/api/614/138197"
+          "name": "修改CLS投递任务",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/138197"
         },
         {
           "action": "DescribeCLSDeliverTasks",
-          "url": "https://cloud.tencent.com/api/614/138198"
+          "name": "获取CLS投递任务列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/138198"
         }
       ]
     },
@@ -1084,19 +1514,27 @@
       "actions": [
         {
           "action": "CreateSearchView",
-          "url": "https://cloud.tencent.com/api/614/130943"
+          "name": "新建查询视图",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/130943"
         },
         {
           "action": "DeleteSearchView",
-          "url": "https://cloud.tencent.com/api/614/130942"
+          "name": "删除查询视图",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/130942"
         },
         {
           "action": "ModifySearchView",
-          "url": "https://cloud.tencent.com/api/614/130940"
+          "name": "修改查询视图",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/130940"
         },
         {
           "action": "DescribeSearchViews",
-          "url": "https://cloud.tencent.com/api/614/130941"
+          "name": "获取查询视图列表",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/130941"
         }
       ]
     },
@@ -1106,23 +1544,33 @@
       "actions": [
         {
           "action": "SearchS3RechargeInfo",
-          "url": "https://cloud.tencent.com/api/614/134212"
+          "name": "预览aws导入信息",
+          "purpose": "预览AWS S3导入信息",
+          "url": "https://cloud.tencent.com/document/api/614/134212"
         },
         {
           "action": "CreateS3Recharge",
-          "url": "https://cloud.tencent.com/api/614/134216"
+          "name": "创建aws导入任务",
+          "purpose": "创建aws导入任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/134216"
         },
         {
           "action": "ModifyS3Recharge",
-          "url": "https://cloud.tencent.com/api/614/134213"
+          "name": "修改aws导入任务",
+          "purpose": "修改aws导入任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/134213"
         },
         {
           "action": "DeleteS3Recharge",
-          "url": "https://cloud.tencent.com/api/614/134215"
+          "name": "删除aws导入任务",
+          "purpose": "删除aws导入任务默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/134215"
         },
         {
           "action": "DescribeS3Recharges",
-          "url": "https://cloud.tencent.com/api/614/134214"
+          "name": "获取aws导入配置",
+          "purpose": "获取cos导入配置默认接口请求频率限制：20次/秒",
+          "url": "https://cloud.tencent.com/document/api/614/134214"
         }
       ]
     },
@@ -1132,23 +1580,33 @@
       "actions": [
         {
           "action": "DescribeNetworkApplicationDetail",
-          "url": "https://cloud.tencent.com/api/614/129004"
+          "name": "获取网络应用详情",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/129004"
         },
         {
           "action": "DescribeNetworkApplications",
-          "url": "https://cloud.tencent.com/api/614/129003"
+          "name": "获取网络应用列表",
+          "purpose": "获取网络应用列表",
+          "url": "https://cloud.tencent.com/document/api/614/129003"
         },
         {
           "action": "CreateNetworkApplication",
-          "url": "https://cloud.tencent.com/api/614/129006"
+          "name": "创建网络应用",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/129006"
         },
         {
           "action": "DeleteNetworkApplication",
-          "url": "https://cloud.tencent.com/api/614/129005"
+          "name": "删除网络应用",
+          "purpose": "删除网络应用",
+          "url": "https://cloud.tencent.com/document/api/614/129005"
         },
         {
           "action": "ModifyNetworkApplication",
-          "url": "https://cloud.tencent.com/api/614/129002"
+          "name": "修改网络应用",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/129002"
         }
       ]
     },
@@ -1158,11 +1616,15 @@
       "actions": [
         {
           "action": "DeleteLog",
-          "url": "https://cloud.tencent.com/api/614/135612"
+          "name": "删除日志",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/135612"
         },
         {
           "action": "ModifyLog",
-          "url": "https://cloud.tencent.com/api/614/135611"
+          "name": "修改日志",
+          "purpose": "",
+          "url": "https://cloud.tencent.com/document/api/614/135611"
         }
       ]
     }

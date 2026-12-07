@@ -1,0 +1,26 @@
+name: sync-api
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"   # weekly, Monday 02:00 UTC
+  workflow_dispatch:
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Regenerate API reference
+        run: python3 scripts/sync_api.py --descriptions
+      - name: Report drift
+        run: |
+          if git diff --quiet -- schemas/api-index.json docs/api-reference.md en/docs/api-reference.md; then
+            echo "API reference is up to date."
+          else
+            echo "::warning::Official API docs changed; run scripts/sync_api.py and commit."
+            git diff --stat
+          fi
+

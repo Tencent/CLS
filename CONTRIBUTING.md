@@ -32,3 +32,16 @@
 
 - 改 `schemas/*.json` 后补充/更新 `schemas/samples/`，保持样例通过校验。
 
+## 同步 API 参考
+
+`docs/api-reference.md`、`en/docs/api-reference.md`、`schemas/api-index.json`
+是**生成产物**，来源是官方 API 中心（`/document/api/614/56480`）。研发更新了
+官网接口后，仓库不会自动变化，需要重新生成：
+
+```bash
+python3 scripts/sync_api.py --descriptions   # 拉取最新接口清单 + 中文名/用途
+```
+
+生成后提交即可。CI 会跑 `scripts/verify_official.py` 检测官网文档漂移。
+
+
