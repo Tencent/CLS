@@ -28,5 +28,7 @@ TC3-HMAC-SHA256, POST, service `cls`, version `2020-10-16`.
 
 ## Full API
 
-See the official API center (product `614`).
+The full 40 categories and 231 actions are in `docs/api-reference.md` (machine-
+readable index in `schemas/api-index.json`). Parameters and data structures are
+in the official API center (`/document/api/614`).
 

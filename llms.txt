@@ -57,3 +57,5 @@
 - docs/90-ops/troubleshooting.md — 出错了怎么办？
 ## api-cheatsheet.md
 - docs/api-cheatsheet.md — 高频 API 有哪些？签名怎么做？
+## api-reference.md
+- docs/api-reference.md — CLS 有哪些 API？完整接口清单在哪？

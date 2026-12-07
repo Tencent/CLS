@@ -28,5 +28,6 @@ status: ga
 
 ## 完整 API
 
-见官网 API 中心（产品文档 `614` 下的 API 分类）。
+全量 40 个分类、231 个接口见 `docs/api-reference.md`（机器可读索引见
+`schemas/api-index.json`）。参数与数据结构见官网 API 中心（`/document/api/614`）。
 

@@ -24,6 +24,7 @@ self-contained, runnable, verifiable content.
 | Delivery | Ship to COS / CKafka / SCF / more | `docs/40-deliver/` |
 | Visualize & alert | Dashboards, alarms, resource graph | `docs/50-observe/` |
 | AI | MCP Server / Skill / natural-language query | `docs/60-ai/` |
+| API | Full index: 40 categories / 231 actions | `docs/api-reference.md` |
 
 ## Quick start
 

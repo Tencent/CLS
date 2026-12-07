@@ -22,6 +22,7 @@ CLS（Cloud Log Service，日志服务）是一体化可观测 PaaS、AI 云原�
 | 投递消费 | 送到 COS / CKafka / SCF 等 | `docs/40-deliver/` |
 | 可视化告警 | 仪表盘、告警、资源图谱 | `docs/50-observe/` |
 | AI 能力 | MCP Server / Skill / 自然语言查日志 | `docs/60-ai/` |
+| API | 40 分类 / 231 接口全量索引 | `docs/api-reference.md` |
 
 ## 5 分钟上手
 

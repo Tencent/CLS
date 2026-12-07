@@ -1,0 +1,1170 @@
+{
+  "source": "https://cloud.tencent.com/document/api/614/56480",
+  "verified": "2026-12-07",
+  "categories": [
+    {
+      "category": "主题管理相关接口",
+      "category_en": "Topic management",
+      "actions": [
+        {
+          "action": "CreateTopic",
+          "url": "https://cloud.tencent.com/api/614/56456"
+        },
+        {
+          "action": "ModifyTopic",
+          "url": "https://cloud.tencent.com/api/614/56453"
+        },
+        {
+          "action": "DeleteTopic",
+          "url": "https://cloud.tencent.com/api/614/56455"
+        },
+        {
+          "action": "DescribeTopics",
+          "url": "https://cloud.tencent.com/api/614/56454"
+        }
+      ]
+    },
+    {
+      "category": "日志集管理相关接口",
+      "category_en": "Logset management",
+      "actions": [
+        {
+          "action": "CreateLogset",
+          "url": "https://cloud.tencent.com/api/614/58626"
+        },
+        {
+          "action": "DeleteLogset",
+          "url": "https://cloud.tencent.com/api/614/58625"
+        },
+        {
+          "action": "ModifyLogset",
+          "url": "https://cloud.tencent.com/api/614/58623"
+        },
+        {
+          "action": "DescribeLogsets",
+          "url": "https://cloud.tencent.com/api/614/58624"
+        }
+      ]
+    },
+    {
+      "category": "索引相关接口",
+      "category_en": "Index",
+      "actions": [
+        {
+          "action": "CreateIndex",
+          "url": "https://cloud.tencent.com/api/614/56445"
+        },
+        {
+          "action": "DeleteIndex",
+          "url": "https://cloud.tencent.com/api/614/56444"
+        },
+        {
+          "action": "ModifyIndex",
+          "url": "https://cloud.tencent.com/api/614/56442"
+        },
+        {
+          "action": "DescribeIndex",
+          "url": "https://cloud.tencent.com/api/614/56443"
+        },
+        {
+          "action": "CreateRebuildIndexTask",
+          "url": "https://cloud.tencent.com/api/614/127536"
+        },
+        {
+          "action": "CancelRebuildIndexTask",
+          "url": "https://cloud.tencent.com/api/614/127537"
+        },
+        {
+          "action": "EstimateRebuildIndexTask",
+          "url": "https://cloud.tencent.com/api/614/127534"
+        },
+        {
+          "action": "DescribeRebuildIndexTasks",
+          "url": "https://cloud.tencent.com/api/614/127535"
+        }
+      ]
+    },
+    {
+      "category": "仪表盘订阅相关接口",
+      "category_en": "Dashboard subscription",
+      "actions": [
+        {
+          "action": "CreateDashboardSubscribe",
+          "url": "https://cloud.tencent.com/api/614/105781"
+        },
+        {
+          "action": "DeleteDashboardSubscribe",
+          "url": "https://cloud.tencent.com/api/614/105780"
+        },
+        {
+          "action": "ModifyDashboardSubscribe",
+          "url": "https://cloud.tencent.com/api/614/105778"
+        },
+        {
+          "action": "DescribeDashboardSubscribes",
+          "url": "https://cloud.tencent.com/api/614/105779"
+        },
+        {
+          "action": "SearchDashboardSubscribe",
+          "url": "https://cloud.tencent.com/api/614/105777"
+        }
+      ]
+    },
+    {
+      "category": "主题分区(已废弃)相关接口",
+      "category_en": "Topic partitions (deprecated)",
+      "actions": [
+        {
+          "action": "DescribePartitions",
+          "url": "https://cloud.tencent.com/api/614/56470"
+        },
+        {
+          "action": "SplitPartition",
+          "url": "https://cloud.tencent.com/api/614/56468"
+        },
+        {
+          "action": "MergePartition",
+          "url": "https://cloud.tencent.com/api/614/56469"
+        }
+      ]
+    },
+    {
+      "category": "机器组相关接口",
+      "category_en": "Machine group",
+      "actions": [
+        {
+          "action": "CreateMachineGroup",
+          "url": "https://cloud.tencent.com/api/614/56440"
+        },
+        {
+          "action": "DeleteMachineGroup",
+          "url": "https://cloud.tencent.com/api/614/56439"
+        },
+        {
+          "action": "ModifyMachineGroup",
+          "url": "https://cloud.tencent.com/api/614/56436"
+        },
+        {
+          "action": "DescribeMachineGroups",
+          "url": "https://cloud.tencent.com/api/614/56438"
+        },
+        {
+          "action": "DescribeMachines",
+          "url": "https://cloud.tencent.com/api/614/56437"
+        },
+        {
+          "action": "AddMachineGroupInfo",
+          "url": "https://cloud.tencent.com/api/614/82425"
+        },
+        {
+          "action": "DeleteMachineGroupInfo",
+          "url": "https://cloud.tencent.com/api/614/82424"
+        }
+      ]
+    },
+    {
+      "category": "Agent采集相关接口",
+      "category_en": "Agent collection",
+      "actions": [
+        {
+          "action": "DescribeAgentConfigs",
+          "url": "https://cloud.tencent.com/api/614/134205"
+        }
+      ]
+    },
+    {
+      "category": "日志采集配置相关接口",
+      "category_en": "Log collection config",
+      "actions": [
+        {
+          "action": "CreateConfig",
+          "url": "https://cloud.tencent.com/api/614/58620"
+        },
+        {
+          "action": "DeleteConfig",
+          "url": "https://cloud.tencent.com/api/614/58619"
+        },
+        {
+          "action": "ModifyConfig",
+          "url": "https://cloud.tencent.com/api/614/58614"
+        },
+        {
+          "action": "DescribeConfigs",
+          "url": "https://cloud.tencent.com/api/614/58616"
+        },
+        {
+          "action": "ApplyConfigToMachineGroup",
+          "url": "https://cloud.tencent.com/api/614/58621"
+        },
+        {
+          "action": "DeleteConfigFromMachineGroup",
+          "url": "https://cloud.tencent.com/api/614/58618"
+        },
+        {
+          "action": "DescribeConfigMachineGroups",
+          "url": "https://cloud.tencent.com/api/614/58617"
+        },
+        {
+          "action": "DescribeMachineGroupConfigs",
+          "url": "https://cloud.tencent.com/api/614/58615"
+        },
+        {
+          "action": "DeleteConfigExtra",
+          "url": "https://cloud.tencent.com/api/614/71165"
+        },
+        {
+          "action": "DescribeConfigExtras",
+          "url": "https://cloud.tencent.com/api/614/71164"
+        },
+        {
+          "action": "CreateConfigExtra",
+          "url": "https://cloud.tencent.com/api/614/71166"
+        },
+        {
+          "action": "ModifyConfigExtra",
+          "url": "https://cloud.tencent.com/api/614/71163"
+        }
+      ]
+    },
+    {
+      "category": "日志相关接口",
+      "category_en": "Log",
+      "actions": [
+        {
+          "action": "SearchLog",
+          "url": "https://cloud.tencent.com/api/614/56447"
+        },
+        {
+          "action": "DescribeLogHistogram",
+          "url": "https://cloud.tencent.com/api/614/71726"
+        },
+        {
+          "action": "DescribeLogContext",
+          "url": "https://cloud.tencent.com/api/614/56448"
+        },
+        {
+          "action": "UploadLog",
+          "url": "https://cloud.tencent.com/api/614/59470"
+        },
+        {
+          "action": "CreateExport",
+          "url": "https://cloud.tencent.com/api/614/56451"
+        },
+        {
+          "action": "DeleteExport",
+          "url": "https://cloud.tencent.com/api/614/56450"
+        },
+        {
+          "action": "DescribeExports",
+          "url": "https://cloud.tencent.com/api/614/56449"
+        },
+        {
+          "action": "GetMetricLabelValues",
+          "url": "https://cloud.tencent.com/api/614/126717"
+        }
+      ]
+    },
+    {
+      "category": "指标采集配置相关接口",
+      "category_en": "Metric collection config",
+      "actions": [
+        {
+          "action": "CreateHostMetricConfig",
+          "url": "https://cloud.tencent.com/api/614/126735"
+        },
+        {
+          "action": "CreateMetricConfig",
+          "url": "https://cloud.tencent.com/api/614/126734"
+        },
+        {
+          "action": "DeleteHostMetricConfig",
+          "url": "https://cloud.tencent.com/api/614/126733"
+        },
+        {
+          "action": "ModifyHostMetricConfig",
+          "url": "https://cloud.tencent.com/api/614/126726"
+        },
+        {
+          "action": "DeleteMetricConfig",
+          "url": "https://cloud.tencent.com/api/614/126732"
+        },
+        {
+          "action": "ModifyMetricConfig",
+          "url": "https://cloud.tencent.com/api/614/126725"
+        },
+        {
+          "action": "DescribeClusterBaseMetricConfigs",
+          "url": "https://cloud.tencent.com/api/614/126731"
+        },
+        {
+          "action": "DescribeClusterMetricConfigs",
+          "url": "https://cloud.tencent.com/api/614/126730"
+        },
+        {
+          "action": "DescribeHostMetricConfigs",
+          "url": "https://cloud.tencent.com/api/614/126729"
+        },
+        {
+          "action": "DescribeTopicBaseMetricConfigs",
+          "url": "https://cloud.tencent.com/api/614/126728"
+        },
+        {
+          "action": "DescribeTopicMetricConfigs",
+          "url": "https://cloud.tencent.com/api/614/126727"
+        }
+      ]
+    },
+    {
+      "category": "指标相关接口",
+      "category_en": "Metric",
+      "actions": [
+        {
+          "action": "QueryMetric",
+          "url": "https://cloud.tencent.com/api/614/98729"
+        },
+        {
+          "action": "QueryRangeMetric",
+          "url": "https://cloud.tencent.com/api/614/98728"
+        },
+        {
+          "action": "DeleteRecordingRuleTask",
+          "url": "https://cloud.tencent.com/api/614/131369"
+        },
+        {
+          "action": "DeleteRecordingRuleYamlTask",
+          "url": "https://cloud.tencent.com/api/614/131368"
+        },
+        {
+          "action": "DescribeRecordingRuleTask",
+          "url": "https://cloud.tencent.com/api/614/131367"
+        },
+        {
+          "action": "DescribeRecordingRuleYamlTask",
+          "url": "https://cloud.tencent.com/api/614/131366"
+        },
+        {
+          "action": "ModifyRecordingRuleTask",
+          "url": "https://cloud.tencent.com/api/614/131365"
+        },
+        {
+          "action": "CreateRecordingRuleTask",
+          "url": "https://cloud.tencent.com/api/614/131371"
+        },
+        {
+          "action": "CreateRecordingRuleYamlTask",
+          "url": "https://cloud.tencent.com/api/614/131370"
+        },
+        {
+          "action": "ModifyRecordingRuleYamlTask",
+          "url": "https://cloud.tencent.com/api/614/131364"
+        }
+      ]
+    },
+    {
+      "category": "服务相关接口",
+      "category_en": "Service",
+      "actions": [
+        {
+          "action": "OpenClsService",
+          "url": "https://cloud.tencent.com/api/614/132611"
+        },
+        {
+          "action": "GetClsService",
+          "url": "https://cloud.tencent.com/api/614/132612"
+        }
+      ]
+    },
+    {
+      "category": "告警策略相关接口",
+      "category_en": "Alarm policy",
+      "actions": [
+        {
+          "action": "CreateAlarm",
+          "url": "https://cloud.tencent.com/api/614/56466"
+        },
+        {
+          "action": "ModifyAlarm",
+          "url": "https://cloud.tencent.com/api/614/56459"
+        },
+        {
+          "action": "DeleteAlarm",
+          "url": "https://cloud.tencent.com/api/614/56464"
+        },
+        {
+          "action": "DescribeAlarms",
+          "url": "https://cloud.tencent.com/api/614/56461"
+        },
+        {
+          "action": "CreateAlarmNotice",
+          "url": "https://cloud.tencent.com/api/614/56465"
+        },
+        {
+          "action": "CreateAlarmShield",
+          "url": "https://cloud.tencent.com/api/614/103652"
+        },
+        {
+          "action": "DeleteAlarmShield",
+          "url": "https://cloud.tencent.com/api/614/103651"
+        },
+        {
+          "action": "ModifyAlarmShield",
+          "url": "https://cloud.tencent.com/api/614/103649"
+        },
+        {
+          "action": "CreateNoticeContent",
+          "url": "https://cloud.tencent.com/api/614/111716"
+        },
+        {
+          "action": "CreateWebCallback",
+          "url": "https://cloud.tencent.com/api/614/115231"
+        },
+        {
+          "action": "DeleteAlarmNotice",
+          "url": "https://cloud.tencent.com/api/614/56463"
+        },
+        {
+          "action": "DeleteNoticeContent",
+          "url": "https://cloud.tencent.com/api/614/111715"
+        },
+        {
+          "action": "DeleteWebCallback",
+          "url": "https://cloud.tencent.com/api/614/115230"
+        },
+        {
+          "action": "ModifyAlarmNotice",
+          "url": "https://cloud.tencent.com/api/614/56458"
+        },
+        {
+          "action": "ModifyNoticeContent",
+          "url": "https://cloud.tencent.com/api/614/111713"
+        },
+        {
+          "action": "ModifyWebCallback",
+          "url": "https://cloud.tencent.com/api/614/115228"
+        },
+        {
+          "action": "DescribeAlarmNotices",
+          "url": "https://cloud.tencent.com/api/614/56462"
+        },
+        {
+          "action": "DescribeNoticeContents",
+          "url": "https://cloud.tencent.com/api/614/111714"
+        },
+        {
+          "action": "DescribeWebCallbacks",
+          "url": "https://cloud.tencent.com/api/614/115229"
+        },
+        {
+          "action": "DescribeAlertRecordHistory",
+          "url": "https://cloud.tencent.com/api/614/90291"
+        },
+        {
+          "action": "GetAlarmLog",
+          "url": "https://cloud.tencent.com/api/614/56460"
+        },
+        {
+          "action": "DescribeAlarmShields",
+          "url": "https://cloud.tencent.com/api/614/103650"
+        }
+      ]
+    },
+    {
+      "category": "数据加工相关接口",
+      "category_en": "Data processing",
+      "actions": [
+        {
+          "action": "DeleteDataTransform",
+          "url": "https://cloud.tencent.com/api/614/72183"
+        },
+        {
+          "action": "CheckFunction",
+          "url": "https://cloud.tencent.com/api/614/101381"
+        },
+        {
+          "action": "CreateDataTransform",
+          "url": "https://cloud.tencent.com/api/614/72184"
+        },
+        {
+          "action": "DescribeDataTransformInfo",
+          "url": "https://cloud.tencent.com/api/614/72182"
+        },
+        {
+          "action": "ModifyDataTransform",
+          "url": "https://cloud.tencent.com/api/614/72181"
+        }
+      ]
+    },
+    {
+      "category": "控制台定制相关接口",
+      "category_en": "Console customization",
+      "actions": [
+        {
+          "action": "CreateConsole",
+          "url": "https://cloud.tencent.com/api/614/129856"
+        },
+        {
+          "action": "DeleteConsole",
+          "url": "https://cloud.tencent.com/api/614/129855"
+        },
+        {
+          "action": "ModifyConsole",
+          "url": "https://cloud.tencent.com/api/614/129853"
+        },
+        {
+          "action": "CreateMetricSubscribe",
+          "url": "https://cloud.tencent.com/api/614/126723"
+        },
+        {
+          "action": "DeleteMetricSubscribe",
+          "url": "https://cloud.tencent.com/api/614/126722"
+        },
+        {
+          "action": "DescribeMetricSubscribePreview",
+          "url": "https://cloud.tencent.com/api/614/126720"
+        },
+        {
+          "action": "ModifyMetricSubscribe",
+          "url": "https://cloud.tencent.com/api/614/126718"
+        },
+        {
+          "action": "DescribeMetricCorrectDimension",
+          "url": "https://cloud.tencent.com/api/614/126721"
+        },
+        {
+          "action": "DescribeMetricSubscribes",
+          "url": "https://cloud.tencent.com/api/614/126719"
+        },
+        {
+          "action": "DescribeConsoles",
+          "url": "https://cloud.tencent.com/api/614/129854"
+        },
+        {
+          "action": "CreateConsoleSharing",
+          "url": "https://cloud.tencent.com/api/614/109800"
+        },
+        {
+          "action": "DeleteConsoleSharing",
+          "url": "https://cloud.tencent.com/api/614/109799"
+        },
+        {
+          "action": "DescribeConsoleSharingList",
+          "url": "https://cloud.tencent.com/api/614/109798"
+        },
+        {
+          "action": "ModifyConsoleSharing",
+          "url": "https://cloud.tencent.com/api/614/109797"
+        }
+      ]
+    },
+    {
+      "category": "Kafka协议消费相关接口",
+      "category_en": "Kafka protocol consumption",
+      "actions": [
+        {
+          "action": "CloseKafkaConsumer",
+          "url": "https://cloud.tencent.com/api/614/72340"
+        },
+        {
+          "action": "DescribeKafkaConsumerGroupDetail",
+          "url": "https://cloud.tencent.com/api/614/123312"
+        },
+        {
+          "action": "DescribeKafkaConsumerGroupList",
+          "url": "https://cloud.tencent.com/api/614/123311"
+        },
+        {
+          "action": "ModifyKafkaConsumer",
+          "url": "https://cloud.tencent.com/api/614/95720"
+        },
+        {
+          "action": "ModifyKafkaConsumerGroupOffset",
+          "url": "https://cloud.tencent.com/api/614/123310"
+        },
+        {
+          "action": "OpenKafkaConsumer",
+          "url": "https://cloud.tencent.com/api/614/72339"
+        },
+        {
+          "action": "DescribeKafkaConsumerPreview",
+          "url": "https://cloud.tencent.com/api/614/126751"
+        },
+        {
+          "action": "DescribeKafkaConsumerTopics",
+          "url": "https://cloud.tencent.com/api/614/126750"
+        },
+        {
+          "action": "DescribeKafkaConsumer",
+          "url": "https://cloud.tencent.com/api/614/95719"
+        }
+      ]
+    },
+    {
+      "category": "投递CKafka任务相关接口",
+      "category_en": "CKafka delivery task",
+      "actions": [
+        {
+          "action": "CreateConsumer",
+          "url": "https://cloud.tencent.com/api/614/66228"
+        },
+        {
+          "action": "DeleteConsumer",
+          "url": "https://cloud.tencent.com/api/614/66227"
+        },
+        {
+          "action": "DescribeConsumerPreview",
+          "url": "https://cloud.tencent.com/api/614/126737"
+        },
+        {
+          "action": "DescribeConsumers",
+          "url": "https://cloud.tencent.com/api/614/126736"
+        },
+        {
+          "action": "ModifyConsumer",
+          "url": "https://cloud.tencent.com/api/614/66225"
+        },
+        {
+          "action": "DescribeConsumer",
+          "url": "https://cloud.tencent.com/api/614/66226"
+        }
+      ]
+    },
+    {
+      "category": "Kafka数据订阅相关接口",
+      "category_en": "Kafka data subscription",
+      "actions": [
+        {
+          "action": "DescribeKafkaRecharges",
+          "url": "https://cloud.tencent.com/api/614/94446"
+        },
+        {
+          "action": "CreateKafkaRecharge",
+          "url": "https://cloud.tencent.com/api/614/94448"
+        },
+        {
+          "action": "ModifyKafkaRecharge",
+          "url": "https://cloud.tencent.com/api/614/94445"
+        },
+        {
+          "action": "DeleteKafkaRecharge",
+          "url": "https://cloud.tencent.com/api/614/94447"
+        },
+        {
+          "action": "PreviewKafkaRecharge",
+          "url": "https://cloud.tencent.com/api/614/94444"
+        },
+        {
+          "action": "CheckRechargeKafkaServer",
+          "url": "https://cloud.tencent.com/api/614/94449"
+        }
+      ]
+    },
+    {
+      "category": "投递COS任务相关接口",
+      "category_en": "COS delivery task",
+      "actions": [
+        {
+          "action": "CreateShipper",
+          "url": "https://cloud.tencent.com/api/614/58747"
+        },
+        {
+          "action": "DeleteShipper",
+          "url": "https://cloud.tencent.com/api/614/58746"
+        },
+        {
+          "action": "DescribeShipperTasks",
+          "url": "https://cloud.tencent.com/api/614/58745"
+        },
+        {
+          "action": "DescribeShippers",
+          "url": "https://cloud.tencent.com/api/614/58744"
+        },
+        {
+          "action": "ModifyShipper",
+          "url": "https://cloud.tencent.com/api/614/58743"
+        },
+        {
+          "action": "RetryShipperTask",
+          "url": "https://cloud.tencent.com/api/614/58742"
+        }
+      ]
+    },
+    {
+      "category": "仪表盘相关接口",
+      "category_en": "Dashboard",
+      "actions": [
+        {
+          "action": "DeleteDashboard",
+          "url": "https://cloud.tencent.com/api/614/127510"
+        },
+        {
+          "action": "DescribeDashboards",
+          "url": "https://cloud.tencent.com/api/614/95636"
+        },
+        {
+          "action": "CreateDashboard",
+          "url": "https://cloud.tencent.com/api/614/127511"
+        },
+        {
+          "action": "ModifyDashboard",
+          "url": "https://cloud.tencent.com/api/614/127509"
+        }
+      ]
+    },
+    {
+      "category": "投递SCF任务相关接口",
+      "category_en": "SCF delivery task",
+      "actions": [
+        {
+          "action": "CreateDeliverCloudFunction",
+          "url": "https://cloud.tencent.com/api/614/101967"
+        }
+      ]
+    },
+    {
+      "category": "定时SQL分析相关接口",
+      "category_en": "Scheduled SQL analysis",
+      "actions": [
+        {
+          "action": "DeleteScheduledSql",
+          "url": "https://cloud.tencent.com/api/614/95520"
+        },
+        {
+          "action": "DescribeScheduledSqlInfo",
+          "url": "https://cloud.tencent.com/api/614/95519"
+        },
+        {
+          "action": "CreateScheduledSql",
+          "url": "https://cloud.tencent.com/api/614/95138"
+        },
+        {
+          "action": "ModifyScheduledSql",
+          "url": "https://cloud.tencent.com/api/614/95518"
+        }
+      ]
+    },
+    {
+      "category": "COS数据导入任务相关接口",
+      "category_en": "COS data import task",
+      "actions": [
+        {
+          "action": "SearchCosRechargeInfo",
+          "url": "https://cloud.tencent.com/api/614/97126"
+        },
+        {
+          "action": "CreateCosRecharge",
+          "url": "https://cloud.tencent.com/api/614/88100"
+        },
+        {
+          "action": "DeleteCosRecharge",
+          "url": "https://cloud.tencent.com/api/614/117835"
+        },
+        {
+          "action": "ModifyCosRecharge",
+          "url": "https://cloud.tencent.com/api/614/88098"
+        },
+        {
+          "action": "DescribeCosRecharges",
+          "url": "https://cloud.tencent.com/api/614/88099"
+        }
+      ]
+    },
+    {
+      "category": "RemoteWrite相关接口",
+      "category_en": "RemoteWrite",
+      "actions": [
+        {
+          "action": "DescribeRemoteWriteTasks",
+          "url": "https://cloud.tencent.com/api/614/134201"
+        },
+        {
+          "action": "DeleteRemoteWriteTask",
+          "url": "https://cloud.tencent.com/api/614/134202"
+        },
+        {
+          "action": "CreateRemoteWriteTask",
+          "url": "https://cloud.tencent.com/api/614/134203"
+        },
+        {
+          "action": "ModifyRemoteWriteTask",
+          "url": "https://cloud.tencent.com/api/614/134200"
+        }
+      ]
+    },
+    {
+      "category": "云产品接入相关接口",
+      "category_en": "Cloud product ingestion",
+      "actions": [
+        {
+          "action": "DescribeCloudProductLogTasks",
+          "url": "https://cloud.tencent.com/api/614/117419"
+        },
+        {
+          "action": "CreateCloudProductLogCollection",
+          "url": "https://cloud.tencent.com/api/614/117421"
+        },
+        {
+          "action": "DeleteCloudProductLogCollection",
+          "url": "https://cloud.tencent.com/api/614/117420"
+        },
+        {
+          "action": "ModifyCloudProductLogCollection",
+          "url": "https://cloud.tencent.com/api/614/117418"
+        }
+      ]
+    },
+    {
+      "category": "统一消费相关接口",
+      "category_en": "Unified consumption",
+      "actions": [
+        {
+          "action": "CommitConsumerOffsets",
+          "url": "https://cloud.tencent.com/api/614/126716"
+        },
+        {
+          "action": "CreateConsumerGroup",
+          "url": "https://cloud.tencent.com/api/614/126715"
+        },
+        {
+          "action": "DeleteConsumerGroup",
+          "url": "https://cloud.tencent.com/api/614/126714"
+        },
+        {
+          "action": "DescribeConsumerGroups",
+          "url": "https://cloud.tencent.com/api/614/126713"
+        },
+        {
+          "action": "DescribeConsumerOffsets",
+          "url": "https://cloud.tencent.com/api/614/126712"
+        },
+        {
+          "action": "ModifyConsumerGroup",
+          "url": "https://cloud.tencent.com/api/614/126711"
+        },
+        {
+          "action": "SendConsumerHeartbeat",
+          "url": "https://cloud.tencent.com/api/614/126710"
+        }
+      ]
+    },
+    {
+      "category": "AI相关接口",
+      "category_en": "AI",
+      "actions": [
+        {
+          "action": "ChatCompletions",
+          "url": "https://cloud.tencent.com/api/614/130043"
+        }
+      ]
+    },
+    {
+      "category": "投递DLC任务相关接口",
+      "category_en": "DLC delivery task",
+      "actions": [
+        {
+          "action": "DescribeDlcDelivers",
+          "url": "https://cloud.tencent.com/api/614/125884"
+        },
+        {
+          "action": "CreateDlcDeliver",
+          "url": "https://cloud.tencent.com/api/614/125886"
+        },
+        {
+          "action": "DeleteDlcDeliver",
+          "url": "https://cloud.tencent.com/api/614/125885"
+        },
+        {
+          "action": "ModifyDlcDeliver",
+          "url": "https://cloud.tencent.com/api/614/125883"
+        }
+      ]
+    },
+    {
+      "category": "es数据导入任务相关接口",
+      "category_en": "Elasticsearch data import task",
+      "actions": [
+        {
+          "action": "CreateEsRecharge",
+          "url": "https://cloud.tencent.com/api/614/126743"
+        },
+        {
+          "action": "DescribeEsRechargePreview",
+          "url": "https://cloud.tencent.com/api/614/126741"
+        },
+        {
+          "action": "ModifyEsRecharge",
+          "url": "https://cloud.tencent.com/api/614/126739"
+        },
+        {
+          "action": "DeleteEsRecharge",
+          "url": "https://cloud.tencent.com/api/614/126742"
+        },
+        {
+          "action": "DescribeEsRecharges",
+          "url": "https://cloud.tencent.com/api/614/126740"
+        }
+      ]
+    },
+    {
+      "category": "Splunk投递相关接口",
+      "category_en": "Splunk delivery",
+      "actions": [
+        {
+          "action": "CreateSplunkDeliver",
+          "url": "https://cloud.tencent.com/api/614/126749"
+        },
+        {
+          "action": "DeleteSplunkDeliver",
+          "url": "https://cloud.tencent.com/api/614/126748"
+        },
+        {
+          "action": "DescribeSplunkDelivers",
+          "url": "https://cloud.tencent.com/api/614/126747"
+        },
+        {
+          "action": "DescribeSplunkPreview",
+          "url": "https://cloud.tencent.com/api/614/126746"
+        },
+        {
+          "action": "ModifySplunkDeliver",
+          "url": "https://cloud.tencent.com/api/614/126745"
+        }
+      ]
+    },
+    {
+      "category": "资源图谱相关接口",
+      "category_en": "Resource graph",
+      "actions": [
+        {
+          "action": "CreateResourceGraph",
+          "url": "https://cloud.tencent.com/api/614/137648"
+        },
+        {
+          "action": "DeleteResourceGraph",
+          "url": "https://cloud.tencent.com/api/614/137647"
+        },
+        {
+          "action": "DescribeResourceGraphDetail",
+          "url": "https://cloud.tencent.com/api/614/137646"
+        },
+        {
+          "action": "DescribeResourceGraphs",
+          "url": "https://cloud.tencent.com/api/614/137644"
+        },
+        {
+          "action": "ModifyResourceGraph",
+          "url": "https://cloud.tencent.com/api/614/137643"
+        },
+        {
+          "action": "DescribeResourceGraphFailureDetail",
+          "url": "https://cloud.tencent.com/api/614/137645"
+        },
+        {
+          "action": "RetryResourceGraph",
+          "url": "https://cloud.tencent.com/api/614/137642"
+        }
+      ]
+    },
+    {
+      "category": "资源图谱-数据接入相关接口",
+      "category_en": "Resource graph - data ingestion",
+      "actions": [
+        {
+          "action": "CreateResourceGraphProductIngestTask",
+          "url": "https://cloud.tencent.com/api/614/137662"
+        },
+        {
+          "action": "DescribeResourceGraphProductIngestTaskDetail",
+          "url": "https://cloud.tencent.com/api/614/137659"
+        },
+        {
+          "action": "DescribeResourceGraphProductIngestTaskList",
+          "url": "https://cloud.tencent.com/api/614/137658"
+        },
+        {
+          "action": "ModifyResourceGraphProductIngestTask",
+          "url": "https://cloud.tencent.com/api/614/137656"
+        },
+        {
+          "action": "DeleteResourceGraphProductIngestTask",
+          "url": "https://cloud.tencent.com/api/614/137661"
+        },
+        {
+          "action": "DescribeResourceGraphIngestTaskFailureDetail",
+          "url": "https://cloud.tencent.com/api/614/137660"
+        },
+        {
+          "action": "DescribeResourceGraphTkeClusterStatus",
+          "url": "https://cloud.tencent.com/api/614/137657"
+        },
+        {
+          "action": "RetryResourceGraphProductIngestTask",
+          "url": "https://cloud.tencent.com/api/614/137655"
+        }
+      ]
+    },
+    {
+      "category": "资源图谱-资源视图相关接口",
+      "category_en": "Resource graph - resource view",
+      "actions": [
+        {
+          "action": "DescribeResourceGraphEntities",
+          "url": "https://cloud.tencent.com/api/614/137653"
+        },
+        {
+          "action": "DescribeResourceGraphEntityDependency",
+          "url": "https://cloud.tencent.com/api/614/137652"
+        },
+        {
+          "action": "DescribeResourceGraphEntityDetail",
+          "url": "https://cloud.tencent.com/api/614/137651"
+        },
+        {
+          "action": "ModifyResourceGraphEntityTopicsRelation",
+          "url": "https://cloud.tencent.com/api/614/137650"
+        }
+      ]
+    },
+    {
+      "category": "Agent可观测相关接口",
+      "category_en": "Agent observability",
+      "actions": [
+        {
+          "action": "CreateAgentApplication",
+          "url": "https://cloud.tencent.com/api/614/134210"
+        },
+        {
+          "action": "DeleteAgentApplication",
+          "url": "https://cloud.tencent.com/api/614/134209"
+        },
+        {
+          "action": "ModifyAgentApplication",
+          "url": "https://cloud.tencent.com/api/614/134207"
+        },
+        {
+          "action": "DescribeAgentApplications",
+          "url": "https://cloud.tencent.com/api/614/134208"
+        }
+      ]
+    },
+    {
+      "category": "OpenClaw相关接口",
+      "category_en": "OpenClaw",
+      "actions": [
+        {
+          "action": "OpenClawService",
+          "url": "https://cloud.tencent.com/api/614/129456"
+        }
+      ]
+    },
+    {
+      "category": "跨账号投递相关接口",
+      "category_en": "Cross-account delivery",
+      "actions": [
+        {
+          "action": "CreateCLSDeliverTask",
+          "url": "https://cloud.tencent.com/api/614/138200"
+        },
+        {
+          "action": "DeleteCLSDeliverTask",
+          "url": "https://cloud.tencent.com/api/614/138199"
+        },
+        {
+          "action": "ModifyCLSDeliverTask",
+          "url": "https://cloud.tencent.com/api/614/138197"
+        },
+        {
+          "action": "DescribeCLSDeliverTasks",
+          "url": "https://cloud.tencent.com/api/614/138198"
+        }
+      ]
+    },
+    {
+      "category": "查询视图相关接口",
+      "category_en": "Query view",
+      "actions": [
+        {
+          "action": "CreateSearchView",
+          "url": "https://cloud.tencent.com/api/614/130943"
+        },
+        {
+          "action": "DeleteSearchView",
+          "url": "https://cloud.tencent.com/api/614/130942"
+        },
+        {
+          "action": "ModifySearchView",
+          "url": "https://cloud.tencent.com/api/614/130940"
+        },
+        {
+          "action": "DescribeSearchViews",
+          "url": "https://cloud.tencent.com/api/614/130941"
+        }
+      ]
+    },
+    {
+      "category": "AWS数据导入相关接口",
+      "category_en": "AWS data import",
+      "actions": [
+        {
+          "action": "SearchS3RechargeInfo",
+          "url": "https://cloud.tencent.com/api/614/134212"
+        },
+        {
+          "action": "CreateS3Recharge",
+          "url": "https://cloud.tencent.com/api/614/134216"
+        },
+        {
+          "action": "ModifyS3Recharge",
+          "url": "https://cloud.tencent.com/api/614/134213"
+        },
+        {
+          "action": "DeleteS3Recharge",
+          "url": "https://cloud.tencent.com/api/614/134215"
+        },
+        {
+          "action": "DescribeS3Recharges",
+          "url": "https://cloud.tencent.com/api/614/134214"
+        }
+      ]
+    },
+    {
+      "category": "网络应用相关接口",
+      "category_en": "Network application",
+      "actions": [
+        {
+          "action": "DescribeNetworkApplicationDetail",
+          "url": "https://cloud.tencent.com/api/614/129004"
+        },
+        {
+          "action": "DescribeNetworkApplications",
+          "url": "https://cloud.tencent.com/api/614/129003"
+        },
+        {
+          "action": "CreateNetworkApplication",
+          "url": "https://cloud.tencent.com/api/614/129006"
+        },
+        {
+          "action": "DeleteNetworkApplication",
+          "url": "https://cloud.tencent.com/api/614/129005"
+        },
+        {
+          "action": "ModifyNetworkApplication",
+          "url": "https://cloud.tencent.com/api/614/129002"
+        }
+      ]
+    },
+    {
+      "category": "日志修改及删除相关接口",
+      "category_en": "Log modification & deletion",
+      "actions": [
+        {
+          "action": "DeleteLog",
+          "url": "https://cloud.tencent.com/api/614/135612"
+        },
+        {
+          "action": "ModifyLog",
+          "url": "https://cloud.tencent.com/api/614/135611"
+        }
+      ]
+    }
+  ]
+}
