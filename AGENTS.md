@@ -16,6 +16,8 @@
 | 投递到 COS/CKafka/SCF | `docs/40-deliver/delivery-matrix.md` | 对应投递文档 |
 | 仪表盘 / 告警 | `docs/50-observe/dashboard.md` / `alarm.md` | `docs/50-observe/metrics.md` |
 | 让 AI 查日志 | `docs/60-ai/mcp-server.md` | `docs/60-ai/nl2query.md` |
+| 查接口 / API 参考 | `docs/api-reference.md` | `docs/api-cheatsheet.md`、`schemas/api-index.json` |
+| 整体架构 / 能力边界 | `docs/00-start/architecture.md` | `docs/00-start/capability-map.md` |
 | 配额 / 计费 / 权限 / 报错 | `docs/90-ops/` 对应文件 | `docs/90-ops/troubleshooting.md` |
 | 最近能力变化 | `CHANGELOG.md` | `docs/90-ops/release-notes.md` |
 

@@ -10,3 +10,10 @@
 - 新增 `llms.txt` / `llms-full.txt` 与 `AGENTS.md` 意图路由。
 - 新增官网漂移检测脚本 `scripts/verify_official.py`。
 
+### Changed
+
+- 产品定位改为 PaaS 与 AI 云原生产品（去除 SaaS 表述）。
+- 新增 `docs/00-start/architecture.md`（中英）与出向通道、告警渠道矩阵。
+- 新增 `docs/api-reference.md`（中英）与 `schemas/api-index.json`：40 分类 /
+  231 接口，含中文名与用途，由 `scripts/sync_api.py` 从官方 API 中心生成。
+

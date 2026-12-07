@@ -12,15 +12,12 @@ status: ga
 
 Add an output plugin at the end of the pipeline.
 
-## Config (placeholder)
+## Config (field names per the official plugin)
 
 ```conf
 output {
   cls {
-    secret_id => "<SecretId>"
-    secret_key => "<SecretKey>"
-    region => "<Region>"
-    topic_id => "<TopicId>"
+    # region / topic / secret fields: see the official plugin params
   }
 }
 ```

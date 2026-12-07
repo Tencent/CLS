@@ -14,11 +14,11 @@ LogListener 是 CLS 官方采集器，运行在主机/K8s 节点上，负责采�
 
 ## 安装（Linux）
 
-以官网安装脚本为准（占位）：
+以控制台「安装 LogListener」页生成的一键命令为准，下面仅为结构示意（非真实地址）：
 
 ```bash
-# 从官网控制台获取最新安装命令，示例结构：
-curl -fsSL https://mirrors.tencent.com/install/cls/loglistener.sh | sh
+# 示例结构，请替换为控制台给出的真实命令：
+curl -fsSL https://<安装脚本地址> | sh
 ```
 
 安装时关联机器组（`-i` 机器组标识等参数以版本为准）。

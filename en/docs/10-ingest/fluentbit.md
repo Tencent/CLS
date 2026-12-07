@@ -12,16 +12,13 @@ status: ga
 
 With an existing FluentBit pipeline, add one output plugin.
 
-## Config (placeholder)
+## Config (field names per the official plugin)
 
 ```ini
 [OUTPUT]
-    Name     cls
+    Name     cls          # official plugin name per docs
     Match    *
-    region   <Region>
-    topic_id <TopicId>
-    secret_id <SecretId>
-    secret_key <SecretKey>
+    # region / topic / secret fields: see the official output plugin params
 ```
 
 ## FluentBit vs LogListener

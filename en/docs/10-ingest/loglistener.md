@@ -14,10 +14,11 @@ LogListener is the official CLS collector running on hosts/K8s nodes.
 
 ## Install (Linux)
 
-Use the official script (placeholder):
+Use the one-command installer shown in the console's "Install LogListener" page.
+The snippet below is structural only (not a real URL):
 
 ```bash
-curl -fsSL https://mirrors.tencent.com/install/cls/loglistener.sh | sh
+curl -fsSL https://<install-script-url> | sh
 ```
 
 ## Ingest config (JSON shape)

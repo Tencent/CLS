@@ -12,16 +12,13 @@ status: ga
 
 已有 FluentBit 采集链时，加一个 output 插件即可，避免重装采集器。
 
-## 配置（占位）
+## 配置（字段名以官方插件为准）
 
 ```ini
 [OUTPUT]
-    Name     cls
+    Name     cls          # 官方插件名以文档为准
     Match    *
-    region   <Region>
-    topic_id <TopicId>
-    secret_id <SecretId>
-    secret_key <SecretKey>
+    # 其余字段（地域/主题/密钥）见官网输出插件参数
 ```
 
 ## 与 LogListener 的取舍

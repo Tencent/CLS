@@ -12,15 +12,12 @@ status: ga
 
 在 Logstash pipeline 末尾加 output 插件。
 
-## 配置（占位）
+## 配置（字段名以官方插件为准）
 
 ```conf
 output {
   cls {
-    secret_id => "<SecretId>"
-    secret_key => "<SecretKey>"
-    region => "<Region>"
-    topic_id => "<TopicId>"
+    # 地域 / 主题 / 密钥等字段见官方插件参数
   }
 }
 ```
