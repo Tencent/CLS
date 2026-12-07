@@ -6,6 +6,11 @@ CLS（Cloud Log Service，日志服务）是一体化可观测 PaaS、AI 云原�
 采集、存储、检索分析、加工、投递与告警。本仓库不镜像官网文档，而是把官网中
 「AI 最需要、开发者最常卡住」的部分，重写为自包含、可执行、可验证的内容。
 
+**快速入口**
+
+- 产品介绍：[https://cloud.tencent.com/product/cls](https://cloud.tencent.com/product/cls)
+- 控制台：[https://console.cloud.tencent.com/cls](https://console.cloud.tencent.com/cls)
+
 ## 它能干什么
 
 | 能力 | 一句话 | 目录 |

@@ -9,6 +9,11 @@ metrics. This repository is not a mirror of the official docs. It rewrites the
 parts an AI or a developer needs most into self-contained, runnable, verifiable
 content.
 
+**Quick links**
+
+- Product: [https://cloud.tencent.com/product/cls](https://cloud.tencent.com/product/cls)
+- Console: [https://console.cloud.tencent.com/cls](https://console.cloud.tencent.com/cls)
+
 ## Capabilities
 
 | Area | One-liner | Directory |
