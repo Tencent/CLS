@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate llms.txt (index) and llms-full.txt (concatenation) from front-matter."""
+"""Generate llms.txt / llms-full.txt (Chinese) and their English counterparts."""
 from __future__ import annotations
 
 import sys
@@ -27,33 +27,50 @@ def body(text: str) -> str:
     return text[end + 4:] if end != -1 else text
 
 
-def main() -> int:
+def build(glob: str, heading: str, tagline: str, index_name: str, full_name: str) -> int:
     entries: list[tuple[str, dict]] = []
-    for path in sorted(ROOT.glob("docs/**/*.md")):
+    for path in sorted(ROOT.glob(glob)):
         text = path.read_text(encoding="utf-8")
         fm = parse_frontmatter(text)
         if fm:
             entries.append((path.relative_to(ROOT).as_posix(), fm))
 
-    lines = ["# 腾讯云 CLS", "> 一体化日志服务：采集、存储、检索分析、加工、投递、告警。", ""]
+    lines = [heading, tagline, ""]
     group = ""
     for rel, fm in entries:
-        cat = rel.split("/")[1]
+        cat = rel.split("/")[-2]
         if cat != group:
             group = cat
             lines.append(f"## {cat}")
         question = fm.get("question", fm.get("title", ""))
         lines.append(f"- {rel} — {question}")
-    (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / index_name).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     full = []
     for rel, _ in entries:
         full.append(f"# FILE: {rel}\n")
         full.append(body((ROOT / rel).read_text(encoding="utf-8")))
         full.append("\n")
-    (ROOT / "llms-full.txt").write_text("\n".join(full), encoding="utf-8")
+    (ROOT / full_name).write_text("\n".join(full), encoding="utf-8")
+    return len(entries)
 
-    print(f"OK: wrote llms.txt ({len(entries)} entries) and llms-full.txt.")
+
+def main() -> int:
+    zh = build(
+        "docs/**/*.md",
+        "# 腾讯云 CLS",
+        "> 一体化日志服务：采集、存储、检索分析、加工、投递、告警。",
+        "llms.txt",
+        "llms-full.txt",
+    )
+    en = build(
+        "en/docs/**/*.md",
+        "# Tencent Cloud CLS",
+        "> Integrated log service: ingest, store, search & analyze, process, deliver, alert.",
+        "llms.en.txt",
+        "llms-full.en.txt",
+    )
+    print(f"OK: wrote llms.txt ({zh}) / llms.en.txt ({en}) and full concatenations.")
     return 0
 
 

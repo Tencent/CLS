@@ -6,4 +6,5 @@ node_modules/
 target/
 *.log
 llms-full.txt
+llms-full.en.txt
 

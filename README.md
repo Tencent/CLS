@@ -40,8 +40,10 @@ CLS（Cloud Log Service，日志服务）是一体化可观测 PaaS、AI 云原�
 ## 给 AI 用
 
 - `llms.txt`：精简索引，先读这个。
+- `llms.en.txt`：英文版索引。
 - `llms-full.txt`：全量拼接，适合一次性塞进长上下文。
 - `AGENTS.md`：意图路由表，回答 CLS 问题前先看它。
+- `docs/api-reference.md` + `schemas/api-index.json`：全量 API 索引（机器可读）。
 - 每篇文档带 front-matter（`question` / `outputs` / `official` / `verified`）。
 
 ## 目录
@@ -52,6 +54,7 @@ en/docs/       英文文档
 examples/      可运行示例（Python / Go / Node / Java / K8s / Docker）
 schemas/       主题、索引、告警、CRD、采集配置的 JSON/YAML 契约
 scripts/       校验、生成索引、官网漂移检测
+llms.txt       中文 AI 索引（llms.en.txt 为英文索引）
 ```
 
 ## 与官网文档平台的关系

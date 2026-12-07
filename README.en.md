@@ -43,8 +43,10 @@ Fill `.env` and use `make run` to actually call the service.
 ## For AI agents
 
 - `llms.txt`: concise index, read first.
+- `llms.en.txt`: English index.
 - `llms-full.txt`: full concatenation for long-context models.
 - `AGENTS.md`: intent-routing table; read before answering CLS questions.
+- `docs/api-reference.md` + `schemas/api-index.json`: full API index (machine-readable).
 - Every doc has front-matter (`question` / `outputs` / `official` / `verified`).
 
 ## Layout
@@ -55,6 +57,7 @@ en/docs/       English docs
 examples/      Runnable examples (Python / Go / Node / Java / K8s / Docker)
 schemas/       JSON/YAML contracts for topics, indexes, alarms, CRDs
 scripts/       Validation, index generation, official-doc drift detection
+llms.txt       Chinese AI index (llms.en.txt for English)
 ```
 
 ## Relationship to the official doc site

@@ -1,0 +1,60 @@
+# Tencent Cloud CLS
+> Integrated log service: ingest, store, search & analyze, process, deliver, alert.
+
+## 00-start
+- en/docs/00-start/architecture.md — What are CLS's architecture, protocols, analytics, storage tiers, alerts, and egress?
+- en/docs/00-start/capability-map.md — What capabilities does CLS have?
+- en/docs/00-start/concepts.md — What are logset, topic, machine group, index, partition?
+- en/docs/00-start/pricing-model.md — How is CLS billed and how do I save money?
+- en/docs/00-start/quickstart-5min.md — How do I see one log right now?
+- en/docs/00-start/what-is-cls.md — What is CLS and what can it do?
+## 10-ingest
+- en/docs/10-ingest/api-upload.md — How do I upload logs over HTTP without an SDK?
+- en/docs/10-ingest/appender.md — How do I connect Java to CLS without code changes?
+- en/docs/10-ingest/cloud-products.md — How do cloud products ship logs to CLS with one click?
+- en/docs/10-ingest/data-import.md — How do I import historical log files?
+- en/docs/10-ingest/decision-tree.md — Which ingestion method should I use?
+- en/docs/10-ingest/fluentbit.md — How do I ship logs to CLS with FluentBit?
+- en/docs/10-ingest/kafka.md — How do I ship logs to CLS over Kafka protocol?
+- en/docs/10-ingest/kubernetes.md — How do I collect logs from self-hosted Kubernetes?
+- en/docs/10-ingest/loglistener.md — How do I install LogListener, bind machine groups, write ingest config?
+- en/docs/10-ingest/logstash.md — How do I ship logs to CLS with Logstash?
+- en/docs/10-ingest/nginx.md — How do I collect Nginx logs and extract fields?
+- en/docs/10-ingest/sdk-upload.md — How do I write logs to CLS from code?
+- en/docs/10-ingest/syslog.md — How do I ingest network-device/system logs via Syslog?
+- en/docs/10-ingest/tke.md — How do I enable log collection on TKE?
+## 20-search
+- en/docs/20-search/cql.md — How do I write key:value, wildcard, and regex search?
+- en/docs/20-search/index-tuning.md — Search is slow or indexing is too expensive?
+- en/docs/20-search/recipes.md — Give me ready-to-use CLS queries
+- en/docs/20-search/search-basics.md — Why can't I find my logs, and how do I configure indexes?
+- en/docs/20-search/sql-functions.md — What date, JSON, regex, and aggregate functions exist?
+- en/docs/20-search/sql.md — How do I write count, group by, and time queries?
+## 30-process
+- en/docs/30-process/data-process.md — How do I mask, extract, or route before storage?
+- en/docs/30-process/scheduled-sql.md — How do I run scheduled aggregation and persist results?
+## 40-deliver
+- en/docs/40-deliver/ckafka.md — How do I ship logs to a message queue for re-consumption?
+- en/docs/40-deliver/consumption.md — How do I consume CLS logs from my own program?
+- en/docs/40-deliver/cos.md — How do I archive logs to object storage?
+- en/docs/40-deliver/delivery-matrix.md — Where should I ship my logs, and what are the trade-offs?
+- en/docs/40-deliver/scf.md — How do I trigger functions with logs?
+## 50-observe
+- en/docs/50-observe/alarm.md — How do I get notified when something breaks?
+- en/docs/50-observe/dashboard.md — How do I build a log dashboard?
+- en/docs/50-observe/metrics.md — Can metrics and logs be viewed together?
+- en/docs/50-observe/resource-graph.md — How do I locate related resources when something breaks?
+## 60-ai
+- en/docs/60-ai/agent-integration.md — How do I wire CLS into my own agent?
+- en/docs/60-ai/mcp-server.md — How do I let Claude/Cursor query my CLS logs directly?
+- en/docs/60-ai/nl2query.md — How do I translate user intent into CLS queries?
+- en/docs/60-ai/skill.md — Is there a CLS AI Skill, and how do I install it?
+## 90-ops
+- en/docs/90-ops/billing.md — Where does money go, and how do I attribute cost per topic?
+- en/docs/90-ops/iam.md — How do I grant permissions and use sub-accounts/API keys?
+- en/docs/90-ops/quotas.md — What are CLS limits?
+- en/docs/90-ops/release-notes.md — What changed recently in CLS?
+- en/docs/90-ops/troubleshooting.md — What do I do when something breaks?
+## docs
+- en/docs/api-cheatsheet.md — What are the high-frequency APIs and how do I sign?
+- en/docs/api-reference.md — What APIs does CLS expose, and where is the full list?
