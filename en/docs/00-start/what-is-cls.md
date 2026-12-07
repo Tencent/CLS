@@ -10,7 +10,8 @@ status: ga
 
 # What is CLS
 
-CLS (Cloud Log Service) is an integrated observability SaaS. Centered on logs, it
+CLS (Cloud Log Service) is an integrated observability PaaS and AI-native cloud
+product. Centered on logs, it
 chains ingestion, storage, search & analytics, processing, delivery, and alerting
 into one pipeline.
 

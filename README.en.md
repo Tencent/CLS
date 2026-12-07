@@ -2,7 +2,8 @@
 
 **A machine- and developer-readable handbook + runnable examples for CLS.**
 
-CLS (Cloud Log Service) is an integrated observability SaaS covering ingestion,
+CLS (Cloud Log Service) is an integrated observability PaaS and AI-native cloud
+product covering ingestion,
 storage, search & analytics, processing, delivery, and alerting for logs and
 metrics. This repository is not a mirror of the official docs. It rewrites the
 parts an AI or a developer needs most into self-contained, runnable, verifiable
