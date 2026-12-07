@@ -1,0 +1,11 @@
+{
+  "Name": "error-spike",
+  "AlarmTargets": [
+    { "TopicId": "<TopicId>", "Query": "status:>=500 | SELECT count(*) AS c" }
+  ],
+  "Condition": "$1.c > 100",
+  "TriggerCount": 1,
+  "AlarmPeriod": 5,
+  "NoticeReceivers": ["<UIN>"]
+}
+

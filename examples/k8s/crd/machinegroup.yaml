@@ -1,0 +1,9 @@
+apiVersion: cls.cloud.tencent.com/v1
+kind: MachineGroup
+metadata:
+  name: worker-group
+spec:
+  type: label
+  labels:
+    - key: node-role.kubernetes.io/worker
+

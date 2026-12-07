@@ -1,0 +1,13 @@
+<configuration>
+  <appender name="CLS" class="com.tencentcloudapi.cls.logback.ClsLogbackAppender">
+      <secretId><SecretId></secretId>
+      <secretKey><SecretKey></secretKey>
+      <region><Region></region>
+      <topicId><TopicId></topicId>
+      <totalSizeInBytes>104857600</totalSizeInBytes>
+  </appender>
+  <root level="INFO">
+      <appender-ref ref="CLS"/>
+  </root>
+</configuration>
+

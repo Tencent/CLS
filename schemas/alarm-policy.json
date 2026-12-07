@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/cls/alarm-policy.json",
+  "title": "CLS Alarm Policy",
+  "type": "object",
+  "required": ["Name", "AlarmTargets", "Condition", "TriggerCount", "AlarmPeriod", "NoticeReceivers"],
+  "properties": {
+    "Name": { "type": "string" },
+    "AlarmTargets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["TopicId", "Query"],
+        "properties": {
+          "TopicId": { "type": "string" },
+          "Query": { "type": "string", "description": "CQL/SQL expression, e.g. status:>=500 | SELECT count(*) AS c" },
+          "Number": { "type": "integer", "description": "Index of the value compared" },
+          "StartTimeOffset": { "type": "integer" },
+          "EndTimeOffset": { "type": "integer" }
+        }
+      }
+    },
+    "Condition": { "type": "string", "description": "e.g. $1.c > 100" },
+    "TriggerCount": { "type": "integer", "minimum": 1 },
+    "AlarmPeriod": { "type": "integer", "minimum": 1 },
+    "NoticeReceivers": { "type": "array", "items": { "type": "string" } }
+  }
+}
+

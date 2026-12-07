@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/cls/loglistener-config.json",
+  "title": "CLS LogListener Ingest Config",
+  "type": "object",
+  "required": ["paths", "log_type"],
+  "properties": {
+    "paths": { "type": "array", "items": { "type": "string" } },
+    "log_type": { "type": "string", "enum": ["minimalist_log", "multiline_log", "json_log", "delimiter_log", "regex_log"] },
+    "exclude_paths": { "type": "array", "items": { "type": "string" } },
+    "extract_rule": {
+      "type": "object",
+      "properties": {
+        "first_line_regex": { "type": "string" },
+        "keys": { "type": "array", "items": { "type": "string" } },
+        "delimiter": { "type": "string" },
+        "time_key": { "type": "string" },
+        "time_format": { "type": "string" }
+      }
+    }
+  }
+}
+

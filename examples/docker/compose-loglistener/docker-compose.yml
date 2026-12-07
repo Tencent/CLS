@@ -1,0 +1,11 @@
+services:
+  loglistener:
+    image: ccr.ccs.tencentyun.com/cls/loglistener:latest
+    environment:
+      SECRET_ID: ${TENCENTCLOUD_SECRET_ID}
+      SECRET_KEY: ${TENCENTCLOUD_SECRET_KEY}
+      REGION: ${TENCENTCLOUD_REGION}
+      TOPIC_ID: ${CLS_TOPIC_ID}
+    volumes:
+      - ./logs:/logs
+

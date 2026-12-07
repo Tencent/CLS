@@ -1,0 +1,8 @@
+{
+  "name": "cls-kafka-producer",
+  "version": "0.1.0",
+  "dependencies": {
+    "kafkajs": "^2.2.0"
+  }
+}
+

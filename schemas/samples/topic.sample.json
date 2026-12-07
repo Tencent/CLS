@@ -1,0 +1,9 @@
+{
+  "LogsetId": "<LogsetId>",
+  "TopicName": "nginx-access",
+  "PartitionCount": 1,
+  "Period": 30,
+  "StorageType": "hot",
+  "Tags": [{ "Key": "app", "Value": "nginx" }]
+}
+

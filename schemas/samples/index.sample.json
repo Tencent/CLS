@@ -1,0 +1,13 @@
+{
+  "TopicId": "<TopicId>",
+  "Rule": {
+    "FullText": { "CaseSensitive": false, "Tokenizer": "" },
+    "KeyValue": {
+      "CaseSensitive": false,
+      "KeyValues": [
+        { "Key": "status", "Value": { "Type": "long", "SqlFlag": true } }
+      ]
+    }
+  }
+}
+

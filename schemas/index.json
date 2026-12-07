@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/cls/index.json",
+  "title": "CLS Index Config",
+  "type": "object",
+  "required": ["TopicId", "Rule"],
+  "properties": {
+    "TopicId": { "type": "string" },
+    "Rule": {
+      "type": "object",
+      "required": ["FullText"],
+      "properties": {
+        "FullText": {
+          "type": "object",
+          "required": ["CaseSensitive", "Tokenizer"],
+          "properties": {
+            "CaseSensitive": { "type": "boolean" },
+            "Tokenizer": { "type": "string", "enum": ["", "@&?|#()='\",;:<>[]{}/ \n\t\r"] },
+            "ContainZH": { "type": "boolean" }
+          }
+        },
+        "KeyValue": {
+          "type": "object",
+          "properties": {
+            "CaseSensitive": { "type": "boolean" },
+            "KeyValues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["Key", "Value"],
+                "properties": {
+                  "Key": { "type": "string" },
+                  "Value": {
+                    "type": "object",
+                    "properties": {
+                      "Type": { "type": "string", "enum": ["text", "long", "double"] },
+                      "Tokenizer": { "type": "string" },
+                      "SqlFlag": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

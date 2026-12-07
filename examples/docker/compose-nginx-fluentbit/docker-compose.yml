@@ -1,0 +1,13 @@
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./logs:/var/log/nginx
+  fluentbit:
+    image: fluent/fluent-bit:latest
+    volumes:
+      - ./logs:/logs:ro
+      - ./fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+

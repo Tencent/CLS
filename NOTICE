@@ -1,0 +1,30 @@
+Tencent Cloud CLS knowledge repository
+Copyright 2026 Tencent Cloud CLS maintainers
+
+This repository contains documentation rewritten from the official
+Tencent Cloud CLS documentation site. The rewritten content is licensed
+under CC BY 4.0; code samples and tooling are licensed under Apache-2.0.
+
+Short technical excerpts (field tables, error codes, terminology) that
+remain close to the original retain their source. Each document records
+its source URL in its front-matter `official:` field. The documents
+referenced in this repository include, but are not limited to:
+
+  - 产品概述: https://cloud.tencent.com/document/product/614/11254
+  - 产品优势: https://cloud.tencent.com/document/product/614/11265
+  - 快速体验 CLS: https://cloud.tencent.com/document/product/614/64538
+  - 采集概述: https://cloud.tencent.com/document/product/614/33494
+  - 语法规则: https://cloud.tencent.com/document/product/614/47044
+  - 索引配置: https://cloud.tencent.com/document/product/614/50922
+  - 通过 MCP Server/Dify Tool 查询日志:
+    https://cloud.tencent.com/document/product/614/118699
+  - 通过 Skill 使用 CLS:
+    https://cloud.tencent.com/document/product/614/134711
+  - 采集 TKE K8s 集群日志:
+    https://cloud.tencent.com/document/product/614/101449
+  - 动态与公告: https://cloud.tencent.com/document/product/614/140981
+
+This is a community-style knowledge repository, not an official product
+document mirror. For authoritative and up-to-date product documentation,
+always refer to the official site linked above.
+

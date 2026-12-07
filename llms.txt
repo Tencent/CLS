@@ -1,0 +1,58 @@
+# 腾讯云 CLS
+> 一体化日志服务：采集、存储、检索分析、加工、投递、告警。
+
+## 00-start
+- docs/00-start/capability-map.md — CLS 有哪些能力？能帮我干什么？
+- docs/00-start/concepts.md — 日志集、日志主题、机器组、索引、分区分别是什么？
+- docs/00-start/pricing-model.md — CLS 怎么收费？会不会很贵？怎么省钱？
+- docs/00-start/quickstart-5min.md — 我现在就想看到一条日志，怎么做？
+- docs/00-start/what-is-cls.md — CLS 是什么？能干什么？
+## 10-ingest
+- docs/10-ingest/api-upload.md — 不用 SDK，怎么直接 HTTP 上传日志？
+- docs/10-ingest/appender.md — Java 项目怎么零改造接 CLS？
+- docs/10-ingest/cloud-products.md — 云产品日志怎么一键接入 CLS？
+- docs/10-ingest/data-import.md — 有一堆历史日志文件，怎么导入 CLS？
+- docs/10-ingest/decision-tree.md — 我该用哪种方式把日志接入 CLS？
+- docs/10-ingest/fluentbit.md — 已有 FluentBit，怎么把日志送到 CLS？
+- docs/10-ingest/kafka.md — 我走 Kafka 协议怎么把日志送到 CLS？
+- docs/10-ingest/kubernetes.md — 自建 Kubernetes 集群怎么采日志？
+- docs/10-ingest/loglistener.md — LogListener 怎么安装、机器组怎么绑定、采集配置怎么写？
+- docs/10-ingest/logstash.md — 已有 Logstash，怎么把日志送到 CLS？
+- docs/10-ingest/nginx.md — Nginx 访问日志怎么采、字段怎么提取？
+- docs/10-ingest/sdk-upload.md — 代码里怎么用 SDK 把日志写到 CLS？
+- docs/10-ingest/syslog.md — 网络设备 / 系统日志怎么通过 Syslog 接入？
+- docs/10-ingest/tke.md — TKE 上怎么一键开启日志采集？
+## 20-search
+- docs/20-search/cql.md — CQL 检索语句怎么写？key:value、通配符、正则怎么用？
+- docs/20-search/index-tuning.md — 查询慢、索引太贵怎么办？
+- docs/20-search/recipes.md — 给我直接能用的 CLS 检索/统计语句
+- docs/20-search/search-basics.md — 为什么日志查不到？索引怎么配？
+- docs/20-search/sql-functions.md — CLS 有哪些 SQL 函数？日期、JSON、正则、聚合怎么写？
+- docs/20-search/sql.md — CLS 的 SQL 统计怎么写？count、group by、时间字段怎么用？
+## 30-process
+- docs/30-process/data-process.md — 入库前想脱敏、提取字段、分发，怎么做？
+- docs/30-process/scheduled-sql.md — 想定时跑统计、把结果落地，怎么做？
+## 40-deliver
+- docs/40-deliver/ckafka.md — 怎么把日志送到消息队列做二次消费？
+- docs/40-deliver/consumption.md — 我程序里怎么直接消费 CLS 日志？
+- docs/40-deliver/cos.md — 怎么把日志归档到对象存储？
+- docs/40-deliver/delivery-matrix.md — 日志要送出去，送哪？各有什么取舍？
+- docs/40-deliver/scf.md — 怎么用日志触发函数做实时处理？
+## 50-observe
+- docs/50-observe/alarm.md — 日志出问题怎么通知我？
+- docs/50-observe/dashboard.md — 怎么做一块日志看板？
+- docs/50-observe/metrics.md — 指标能不能和日志一起看？
+- docs/50-observe/resource-graph.md — 出问题怎么定位关联资源？
+## 60-ai
+- docs/60-ai/agent-integration.md — 我要把 CLS 接进自己的 Agent，怎么做？
+- docs/60-ai/mcp-server.md — 怎么让 Claude/Cursor 直接查我的 CLS 日志？
+- docs/60-ai/nl2query.md — 用户自然语言怎么翻译成 CLS 查询语句？
+- docs/60-ai/skill.md — CLS 有没有 AI Skill？怎么装？
+## 90-ops
+- docs/90-ops/billing.md — 钱花在哪？怎么按主题归因成本？
+- docs/90-ops/iam.md — 权限怎么给？子账号和 API 密钥怎么用？
+- docs/90-ops/quotas.md — CLS 有什么上限？
+- docs/90-ops/release-notes.md — CLS 最近有什么变化？
+- docs/90-ops/troubleshooting.md — 出错了怎么办？
+## api-cheatsheet.md
+- docs/api-cheatsheet.md — 高频 API 有哪些？签名怎么做？

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: loglistener
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app: loglistener
+  template:
+    metadata:
+      labels:
+        app: loglistener
+    spec:
+      hostNetwork: true
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: loglistener
+          image: ccr.ccs.tencentyun.com/cls/loglistener:latest
+          volumeMounts:
+            - name: config
+              mountPath: /etc/loglistener
+      volumes:
+        - name: config
+          configMap:
+            name: loglistener-config
+

@@ -1,0 +1,9 @@
+{
+  "paths": ["/var/log/nginx/access.log*"],
+  "log_type": "delimiter_log",
+  "extract_rule": {
+    "keys": ["time", "level", "message"],
+    "delimiter": " "
+  }
+}
+

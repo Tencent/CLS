@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/cls/topic.json",
+  "title": "CLS Topic",
+  "type": "object",
+  "required": ["LogsetId", "TopicName"],
+  "properties": {
+    "LogsetId": { "type": "string", "description": "Logset ID, e.g. <LogsetId>" },
+    "TopicName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "PartitionCount": { "type": "integer", "minimum": 1, "default": 1 },
+    "Period": { "type": "integer", "description": "Retention days", "minimum": 1 },
+    "StorageType": { "type": "string", "enum": ["hot", "cold"], "default": "hot" },
+    "Tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Key", "Value"],
+        "properties": {
+          "Key": { "type": "string" },
+          "Value": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+  <Appenders>
+    <CLS name="CLS"
+         secretId="<SecretId>"
+         secretKey="<SecretKey>"
+         region="<Region>"
+         topicId="<TopicId>"/>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="CLS"/>
+    </Root>
+  </Loggers>
+</Configuration>
+

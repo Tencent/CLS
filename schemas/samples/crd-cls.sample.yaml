@@ -1,0 +1,12 @@
+apiVersion: cls.cloud.tencent.com/v1
+kind: LogConfig
+metadata:
+  name: app-log
+spec:
+  topicId: "<TopicId>"
+  inputDetail:
+    type: container_stdout
+  extractRule:
+    logType: json_log
+    keys: ["level", "message"]
+
