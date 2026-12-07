@@ -2,6 +2,7 @@
 > 一体化日志服务：采集、存储、检索分析、加工、投递、告警。
 
 ## 00-start
+- docs/00-start/architecture.md — CLS 的整体架构、接入协议、分析能力、存储分层、告警与出向通道是什么？
 - docs/00-start/capability-map.md — CLS 有哪些能力？能帮我干什么？
 - docs/00-start/concepts.md — 日志集、日志主题、机器组、索引、分区分别是什么？
 - docs/00-start/pricing-model.md — CLS 怎么收费？会不会很贵？怎么省钱？

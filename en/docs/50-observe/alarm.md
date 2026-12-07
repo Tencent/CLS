@@ -22,6 +22,10 @@ Policy = target + condition + period + notify channel.
 | Keyword hit | `panic`/`timeout` hit |
 | Delivery failure | Task keeps failing |
 
+## Notification channels
+
+WeCom Work, email, SMS, phone, WeChat, DingTalk, Feishu, custom callback (Webhook).
+
 ## Suppression & mute
 
 - Set notify frequency to avoid storms.

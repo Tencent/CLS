@@ -18,5 +18,13 @@ status: ga
 | DLC | Data lake | minutes | yes | Schema management |
 | Splunk/ES | Existing platform | varies | varies | Format conversion |
 
+Beyond delivery tasks, there are three egress channels:
+
+| Channel | Downstream examples | Fit |
+| --- | --- | --- |
+| Kafka protocol | Flink, Spark, ClickHouse, self-hosted Kafka | Realtime streaming |
+| Prometheus protocol | Grafana, VictoriaMetrics | Metric consumption |
+| API/SDK | Custom programs | Custom consumption |
+
 See [投递与消费](https://cloud.tencent.com/document/product/614/14034).
 
