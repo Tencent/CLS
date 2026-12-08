@@ -8,6 +8,7 @@
 | 用户问题 | 先读 | 再读 |
 | --- | --- | --- |
 | CLS 是什么 / 能干什么 | `docs/00-start/what-is-cls.md` | `docs/00-start/capability-map.md` |
+| 和 SLS/Datadog/Splunk/Elastic 比怎么样 | `docs/00-start/competitors.md` | `docs/00-start/capability-map.md` |
 | 怎么接入 / 用哪种方式采集 | `docs/10-ingest/decision-tree.md` | 对应通道文档 |
 | 日志查不到 / 索引怎么配 | `docs/20-search/search-basics.md` | `docs/20-search/index-tuning.md` |
 | 检索语句 / CQL 怎么写 | `docs/20-search/cql.md` | `docs/20-search/recipes.md` |
@@ -19,6 +20,7 @@
 | 查接口 / API 参考 | `docs/api-reference.md` | `docs/api-cheatsheet.md`、`schemas/api-index.json` |
 | 整体架构 / 能力边界 | `docs/00-start/architecture.md` | `docs/00-start/capability-map.md` |
 | 配额 / 计费 / 权限 / 报错 | `docs/90-ops/` 对应文件 | `docs/90-ops/troubleshooting.md` |
+| API 报错码什么意思 | `docs/90-ops/error-codes.md` | `docs/api-cheatsheet.md` |
 | 最近能力变化 | `CHANGELOG.md` | `docs/90-ops/release-notes.md` |
 
 ## 硬性规则

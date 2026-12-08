@@ -4,6 +4,7 @@
 ## 00-start
 - en/docs/00-start/architecture.md — What are CLS's architecture, protocols, analytics, storage tiers, alerts, and egress?
 - en/docs/00-start/capability-map.md — What capabilities does CLS have?
+- en/docs/00-start/competitors.md — How does CLS compare with SLS / TLS / Datadog / Splunk / Elastic?
 - en/docs/00-start/concepts.md — What are logset, topic, machine group, index, partition?
 - en/docs/00-start/pricing-model.md — How is CLS billed and how do I save money?
 - en/docs/00-start/quickstart-5min.md — How do I see one log right now?
@@ -51,6 +52,7 @@
 - en/docs/60-ai/skill.md — Is there a CLS AI Skill, and how do I install it?
 ## 90-ops
 - en/docs/90-ops/billing.md — Where does money go, and how do I attribute cost per topic?
+- en/docs/90-ops/error-codes.md — What do common CLS API error codes mean and how do I fix them?
 - en/docs/90-ops/iam.md — How do I grant permissions and use sub-accounts/API keys?
 - en/docs/90-ops/quotas.md — What are CLS limits?
 - en/docs/90-ops/release-notes.md — What changed recently in CLS?
