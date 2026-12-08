@@ -18,6 +18,7 @@
 | 仪表盘 / 告警 | `docs/50-observe/dashboard.md` / `alarm.md` | `docs/50-observe/metrics.md` |
 | 让 AI 查日志 | `docs/60-ai/mcp-server.md` | `docs/60-ai/nl2query.md` |
 | 查接口 / API 参考 | `docs/api-reference.md` | `docs/api-cheatsheet.md`、`schemas/api-index.json` |
+| 字段/数据结构长什么样 | `docs/api-data-structures.md` | `schemas/` 对应契约 |
 | 整体架构 / 能力边界 | `docs/00-start/architecture.md` | `docs/00-start/capability-map.md` |
 | 配额 / 计费 / 权限 / 报错 | `docs/90-ops/` 对应文件 | `docs/90-ops/troubleshooting.md` |
 | API 报错码什么意思 | `docs/90-ops/error-codes.md` | `docs/api-cheatsheet.md` |

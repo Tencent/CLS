@@ -72,5 +72,5 @@ llms.txt       中文 AI 索引（llms.en.txt 为英文索引）
 
 ---
 
-仓库镜像对外名称建议为 `tencentcloud-cls`，工蜂仓库为 `echoosong/CLS`。
+对外镜像建议命名为 `tencentcloud-cls`。
 

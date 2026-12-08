@@ -59,4 +59,5 @@
 - en/docs/90-ops/troubleshooting.md — What do I do when something breaks?
 ## docs
 - en/docs/api-cheatsheet.md — What are the high-frequency APIs and how do I sign?
+- en/docs/api-data-structures.md — What do LogGroup / Topic / Rule / Filter / AlarmTarget look like when building requests or parsing responses?
 - en/docs/api-reference.md — What APIs does CLS expose, and where is the full list?

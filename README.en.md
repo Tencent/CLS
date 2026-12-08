@@ -76,5 +76,5 @@ via its front-matter `official:` field. See `BUILD-PLAN.md`.
 
 ---
 
-Suggested public mirror name: `tencentcloud-cls`. Internal repo: `echoosong/CLS`.
+Suggested public mirror name: `tencentcloud-cls`.
 

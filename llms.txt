@@ -59,4 +59,5 @@
 - docs/90-ops/troubleshooting.md — 出错了怎么办？
 ## docs
 - docs/api-cheatsheet.md — 高频 API 有哪些？签名怎么做？
+- docs/api-data-structures.md — 构造请求/解析响应时，CLS 的 LogGroup / Topic / Rule / Filter / AlarmTarget 长什么样？
 - docs/api-reference.md — CLS 有哪些 API？完整接口清单在哪？
