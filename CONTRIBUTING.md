@@ -29,6 +29,9 @@
   python3 scripts/verify_official.py   # official: + api-index.json 漂移检测
   ```
 
+  `build_llms.py` 会生成 `llms.txt` / `llms.en.txt` / `llms-full.txt` /
+  `llms-full.en.txt`，这些产物要一并提交，CI 会检查是否与文档同步。
+
 ## 示例
 
 - 每个示例四件套：`README.md`、`.env.example`、`Makefile`、源码。

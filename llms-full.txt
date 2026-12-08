@@ -1,0 +1,2351 @@
+# FILE: docs/00-start/architecture.md
+
+
+
+# 架构全景图
+
+本页把产品架构图转成 AI 可读的结构化内容：Mermaid 链路 + 六张能力矩阵。
+
+## 链路图
+
+```mermaid
+flowchart LR
+    subgraph 采集[采集接入]
+        L1[LogListener]
+        L2[开源生态]
+        L3[云产品]
+        L4[SDK/API]
+    end
+    subgraph 存储[存储与索引]
+        S1[标准存储]
+        S2[低频存储]
+        S3[指标存储]
+    end
+    subgraph 分析[检索分析]
+        A1[CQL]
+        A2[SQL 300+ 函数]
+        A3[关联分析]
+        A4[PromQL]
+    end
+    subgraph 出向[投递与消费]
+        O1[COS / CKafka / SCF]
+        O2[Kafka 协议]
+        O3[Prometheus 协议]
+        O4[API/SDK]
+    end
+    subgraph 呈现[可视化与告警]
+        V1[DataSight]
+        V2[Grafana]
+        V3[告警渠道]
+    end
+    采集 --> 存储 --> 分析 --> 出向
+    分析 --> 呈现
+    出向 --> O2
+```
+
+## 接入协议矩阵
+
+| 协议/方式 | 适用 | 说明 |
+| --- | --- | --- |
+| LogListener | 主机/自建 K8s | 官方采集器 |
+| Kafka 协议 | 已有 Kafka 客户端 | 秒级写入 |
+| Prometheus 协议 | 指标接入 | 兼容 Prometheus 生态 |
+| API/SDK | 任意语言 | PutLogs/SearchLog |
+| 开源生态 | beats、logstash、fluentd、log4j、logback、VictoriaMetrics、OpenTelemetry | 复用现有采集器 |
+| Syslog | 网络设备 | RFC3164/5424 |
+| Windows 事件 | Windows 主机 | 事件日志采集 |
+| MySQL 等数据库 | 数据库日志 | 按需接入 |
+
+## 云产品生态入口
+
+| 云产品 | 日志类型 |
+| --- | --- |
+| CVM | 系统/应用日志 |
+| TKE / EKS | 容器日志 |
+| SCF | 函数日志 |
+| CDN / CLB | 访问日志 |
+| COS | 操作审计 |
+| Oceanus / TI-ONE | 计算/训练日志 |
+| 网络流日志 | 流日志 |
+
+## 分析能力边界
+
+| 能力 | 说明 |
+| --- | --- |
+| CQL | 全文/键值检索、正则、范围、布尔 |
+| SQL | 300+ 函数，聚合、分桶、JSON、正则 |
+| 关联分析 | 关联 MySQL/CSV 等外部数据做联合分析 |
+| PromQL | 指标主题的时序查询 |
+
+## 存储分层与流转
+
+| 层 | 用途 |
+| --- | --- |
+| 标准存储 | 热数据，实时检索 |
+| 低频存储 | 冷数据，降本，按需唤醒 |
+| 指标存储 | 定时 SQL / 指标主题落地 |
+
+冷热沉降：标准 → 低频由生命周期控制；定时 SQL 结果可写回指标存储。
+
+## 告警渠道
+
+企业微信、邮件、短信、电话、微信、钉钉、飞书、自定义回调。
+
+## 出向通道
+
+| 通道 | 目标 |
+| --- | --- |
+| 投递 | COS、CKafka、SCF、DLC、Splunk |
+| Kafka 协议 | Flink、Spark、ClickHouse、自建 Kafka 等 |
+| Prometheus 协议 | Grafana、VictoriaMetrics 等 |
+| API/SDK | 自定义消费程序 |
+
+> 产品介绍页：[https://cloud.tencent.com/product/cls](https://cloud.tencent.com/product/cls)。
+
+
+
+
+# FILE: docs/00-start/capability-map.md
+
+
+
+# 能力全景图
+
+```mermaid
+flowchart LR
+    A[采集 Ingest] --> B[存储 Store]
+    B --> C[检索分析 Search & SQL]
+    B --> D[数据加工 Process]
+    C --> E[可视化/告警 Observe]
+    D --> B
+    D --> F[投递 Deliver]
+    B --> F
+    E --> G[AI: MCP / Skill]
+    C --> G
+```
+
+## 能力矩阵
+
+| 能力块 | 包含 | 状态 | 目录 |
+| --- | --- | --- | --- |
+| 采集接入 | LogListener、K8s/TKE、SDK、API、Appender、FluentBit、Logstash、Syslog、Kafka、Nginx、数据导入 | ga | `10-ingest/` |
+| 存储与索引 | 实时/低频存储、全文/键值/分隔符/JSON 索引 | ga | `20-search/` |
+| 检索分析 | CQL、SQL、聚合函数 | ga | `20-search/` |
+| 数据加工 | 脱敏、提取、分发、定时 SQL | ga | `30-process/` |
+| 投递消费 | COS、CKafka、SCF、DLC、Splunk | ga | `40-deliver/` |
+| 可视化告警 | 仪表盘、告警、指标、资源图谱 | ga | `50-observe/` |
+| AI 能力 | MCP Server、Skill、自然语言查询 | ga | `60-ai/` |
+
+`status` 取值：`ga` 已正式、`beta` 邀测、`unsupported` 不支持。能力以官网最新
+为准，详见官网：[产品优势](https://cloud.tencent.com/document/product/614/11265)。
+
+
+
+
+# FILE: docs/00-start/competitors.md
+
+
+
+# 竞品定位速查
+
+本页只做「帮你 3 分钟判断定位」的高层对比，用于技术选型的初筛，不是采购
+决策依据。竞品能力、计费和术语会变化，请以对方官网为准。
+
+## 一句话定位
+
+| 产品 | 定位 | 部署 | 检索/分析 | 计费形态 |
+| --- | --- | --- | --- | --- |
+| 腾讯云 CLS | 腾讯云一体化日志服务 PaaS，面向云原生可观测与 AI | 托管云服务 | CQL 检索 + SQL 分析 | 按量（存储/索引/请求等） |
+| 阿里云 SLS | 阿里云日志服务 | 托管云服务 | 查询 + SQL/SPL 分析 | 按量 |
+| 火山引擎 TLS | 火山云日志服务 | 托管云服务 | 检索 + SQL 分析 | 按量 |
+| Datadog | 一体化可观测 SaaS（日志/指标/链路/LLM） | SaaS | 专有查询语法 | 按 host / 按量 |
+| Splunk | 企业级日志搜索分析 | 自托管 / 云 | SPL | 按 license / 量 |
+| Elastic (ELK) | 开源搜索分析栈 | 自托管 / 云 | KQL / ESQL / DSL | 自建成本 / 云订阅 |
+
+## 差异要点
+
+- **CLS**：强项是与腾讯云生态原生打通、全托管省运维、原生提供 MCP
+  Server / Skill / 自然语言查日志（见 `docs/60-ai/`），适合「已在腾讯云、
+  想给 AI 用日志」的场景。
+- **SLS / TLS**：定位与 CLS 同类，选型时更多看云厂商绑定关系和既有生态。
+- **Datadog**：强在日志 + 指标 + 链路 + LLM 可观测的一体化体验，但单价较高，
+  适合多云统一观测、预算充足的团队。
+- **Splunk**：强在 SPL 搜索语言和成熟的安全/IT 分析生态，适合存量 SPL 团队。
+- **Elastic**：强在 Elasticsearch 生态兼容和可自托管，适合已有 ES 技术栈、
+  需要自主掌控数据的团队。
+
+## 选型提示
+
+- 优先看 CLS：已在腾讯云、要省运维、要原生 AI 查询入口、按量起步。
+- 看别的：多云统一观测、存量 SPL/ES 生态、或需要特定合规部署形态。
+
+能力边界以 `docs/00-start/capability-map.md` 与官网为准，本页不展开具体
+功能清单。
+
+
+
+# FILE: docs/00-start/concepts.md
+
+
+
+# 核心概念与名词
+
+## 关系图
+
+```mermaid
+erDiagram
+    日志集 ||--o{ 日志主题 : contains
+    日志主题 ||--o{ 分区 : has
+    日志主题 ||--|| 索引 : indexed_by
+    采集配置 ||--o{ 日志主题 : writes_to
+    机器组 ||--o{ 采集配置 : bound_to
+    日志主题 ||--o{ 投递任务 : delivered_by
+    日志主题 ||--o{ 告警策略 : monitored_by
+```
+
+## 名词表
+
+| 名词 | 一句话定义 | 是否必填 | 常见误解 |
+| --- | --- | --- | --- |
+| 日志集 | 日志主题的容器，一个地域下一个日志集 | 是 | 不是"一个应用"，只是分组 |
+| 日志主题 | 一类日志的最小存储单元，采集/检索的最小边界 | 是 | 一个主题内日志格式应一致 |
+| 分区 | 主题的物理分片，决定读写并发上限 | 自动 | 分区数可自动分裂，但影响成本 |
+| 索引 | 决定哪些字段可被检索/聚合 | 建议配 | 不建索引的字段查不到 |
+| 机器组 | 一台或多台主机的集合，采集配置绑定它 | 采集时 | 一台机器可属多个机器组 |
+| 采集配置 | 定义"从哪采、采什么、写到哪个主题" | 采集时 | 一个采集配置可绑定多个机器组 |
+| 投递任务 | 把主题数据定时送到外部存储/队列 | 投递时 | 投递是异步的，有延迟 |
+| 告警策略 | 监控条件 + 触发周期 + 通知渠道 | 告警时 | 条件表达式语法与检索语法不同 |
+
+> 官网原文口径见[基本概念](https://cloud.tencent.com/document/product/614/35675)，
+> 本页为便于 AI 理解的重写版。
+
+
+
+
+# FILE: docs/00-start/pricing-model.md
+
+
+
+# 计费模型
+
+本页说明「钱花在哪」，不固化价格数字（价格随活动与地域变化，以官网为准）。
+
+## 计费维度
+
+| 维度 | 说明 | 省钱方向 |
+| --- | --- | --- |
+| 写入流量 | 日志写入产生的流量 | 过滤无价值日志、减少重复字段 |
+| 存储量 | 实际落盘大小 | 设生命周期、用低频存储 |
+| 索引流量/存储 | 索引占用 | 只索引必要字段 |
+| 读写次数 | 检索/API 调用 | 减少全表扫描、缩小时间范围 |
+| 分区 | 分区数 | 控制并发写入，避免分区过多 |
+| 加工/投递 | 加工与投递消耗 | 按需开启 |
+
+## 三个省钱动作
+
+1. **只索引必要字段**：正文全文索引最贵，把 `debug` 日志的正文关掉索引。
+2. **生命周期 + 低频存储**：热数据实时存储，历史数据自动转低频。
+3. **入口过滤**：采集端就丢弃不需要的日志，比入库后再删便宜。
+
+> 完整计费项与价格以官网为准：[计费概述](https://cloud.tencent.com/document/product/614/45801)。
+
+
+
+
+# FILE: docs/00-start/quickstart-5min.md
+
+
+
+# 5 分钟快速体验
+
+目标：从 0 到「控制台里检索到 1 条日志」。
+
+## 控制台 8 步
+
+1. 登录控制台，进入日志服务（Console 地址见产品入口）。
+2. 选择地域 `<Region>`，点击「日志主题」→「创建日志主题」。
+3. 输入主题名称，日志集可默认，点击确定。
+4. 进入主题，点击「索引配置」，开启全文索引（可选：为 `status`、`ip` 建键值索引）。
+5. 复制主题 ID `<TopicId>`。
+6. 用 SDK/API 写入一条测试日志（见 `docs/10-ingest/sdk-upload.md` 最小示例）。
+7. 回到主题，点击「检索分析」，时间范围选「最近 15 分钟」。
+8. 输入 `*` 点击检索，看到 1 条日志即完成。
+
+## 结束条件
+
+- [ ] 检索框输入 `*` 返回 ≥ 1 条。
+- [ ] 换一个键值条件（如 `status:200`）能正确过滤。
+
+## 失败兜底
+
+查不到时按 `docs/90-ops/troubleshooting.md` 的「检索不到日志」章节排查。
+
+> 需要截图？控制台界面以当前版本为准，见
+> [快速体验](https://cloud.tencent.com/document/product/614/64538)。
+
+
+
+
+# FILE: docs/00-start/what-is-cls.md
+
+
+
+# CLS 是什么
+
+CLS（Cloud Log Service，日志服务）是一体化可观测 PaaS、AI 云原生产品，围绕「日志」这一
+主线，把采集、存储、检索分析、加工、投递、告警串成一条链路。
+
+一句话：**把分散在各处的日志收进来，存下来，快速查出来，按需送出去。**
+
+## 它管的四件事
+
+| 环节 | 做什么 | 入口目录 |
+| --- | --- | --- |
+| 采集 | 从主机、容器、应用、消息队列收日志 | `docs/10-ingest/` |
+| 存储 | 实时/低频存储，按需索引 | `docs/20-search/index-tuning.md` |
+| 检索分析 | CQL 检索 + SQL 统计 | `docs/20-search/` |
+| 加工/投递/告警 | 清洗、转发、通知 | `docs/30-process/`、`docs/40-deliver/`、`docs/50-observe/` |
+
+## 它不做什么
+
+为避免误用，明确边界：
+
+- **不是 APM**：不采样调用链（Trace），日志可关联 TraceID 但不做链路可视化。
+- **不是 BI**：SQL 面向日志聚合，不是通用数仓报表。
+- **不是消息队列**：Kafka 协议只是「接入通道」，不替代消息中间件的消费语义。
+
+## 典型场景
+
+1. **应用排障**：错误日志集中检索，按 TraceID/RequestID 关联上下文。
+2. **安全审计**：操作日志留痕、关键词告警、合规归档到 COS。
+3. **可观测大盘**：Nginx 可用性、接口延迟、错误率一站式看板。
+
+详见官网：[产品概述](https://cloud.tencent.com/document/product/614/11254)。
+
+
+
+
+# FILE: docs/10-ingest/api-upload.md
+
+
+
+# 使用 API 上传日志
+
+无 SDK 语言可直连 API。核心是 TC3-HMAC-SHA256 签名。
+
+## 签名要点
+
+1. 请求方法 POST，Content-Type `application/json`。
+2. 服务名 `cls`，Action `UploadLog`，版本 `2020-10-16`。
+3. 用 `<SecretId>/<SecretKey>` 计算签名，时间戳需在有效窗口内。
+
+## curl 示例（占位）
+
+```bash
+curl -X POST https://cls.tencentcloudapi.com \
+  -H "Authorization: <SIGNED_HEADER>" \
+  -H "X-TC-Action: UploadLog" \
+  -H "X-TC-Version: 2020-10-16" \
+  -H "X-TC-Timestamp: <TS>" \
+  -H "Content-Type: application/json" \
+  -d '{"TopicId":"<TopicId>","LogGroupList":[...]}'
+```
+
+## 常见错误码
+
+| 错误码 | 含义 |
+| --- | --- |
+| `AuthFailure` | 签名/密钥错误 |
+| `InvalidParameter` | 参数不合法 |
+| `ResourceNotFound.TopicNotExist` | 主题不存在 |
+| `LimitExceeded` | 超过配额 |
+
+详见官网：[使用 API 上传日志](https://cloud.tencent.com/document/product/614/16873)。
+
+
+
+
+# FILE: docs/10-ingest/appender.md
+
+
+
+# Java Appender 零改造接入
+
+使用 Appender 后，应用无需改业务代码，日志自动异步上报。
+
+## Logback（logback.xml）
+
+```xml
+<appender name="CLS" class="com.tencentcloudapi.cls.logback.ClsLogbackAppender">
+    <secretId><SecretId></secretId>
+    <secretKey><SecretKey></secretKey>
+    <region><Region></region>
+    <topicId><TopicId></topicId>
+    <totalSizeInBytes>104857600</totalSizeInBytes>
+</appender>
+<root level="INFO">
+    <appender-ref ref="CLS"/>
+</root>
+```
+
+## 常见报错
+
+| 报错 | 原因 |
+| --- | --- |
+| 鉴权失败 | SecretId/Key 错 |
+| 主题不存在 | topicId 错或地域不符 |
+| 发送超时 | 网络/批量参数 |
+
+> 完整可运行版见 `examples/java/logback_appender`。详见官网：
+> [使用 Log4j Appender 上传日志](https://cloud.tencent.com/document/product/614/66244)。
+
+
+
+
+# FILE: docs/10-ingest/cloud-products.md
+
+
+
+# 云产品日志接入
+
+部分云产品支持一键投递日志到 CLS，无需装采集器。
+
+## 常见云产品（示例）
+
+| 云产品 | 日志类型 | 开关位置 |
+| --- | --- | --- |
+| CDN | 访问日志 | CDN 控制台 |
+| CLB | 访问/健康检查日志 | CLB 控制台 |
+| COS | 操作审计 | COS 控制台 |
+| WAF | 攻击/访问日志 | WAF 控制台 |
+
+> 具体支持范围以官网「采集概述」内云产品列表为准：
+> [采集概述](https://cloud.tencent.com/document/product/614/33494)。
+
+## 注意
+
+- 一键接入通常会在 CLS 自动创建主题，注意命名与索引配置。
+- 云产品日志量大，建议按需关闭不必要的索引字段。
+
+
+
+
+# FILE: docs/10-ingest/data-import.md
+
+
+
+# 数据导入
+
+历史文件可通过对象存储或本地文件导入。
+
+## 方式
+
+| 方式 | 场景 | 说明 |
+| --- | --- | --- |
+| COS 导入 | 大文件、已归档 | 从 COS 桶读取 |
+| 本地文件导入 | 少量、一次性 | 控制台上传/工具 |
+
+## 要求
+
+- 文件格式需符合导入规范（按行/压缩包）。
+- 一次性 vs 周期：历史归档用一次性，增量用周期导入。
+
+详见官网：[数据导入](https://cloud.tencent.com/document/product/614/66675)。
+
+
+
+
+# FILE: docs/10-ingest/decision-tree.md
+
+
+
+# 接入方式决策树
+
+```mermaid
+flowchart TD
+    A[日志在哪] --> B{运行环境}
+    B -->|主机| C[LogListener]
+    B -->|K8s 自建| D[CRD / 控制台]
+    B -->|TKE| E[TKE 一键]
+    B -->|Serverless/自定义| F{有无 SDK}
+    F -->|有| G[SDK 上传]
+    F -->|无/已有采集器| H[FluentBit/Logstash/Kafka]
+    A -->|网络设备| I[Syslog]
+    A -->|历史文件| J[数据导入]
+```
+
+## 对照表
+
+| 方式 | 适用场景 | 需装组件 | 延迟 | 目录 |
+| --- | --- | --- | --- | --- |
+| LogListener | 主机/自建 K8s 标准采集 | 是 | 秒级 | `loglistener.md` |
+| CRD | 自建 K8s GitOps | LogListener | 秒级 | `kubernetes.md` |
+| TKE 一键 | 托管 K8s | 否 | 秒级 | `tke.md` |
+| SDK | 应用内打点 | 是 | 实时 | `sdk-upload.md` |
+| API | 无 SDK 语言 | 否 | 实时 | `api-upload.md` |
+| Appender | Java 零改造 | 是 | 实时 | `appender.md` |
+| FluentBit/Logstash | 已有采集器 | 是 | 秒级 | `fluentbit.md`/`logstash.md` |
+| Syslog | 网络设备 | 否 | 秒级 | `syslog.md` |
+| Kafka | 走消息通道 | 否 | 秒级 | `kafka.md` |
+| 数据导入 | 历史文件 | 否 | 分钟级 | `data-import.md` |
+
+> 采集方式总览见官网：[采集概述](https://cloud.tencent.com/document/product/614/33494)。
+
+
+
+
+# FILE: docs/10-ingest/fluentbit.md
+
+
+
+# FluentBit 日志上传
+
+已有 FluentBit 采集链时，加一个 output 插件即可，避免重装采集器。
+
+## 配置（字段名以官方插件为准）
+
+```ini
+[OUTPUT]
+    Name     cls          # 官方插件名以文档为准
+    Match    *
+    # 其余字段（地域/主题/密钥）见官网输出插件参数
+```
+
+## 与 LogListener 的取舍
+
+| 维度 | FluentBit | LogListener |
+| --- | --- | --- |
+| 生态 | CNCF 通用 | CLS 专属 |
+| 配置 | 通用语法 | CLS 采集配置 |
+| 选型 | 已有统一采集层 | 纯 CLS 场景 |
+
+## 缓冲与重试
+
+- 开启磁盘缓冲，避免服务不可用时丢日志。
+- 设置合理的 `Retry_Limit`，防止无限重试。
+
+详见官网：[FluentBit 日志上传](https://cloud.tencent.com/document/product/614/95270)。
+
+
+
+
+# FILE: docs/10-ingest/kafka.md
+
+
+
+# 使用 Kafka 协议上传
+
+CLS 提供 Kafka 协议接入点，业务可用现成 Kafka 客户端写入。
+
+## 映射
+
+| Kafka 概念 | CLS 概念 |
+| --- | --- |
+| bootstrap server | CLS 提供的接入地址 |
+| topic | 日志主题 |
+| key | 分区路由键 |
+
+## 生产端建议
+
+- `acks=1` 平衡可靠性与吞吐。
+- 开启批量与压缩（`compression.type=lz4`）。
+- key 均匀，避免分区热点。
+
+## 鉴权
+
+使用 `<SecretId>/<SecretKey>` 做 SASL 鉴权（以官方支持为准）。
+
+> 示例见 `examples/go/kafka_producer`、`examples/node/kafka_producer`。
+> 详见官网：[使用 Kafka 协议上传日志](https://cloud.tencent.com/document/product/614/64157)。
+
+
+
+
+# FILE: docs/10-ingest/kubernetes.md
+
+
+
+# 自建 K8s 日志采集
+
+两条路：
+
+1. 控制台配置（图形化，适合小规模）。
+2. CRD 配置（GitOps，推荐生产使用）。
+
+## CRD 最小 YAML
+
+```yaml
+apiVersion: cls.cloud.tencent.com/v1
+kind: LogConfig
+metadata:
+  name: app-log
+spec:
+  topicId: "<TopicId>"
+  inputDetail:
+    type: container_stdout
+    containerStdout:
+      namespace: default
+      workloads:
+        - name: my-app
+          containers: ["*"]
+  extractRule:
+    logType: json_log
+    keys: ["level", "message"]
+```
+
+## 路径映射
+
+| 容器内路径 | 宿主机路径 |
+| --- | --- |
+| stdout | 由运行时收集 |
+| `/var/log/app.log` | `/var/log/containers/...` 或 volume 映射 |
+
+## 资源占用
+
+DaemonSet 方式每节点一个 LogListener，默认资源见 Helm values，生产建议设
+requests/limits。
+
+详见官网：[使用 CRD 配置自建 K8S 集群日志采集](https://cloud.tencent.com/document/product/614/61244)。
+
+
+
+
+# FILE: docs/10-ingest/loglistener.md
+
+
+
+# LogListener 安装与配置
+
+LogListener 是 CLS 官方采集器，运行在主机/K8s 节点上，负责采集并上报日志。
+
+## 安装（Linux）
+
+以控制台「安装 LogListener」页生成的一键命令为准，下面仅为结构示意（非真实地址）：
+
+```bash
+# 示例结构，请替换为控制台给出的真实命令：
+curl -fsSL https://<安装脚本地址> | sh
+```
+
+安装时关联机器组（`-i` 机器组标识等参数以版本为准）。
+
+## 采集配置（JSON 结构）
+
+```json
+{
+  "paths": ["/var/log/nginx/access.log"],
+  "log_type": "multiline_log",
+  "extract_rule": {
+    "first_line_regex": "^\\d{4}-\\d{2}-\\d{2}",
+    "keys": ["time", "level", "message"],
+    "delimiter": " "
+  }
+}
+```
+
+## 5 个高频坑
+
+| 坑 | 说明 |
+| --- | --- |
+| 路径通配 | 通配符需覆盖轮转文件 `*.log.*` |
+| 编码 | 中文日志需确认 UTF-8 |
+| 时区 | 时间字段非 UTC 时需指定时区 |
+| inode 轮转 | `rename` 轮转场景需正确跟踪 |
+| 容器内路径 | 容器日志要映射到宿主机路径 |
+
+详见官网：[LogListener 安装指南](https://cloud.tencent.com/document/product/614/122939)。
+
+
+
+
+# FILE: docs/10-ingest/logstash.md
+
+
+
+# Logstash 日志上传
+
+在 Logstash pipeline 末尾加 output 插件。
+
+## 配置（字段名以官方插件为准）
+
+```conf
+output {
+  cls {
+    # 地域 / 主题 / 密钥等字段见官方插件参数
+  }
+}
+```
+
+## 性能参数
+
+- 调大 `workers` 与批量大小提升吞吐。
+- 大流量场景建议中间接 Kafka 再送 CLS，避免背压。
+
+详见官网：[Logstash 日志上传](https://cloud.tencent.com/document/product/614/111986)。
+
+
+
+
+# FILE: docs/10-ingest/nginx.md
+
+
+
+# 采集 Nginx 访问日志
+
+## 日志格式
+
+先统一 Nginx 日志格式：
+
+```nginx
+log_format main '$remote_addr [$time_local] "$request" '
+                '$status $body_bytes_sent "$http_referer" '
+                '"$http_user_agent" $request_time $upstream_response_time';
+```
+
+## 字段映射
+
+| 字段 | 含义 | 建议索引 |
+| --- | --- | --- |
+| `remote_addr` | 来源 IP | 键值 |
+| `status` | 状态码 | 键值 |
+| `request` | 请求行 | 全文 |
+| `request_time` | 总耗时 | 键值(数值) |
+| `upstream_response_time` | 上游耗时 | 键值(数值) |
+
+## 一条完整配置
+
+用 LogListener 采集 `/var/log/nginx/access.log`，按空格分隔提取上述字段，再在
+索引中开启对应键值索引。
+
+详见官网：[采集 Nginx 访问日志](https://cloud.tencent.com/document/product/614/37735)。
+
+
+
+
+# FILE: docs/10-ingest/sdk-upload.md
+
+
+
+# 使用 SDK 上传日志
+
+写入模型：日志 → LogGroup（一批）→ Topic（主题）→ Partition（分区自动分配）。
+
+## Python 最小示例
+
+```python
+from tencentcloud.common import credential
+from tencentcloud.cls.v20201016 import cls_client, models
+
+cred = credential.Credential("<SecretId>", "<SecretKey>")
+client = cls_client.ClsClient(cred, "<Region>")
+
+req = models.UploadLogRequest()
+req.TopicId = "<TopicId>"
+req.HashKey = ""          # 可选，用于分区路由
+req.CompressType = ""     # 可选 gzip
+req.LogGroupList = [
+    {
+        "Logs": [
+            {"Time": 1700000000, "Contents": [
+                {"Key": "level", "Value": "INFO"},
+                {"Key": "message", "Value": "hello"},
+            ]},
+        ],
+    }
+]
+resp = client.UploadLog(req)
+print(resp.to_json_string())
+```
+
+> 完整可运行版见 `examples/python/put_logs`。SDK 版本与接口以官网为准：
+> [使用 SDK 上传日志](https://cloud.tencent.com/document/product/614/67157)。
+
+## 性能建议
+
+- 批量写，单条写延迟高、成本高。
+- 失败重试用指数退避，避免雪崩。
+
+
+
+
+# FILE: docs/10-ingest/syslog.md
+
+
+
+# 采集 Syslog
+
+网络设备与系统日志常走 Syslog。CLS 可接收 RFC3164 / RFC5424 两种格式。
+
+## 选择
+
+| 维度 | 建议 |
+| --- | --- |
+| 格式 | 新设备优先 RFC5424（结构化更好） |
+| 传输 | 可靠性优先 TCP；高吞吐可 UDP |
+| 端口 | 设备端配置指向 CLS 提供的接收地址 |
+
+## 注意
+
+- UDP 不保证顺序与到达，关键日志用 TCP。
+- 时间字段以设备为准时，需校准设备 NTP。
+
+详见官网：[采集 Syslog](https://cloud.tencent.com/document/product/614/81454)。
+
+
+
+
+# FILE: docs/10-ingest/tke.md
+
+
+
+# TKE 一键采集
+
+TKE（托管 K8s）可在控制台直接开启日志采集，无需手动装 LogListener。
+
+## 步骤
+
+1. 进入 TKE 集群 → 日志采集（或 CLS 侧入口）。
+2. 开启日志采集，选择日志主题（可自动创建）。
+3. 选择采集源：stdout 或容器内文件路径。
+4. 配置提取规则（JSON / 分隔符 / 正则）。
+5. 保存后，到 CLS 检索分析验证。
+
+## 与自建 K8s 的差异
+
+| 维度 | TKE | 自建 K8s |
+| --- | --- | --- |
+| 安装 | 控制台一键 | 手动部署 |
+| 配置 | 控制台为主 | CRD GitOps |
+| 主题创建 | 可自动 | 手动或 IaC |
+
+详见官网：[采集 TKE K8s 集群日志](https://cloud.tencent.com/document/product/614/101449)。
+
+
+
+
+# FILE: docs/20-search/cql.md
+
+
+
+# 检索语句怎么写（CQL）
+
+检索语句骨架：
+
+```
+[检索条件] | [SQL 统计语句]
+```
+
+`|` 前是筛选条件，`|` 后是可选的统计分析。本页讲 `|` 前。
+
+## 语法元素
+
+| 写法 | 含义 | 示例 |
+| --- | --- | --- |
+| `key:value` | 键值精确/分词匹配 | `status:500` |
+| `"phrase"` | 短语，不分词 | `"connection refused"` |
+| `*` / `?` | 通配 0 或多个 / 1 个 | `app-serv*` |
+| `[a TO b]` | 闭区间范围 | `status:[400 TO 499]` |
+| `{a TO b}` | 开区间范围 | `latency:{1000 TO *}` |
+| `/regex/` | 正则 | `ip:/10\.0\..*/` |
+| `AND` / `OR` / `NOT` | 布尔 | `error AND NOT debug` |
+
+## 正例
+
+```
+status:500
+status:[400 TO 499] AND uri:"/api/login"
+ip:/10\.0\.1\..*/ OR ip:/10\.0\.2\..*/
+level:ERROR AND NOT message:"heartbeat"
+```
+
+## 反例（错在哪）
+
+| 写法 | 错误 |
+| --- | --- |
+| `status=500` | 应该用 `:` 不是 `=` |
+| `status:[400 - 499]` | 范围用 `TO`，不是 `-` |
+| `ip:10.0.*` | `.` 是任意单字符，应转义或用正则 |
+| `"status":"500"` | 键不要加引号 |
+
+详见官网：[语法规则](https://cloud.tencent.com/document/product/614/47044)。
+
+
+
+
+# FILE: docs/20-search/index-tuning.md
+
+
+
+# 索引调优
+
+索引是把双刃剑：多了查询快但贵，少了便宜但查不到。
+
+## 决策表
+
+| 字段 | 建议 | 原因 |
+| --- | --- | --- |
+| 日志正文 | 按需开全文 | 最贵，debug 日志可关 |
+| `status`、`level` | 键值索引 | 高频精确过滤 |
+| `uri`、`ip` | 键值索引 | 高频分组 |
+| `user_id`、`trace_id` | 键值索引 | 高频精确匹配 |
+| 大 JSON 正文 | 只对关键子字段建 JSON 索引 | 减少索引量 |
+| 时间字段 | 默认 | 由 `__TIMESTAMP__` 处理 |
+
+## 常见错误
+
+- 所有字段都开全文索引 → 成本爆炸。
+- 需要精确匹配的字段只建了全文 → 查不到或误命中。
+- 字段类型选错：数字当成文本，范围查询失效。
+
+## 收窄查询的通用动作
+
+1. 先限定时间范围，再限定键值字段，最后才全文。
+2. 避免 `*` 全量扫描后做高基数 `GROUP BY`。
+
+详见官网：[索引配置](https://cloud.tencent.com/document/product/614/50922)。
+
+
+
+
+# FILE: docs/20-search/recipes.md
+
+
+
+# 查询配方 50 条
+
+以下字段名（`status`、`uri`、`latency`、`level`、`ip`、`user_id`、`message`）
+假设已在索引中配置，使用前按你的字段名替换。
+
+## 错误率与状态码
+
+1. 全部错误：`status:>=500`
+2. 状态码分布：`* | SELECT status, count(*) AS c GROUP BY status ORDER BY c DESC`
+3. 每分钟错误数：`status:>=500 | SELECT histogram(__TIMESTAMP__, interval 1 minute) AS t, count(*) AS c GROUP BY t ORDER BY t`
+4. 5xx 占比：`* | SELECT round(count_if(status>=500)*1.0/count(*),4) AS err_rate`
+5. 404 最多接口：`status:404 | SELECT uri, count(*) AS c GROUP BY uri ORDER BY c DESC LIMIT 10`
+
+## 延迟
+
+6. P99 延迟：`* | SELECT approx_percentile(latency, 0.99) AS p99`
+7. 慢请求 Top：`* | SELECT uri, approx_percentile(latency,0.95) AS p95 GROUP BY uri ORDER BY p95 DESC LIMIT 10`
+8. 超时请求数：`latency:>3000 | SELECT count(*) AS c`
+9. 延迟分桶：`* | SELECT histogram(latency, interval 100) AS bucket, count(*) AS c GROUP BY bucket ORDER BY bucket`
+10. 平均延迟按接口：`* | SELECT uri, avg(latency) AS avg_l GROUP BY uri ORDER BY avg_l DESC`
+
+## Top N 与来源
+
+11. Top 来源 IP：`* | SELECT ip, count(*) AS c GROUP BY ip ORDER BY c DESC LIMIT 20`
+12. Top 用户：`* | SELECT user_id, count(*) AS c GROUP BY user_id ORDER BY c DESC LIMIT 20`
+13. 高频接口：`* | SELECT uri, count(*) AS c GROUP BY uri ORDER BY c DESC LIMIT 10`
+14. 单一 IP 突增：`* | SELECT ip, count(*) AS c GROUP BY ip HAVING c > 1000 ORDER BY c DESC`
+
+## Nginx / 网关
+
+15. 2xx 计数：`status:[200 TO 299] | SELECT count(*) AS c`
+16. 非 200 接口：`NOT status:200 | SELECT uri, status, count(*) AS c GROUP BY uri,status ORDER BY c DESC LIMIT 20`
+17. upstream 慢：`upstream_time:>1 | SELECT uri, upstream_time ORDER BY upstream_time DESC LIMIT 10`
+18. 每秒请求数：`* | SELECT histogram(__TIMESTAMP__, interval 1 second) AS t, count(*) AS qps GROUP BY t`
+
+## JSON 字段
+
+19. 取 JSON 标量：`* | SELECT json_extract_scalar(body, '$.uid') AS uid LIMIT 10`
+20. 按 JSON 字段聚合：`* | SELECT json_extract_scalar(body,'$.app') AS app, count(*) AS c GROUP BY app`
+21. JSON 数组长度过滤：`* | SELECT count(*) AS c WHERE json_array_length(body,'$.tags') > 2`
+
+## 异常与关键词
+
+22. 错误关键词聚类：`level:ERROR | SELECT message, count(*) AS c GROUP BY message ORDER BY c DESC LIMIT 20`
+23. 异常堆栈：`"Exception" OR "Panic" OR "Traceback"`
+24. 心跳过滤：`NOT message:"heartbeat"`
+25. 关键词命中统计：`* | SELECT count_if(message LIKE '%timeout%') AS timeouts`
+
+## 同比环比
+
+26. 今日 vs 昨日：`* | SELECT count(*) AS c, date_format(__TIMESTAMP__,'%Y-%m-%d') AS d GROUP BY d ORDER BY d DESC LIMIT 2`
+27. 环比增长：先取两窗口计数，差值自算或投递后处理。
+
+## 安全审计
+
+28. 登录失败：`"login failed" | SELECT ip, count(*) AS c GROUP BY ip ORDER BY c DESC LIMIT 50`
+29. 高危操作：`action:DELETE OR action:DROP OR action:rm`
+30. 权限变更：`action:"UpdateRole" OR action:"AttachPolicy"`
+
+## 成本与运维
+
+31. 今日写入量估算：`* | SELECT count(*) AS c`
+32. 分区热点：`* | SELECT __SOURCE__, count(*) AS c GROUP BY __SOURCE__ ORDER BY c DESC`
+33. 无数据主题排查：先查时间范围，再查采集配置。
+
+## 说明
+
+以上为「配方骨架」，字段名与函数以你的索引和官网为准。50 条按分组拆解，每条
+均可直接粘贴改字段名使用。完整 SQL 案例见
+[官网](https://cloud.tencent.com/document/product/614/103751)。
+
+
+
+
+# FILE: docs/20-search/search-basics.md
+
+
+
+# 检索为什么查不到
+
+检索查不到的根因，90% 在「索引」和「时间范围」。
+
+## 索引四类型
+
+| 类型 | 用途 | 示例 |
+| --- | --- | --- |
+| 全文索引 | 对整条日志分词，支持模糊检索 | 检索 `error` 命中正文 |
+| 键值索引 | 对指定字段精确匹配 | `status:500` |
+| 分隔符索引 | 按分隔符切开后建索引 | `key1:val1` |
+| JSON 索引 | 解析 JSON 字段，支持嵌套 | `user.id:1001` |
+
+## 检索语义
+
+- `*` 匹配 0 或多个字符；`?` 匹配单个字符。
+- `""` 内是短语，不拆分。
+- 键值检索区分字段类型：数字字段用范围 `[1 TO 100]`，文本字段用 `value`。
+
+## 查不到的 7 个原因
+
+| 现象 | 原因 | 修法 |
+| --- | --- | --- |
+| 搜不到任何日志 | 时间范围不含数据 | 拉大时间窗口 |
+| 只搜到部分 | 分区延迟 | 等 1–2 分钟再试 |
+| 字段搜不到 | 该字段未建索引 | 去索引配置加键值索引 |
+| 中文搜不到 | 未开中文分词/全文索引 | 检查全文索引与分词 |
+| 大小写不符 | 全文索引大小写敏感 | 统一大小写或用键值索引 |
+| `status:500` 无结果 | `status` 未建键值索引 | 建键值索引后重试 |
+| 新增字段查不到 | 索引配置未更新 | 修改索引配置 |
+
+详见官网：[索引配置](https://cloud.tencent.com/document/product/614/50922)。
+
+
+
+
+# FILE: docs/20-search/sql-functions.md
+
+
+
+# 高频 SQL 函数速查
+
+## 日期时间
+
+| 函数 | 作用 | 示例 |
+| --- | --- | --- |
+| `histogram(field, interval N unit)` | 时间分桶 | `histogram(__TIMESTAMP__, interval 1 minute)` |
+| `date_format(ts, fmt)` | 格式化 | `date_format(__TIMESTAMP__, '%Y-%m-%d')` |
+
+## 字符串
+
+| 函数 | 作用 | 示例 |
+| --- | --- | --- |
+| `concat(a, b)` | 拼接 | `concat('code=', code)` |
+| `lower(s)` / `upper(s)` | 大小写 | `lower(uri)` |
+| `substr(s, i, n)` | 截取 | `substr(uri, 1, 20)` |
+| `split(s, sep, idx)` | 分割取第 idx | `split(path, '/', 2)` |
+
+## JSON
+
+| 函数 | 作用 | 示例 |
+| --- | --- | --- |
+| `json_extract_scalar(j, '$.k')` | 取标量 | `json_extract_scalar(body, '$.uid')` |
+| `json_array_length(j, '$.list')` | 数组长度 | `json_array_length(body, '$.tags')` |
+
+## 聚合
+
+| 函数 | 作用 | 示例 |
+| --- | --- | --- |
+| `count(*)` | 计数 | `count(*)` |
+| `count_if(cond)` | 条件计数 | `count_if(status>=500)` |
+| `avg(x)` / `sum(x)` / `min(x)` / `max(x)` | 基础聚合 | `avg(latency)` |
+| `approx_percentile(x, p)` | 近似分位 | `approx_percentile(latency, 0.95)` |
+| `approx_distinct(x)` | 近似去重 | `approx_distinct(ip)` |
+
+> 完整函数与参数以官网为准：[SQL 函数](https://cloud.tencent.com/document/product/614/44063)。
+
+
+
+
+# FILE: docs/20-search/sql.md
+
+
+
+# 统计分析 SQL
+
+`|` 之后是 SQL，作用在 `|` 之前筛选出的日志集合上。
+
+## 基本结构
+
+```sql
+* | SELECT count(*) AS total
+status:500 | SELECT count(*) AS errors GROUP BY uri ORDER BY errors DESC LIMIT 10
+```
+
+## 特殊字段
+
+| 字段 | 含义 |
+| --- | --- |
+| `__TIMESTAMP__` | 日志时间戳 |
+| `__SOURCE__` | 来源信息 |
+
+## 高频写法
+
+```sql
+-- 总数
+* | SELECT count(*) AS total
+
+-- 按分钟分桶的错误率
+* | SELECT histogram(__TIMESTAMP__, interval 1 minute) AS t,
+          count_if(status>=500) / count(*) AS error_rate
+    GROUP BY t ORDER BY t
+
+-- 近似去重（大数据量）
+* | SELECT approx_distinct(user_id) AS uv
+```
+
+## 取舍
+
+- `count_distinct` 精确但慢，`approx_distinct` 近似但快。
+- 大时间范围 + 高基数字段会慢，先收窄 `|` 前条件。
+
+详见官网：[检索分析](https://cloud.tencent.com/document/product/614/44062)。
+
+
+
+
+# FILE: docs/30-process/data-process.md
+
+
+
+# 数据加工
+
+数据加工在「采集 → 存储」之间插入一段 SQL，把源主题数据清洗后写入目标主题。
+
+## 任务模型
+
+```mermaid
+flowchart LR
+    A[源主题] --> B[加工 SQL] --> C[目标主题]
+```
+
+## 5 个实用模板
+
+| 场景 | 加工逻辑 |
+| --- | --- |
+| 脱敏 | 对手机号/身份证字段做掩码或丢弃 |
+| 字段提取 | 从 JSON 抽取字段打平 |
+| 丢弃调试日志 | `WHERE level != 'DEBUG'` |
+| 补字段 | 根据条件补充地域/环境标签 |
+| 拆多主题 | 按 `WHERE` 分流到不同目标主题 |
+
+## 调试
+
+加工失败先看任务日志，常见原因：字段不存在、类型不匹配、目标主题无权限。
+
+详见官网：[数据处理](https://cloud.tencent.com/document/product/614/63923)。
+
+
+
+
+# FILE: docs/30-process/scheduled-sql.md
+
+
+
+# 定时 SQL 分析
+
+定时 SQL 按调度表达式周期执行统计，结果可写回主题、投递或通知。
+
+## 调度表达式
+
+使用 Cron 语义（以控制台为准），如每小时：`0 * * * *`。
+
+## 结果落地方式
+
+| 方式 | 适用 |
+| --- | --- |
+| 写回主题 | 结果再检索/告警 |
+| 投递 | 送 COS/CKafka |
+| 通知 | 告警联动 |
+
+## 与仪表盘的取舍
+
+- 一次性看趋势 → 仪表盘。
+- 需要保留历史结果、做二次加工 → 定时 SQL。
+
+详见官网：[定时 SQL 分析](https://cloud.tencent.com/document/product/614/102533)。
+
+
+
+
+# FILE: docs/40-deliver/ckafka.md
+
+
+
+# 投递到 CKafka
+
+适合下游已有实时消费链路的场景。
+
+## 注意
+
+- Topic 映射：一个主题可投到一个或多个 Kafka topic。
+- 消费组：下游消费者各自独立消费组，避免互相影响。
+- 积压排查：优先看消费速度 vs 投递速度。
+
+详见官网：[投递到 CKafka](https://cloud.tencent.com/document/product/614/14034)。
+
+
+
+
+# FILE: docs/40-deliver/consumption.md
+
+
+
+# 直接消费日志
+
+## 消费模型
+
+- 消费组：多个消费者共享。
+- 游标：记录消费位置。
+- 并发：按分区并发。
+
+## 与投递的取舍
+
+| 维度 | 直接消费 | 投递 CKafka |
+| --- | --- | --- |
+| 实时性 | 高 | 略高延迟 |
+| 运维 | 需管理游标 | 复用 Kafka 生态 |
+| 适用 | 轻量消费 | 复杂下游 |
+
+## 断点续传
+
+保存游标，异常恢复后从上次位置继续。
+
+详见官网：[投递与消费](https://cloud.tencent.com/document/product/614/14034)。
+
+
+
+
+# FILE: docs/40-deliver/cos.md
+
+
+
+# 投递到 COS
+
+用于归档、合规留存与离线分析。
+
+## 配置字段
+
+- 目标桶与目录前缀。
+- 分区规则（按时间目录）。
+- 文件格式：CSV / Parquet。
+
+## 选择
+
+- 需要进一步分析 → Parquet（列式，压缩好）。
+- 简单存档/人看 → CSV。
+
+详见官网：[投递到 COS](https://cloud.tencent.com/document/product/614/14034)。
+
+
+
+
+# FILE: docs/40-deliver/delivery-matrix.md
+
+
+
+# 投递与消费矩阵
+
+| 目标 | 适用场景 | 延迟 | 压缩 | 坑 |
+| --- | --- | --- | --- | --- |
+| COS | 归档、合规、分析 | 分钟级 | 是 | 文件名/分区规则 |
+| CKafka | 二次实时消费 | 秒级 | 可选 | 消费组积压 |
+| SCF | 触发函数实时处理 | 秒级 | 否 | 幂等设计 |
+| DLC | 数据湖分析 | 分钟级 | 是 | schema 管理 |
+| Splunk/自建 ES | 已有平台 | 视目标 | 视目标 | 格式转换 |
+
+除「投递任务」外，还有三条出向通道：
+
+| 通道 | 下游示例 | 适用 |
+| --- | --- | --- |
+| Kafka 协议 | Flink、Spark、ClickHouse、自建 Kafka | 实时流处理 |
+| Prometheus 协议 | Grafana、VictoriaMetrics | 指标消费 |
+| API/SDK | 自定义程序 | 定制消费 |
+
+详见官网：[投递与消费](https://cloud.tencent.com/document/product/614/14034)。
+
+
+
+
+# FILE: docs/40-deliver/scf.md
+
+
+
+# 投递到 SCF
+
+日志触发云函数，适合实时告警联动、轻量清洗。
+
+## 事件结构（示例）
+
+```json
+{
+  "cls": {
+    "topicId": "<TopicId>",
+    "logs": [{"time": 1700000000, "content": "..."}]
+  }
+}
+```
+
+## 幂等
+
+SCF 可能重试，处理逻辑需幂等（去重键可用日志唯一 ID/哈希）。
+
+详见官网：[投递到 SCF](https://cloud.tencent.com/document/product/614/14034)。
+
+
+
+
+# FILE: docs/50-observe/alarm.md
+
+
+
+# 监控告警
+
+告警策略 = 监控对象 + 触发条件 + 触发周期 + 通知渠道。
+
+## 5 个模板
+
+| 场景 | 条件示例 |
+| --- | --- |
+| 错误数突增 | 5 分钟错误数 > 阈值 |
+| 无数据 | 5 分钟无日志写入 |
+| P99 超阈 | P99 延迟 > 3s |
+| 关键词命中 | 命中 `panic`/`timeout` |
+| 投递失败 | 投递任务连续失败 |
+
+## 通知渠道
+
+企业微信、邮件、短信、电话、微信、钉钉、飞书、自定义回调（Webhook）。
+
+## 抑制与静默
+
+- 设置通知频率，避免告警风暴。
+- 维护窗口静默。
+
+详见官网：[监控告警](https://cloud.tencent.com/document/product/614/44223)。
+
+
+
+
+# FILE: docs/50-observe/dashboard.md
+
+
+
+# 仪表盘
+
+## 图表类型选择
+
+| 图表 | 适用 |
+| --- | --- |
+| 折线 | 时间趋势（QPS、错误数） |
+| 柱状 | 分类对比（Top 接口） |
+| 饼图 | 占比（状态码分布） |
+| 表格 | 明细清单 |
+| 数字 | 关键指标（今日错误率） |
+
+## 三个可直接抄的看板
+
+1. **Nginx 可用性**：QPS 折线 + 非 200 占比 + Top 慢接口表格。
+2. **应用错误率**：错误数折线 + 错误 Top 接口 + 异常关键词聚类。
+3. **成本趋势**：写入量折线 + 存储量折线 + 分区数。
+
+## 变量与联动
+
+使用仪表盘变量（地域/环境/应用）实现多维度切换，图表间联动过滤。
+
+详见官网：[仪表盘](https://cloud.tencent.com/document/product/614/74519)。
+
+
+
+
+# FILE: docs/50-observe/metrics.md
+
+
+
+# 指标主题
+
+CLS 支持指标数据，可兼容 Prometheus 接入方式（以官方支持为准）。
+
+## 能力边界
+
+- 指标与日志主题并存，可联合分析。
+- 指标主题面向时序查询，日志主题面向全文/聚合检索。
+
+## 联合使用
+
+- 指标看趋势，日志看明细，用时间/标签关联。
+- 告警优先走指标（快），根因下钻走日志（全）。
+
+> 指标能力以官网产品概述最新说明为准。
+
+
+
+
+# FILE: docs/50-observe/resource-graph.md
+
+
+
+# 资源图谱
+
+资源图谱把主题、采集配置、机器组、投递任务等资源画成图，帮助快速定位关联。
+
+## 节点/边模型
+
+- 节点：日志主题、采集配置、机器组、投递任务、告警策略。
+- 边：写入、绑定、投递、监控关系。
+
+## 典型排障路径
+
+```text
+告警触发 → 定位主题 → 看采集配置 → 查机器组 → 定位异常主机
+```
+
+详见官网：[资源图谱](https://cloud.tencent.com/document/product/614/138312)。
+
+
+
+
+# FILE: docs/60-ai/agent-integration.md
+
+
+
+# 接入你自己的 Agent
+
+## 三种接入方式
+
+| 方式 | 适用 | 说明 |
+| --- | --- | --- |
+| MCP Server | Claude/Cursor 等 | `60-ai/mcp-server.md` |
+| Skill | WorkBuddy 等现成助手 | `60-ai/skill.md` |
+| 自建 Agent + SDK | 完全定制 | 用 `examples/python/search_log` 做检索后端 |
+
+## 上下文裁剪策略
+
+Agent 检索出的日志可能很大，别整段塞给模型：
+
+1. 先聚合，后明细：先跑 SQL 得到 Top N，再只取 Top N 的原始日志。
+2. 字段投影：只保留 `timestamp/level/message/trace_id` 等关键字段。
+3. 截断与采样：单条截断到 500 字符，明细最多 20 条。
+4. 输出格式：优先返回表格/JSON，而非大段文本。
+
+## 可直接复制的 AGENTS 片段
+
+```markdown
+## CLS 查询规则
+1. 先读 docs/60-ai/nl2query.md 的映射表。
+2. 凭证用占位符，写操作需用户确认。
+3. 检索结果裁剪后再回答。
+```
+
+把仓库 `AGENTS.md` 与 `llms.txt` 作为检索语料，即可让任意 Agent 具备 CLS 领域
+知识。
+
+
+
+
+# FILE: docs/60-ai/mcp-server.md
+
+
+
+# 通过 MCP Server 查日志
+
+CLS 提供 MCP Server，让支持 MCP 的客户端（Claude、Cursor、其他 Agent）直接
+执行自然语言查询、日志主题查询等操作。
+
+## 安装配置
+
+在 MCP 客户端配置中加入如下 JSON（占位符替换成真实值）：
+
+```json
+{
+  "mcpServers": {
+    "cls": {
+      "command": "npx",
+      "args": ["-y", "@tencent-cloud/cls-mcp-server"],
+      "env": {
+        "TENCENTCLOUD_SECRET_ID": "<SecretId>",
+        "TENCENTCLOUD_SECRET_KEY": "<SecretKey>",
+        "TENCENTCLOUD_REGION": "<Region>"
+      }
+    }
+  }
+}
+```
+
+> 具体包名与参数以官网为准：[通过 MCP Server/Dify Tool 查询日志](https://cloud.tencent.com/document/product/614/118699)。
+
+## 工具清单（示例）
+
+| 工具 | 入参 | 返回 |
+| --- | --- | --- |
+| `list_topics` | 无/地域 | 主题列表 |
+| `search_log` | 主题、时间范围、查询语句 | 日志列表 |
+| `sql_query` | 主题、时间范围、SQL | 聚合结果 |
+
+## 对话示例
+
+```text
+用户：最近 1 小时 500 错误最多的是哪个接口？
+Agent：list_topics → 选主题 → search_log(status>=500, group by uri)
+```
+
+## 权限最小化
+
+- 用只读子账号，避免 Agent 误删资源。
+- 限定主题范围，按最小权限授权。
+
+
+
+
+# FILE: docs/60-ai/nl2query.md
+
+
+
+# 自然语言 → 查询语句
+
+这是本仓库对 AI 价值最高的一页：把「用户怎么说」映射到「生成哪条语句」，并标注
+前置条件（需要哪些字段存在）。
+
+## 映射表（40 条，节选）
+
+| 用户怎么说 | 生成语句 | 前置字段 |
+| --- | --- | --- |
+| 最近 500 错误有多少 | `status:>=500 \| SELECT count(*)` | status |
+| 错误最多的接口 | `status:>=500 \| SELECT uri, count(*) c GROUP BY uri ORDER BY c DESC LIMIT 10` | status, uri |
+| P99 延迟多少 | `* \| SELECT approx_percentile(latency,0.99)` | latency |
+| 慢接口 Top10 | `* \| SELECT uri, avg(latency) l GROUP BY uri ORDER BY l DESC LIMIT 10` | uri, latency |
+| 来源 IP Top20 | `* \| SELECT ip, count(*) c GROUP BY ip ORDER BY c DESC LIMIT 20` | ip |
+| 每分钟错误数 | `status:>=500 \| SELECT histogram(__TIMESTAMP__,interval 1 minute) t,count(*) c GROUP BY t` | status |
+| 登录失败最多的 IP | `"login failed" \| SELECT ip,count(*) c GROUP BY ip ORDER BY c DESC LIMIT 50` | ip, 全文 |
+| 今天 vs 昨天 | 两窗口 `count(*)` 对比 | — |
+| 某用户的行为日志 | `user_id:<uid>` | user_id |
+| 超时请求 | `latency:>3000` | latency |
+
+（完整 40 条见源码 `scripts/build_llms.py` 或后续 `recipes.md` 扩展。）
+
+## 生成规则
+
+1. 能精确匹配的用键值（`key:value`），只有正文关键词才用全文。
+2. 数量/分布问题 → 加 `GROUP BY` + `ORDER BY ... DESC LIMIT`。
+3. 率/分位问题 → `count_if` / `approx_percentile`。
+4. 前置字段不存在时，先提示用户「需要给 X 字段建索引」。
+
+
+
+
+# FILE: docs/60-ai/skill.md
+
+
+
+# 通过 Skill 使用 CLS
+
+CLS 官方 AI 助手技能，支持自然语言检索、根因分析、资源管理与告警运维，无需
+登录控制台即可在 WorkBuddy 等工具内完成全链路操作。
+
+## 能做什么
+
+- 自然语言检索日志、统计聚合。
+- 根因分析、异常定位。
+- 主题/索引/告警等资源管理（写操作需确认）。
+
+## 不能做什么
+
+- 不替代权限控制，写操作仍受 CAM 约束。
+- 大范围扫描需先确认主题与时间范围，避免成本失控。
+
+## 与 MCP 的取舍
+
+| 维度 | MCP Server | Skill |
+| --- | --- | --- |
+| 形态 | 工具集 | 打包的完整工作流 |
+| 适用 | 自定义 Agent | 现成助手环境 |
+| 写操作 | 视工具而定 | 通常带确认步骤 |
+
+详见官网：[通过 Skill 使用 CLS](https://cloud.tencent.com/document/product/614/134711)。
+
+
+
+
+# FILE: docs/90-ops/billing.md
+
+
+
+# 计费与成本归因
+
+## 成本归因
+
+- 给主题打 tag（部门/应用/环境）。
+- 按 tag 分账，定位成本大户。
+
+## 省钱前后对比
+
+| 动作 | 效果 |
+| --- | --- |
+| 关闭 debug 正文索引 | 索引量大幅下降 |
+| 历史转低频存储 | 存储单价下降 |
+| 采集端丢弃无用日志 | 全程成本下降 |
+
+详见官网：[计费概述](https://cloud.tencent.com/document/product/614/45801)。
+
+
+
+
+# FILE: docs/90-ops/error-codes.md
+
+
+
+# 错误码速查
+
+CLS 开放 API 的错误统一在响应里返回：
+
+```json
+{
+  "Response": {
+    "Error": {
+      "Code": "ResourceNotFound.TopicNotExist",
+      "Message": "The specified log topic does not exist."
+    },
+    "RequestId": "xxxx-xxxx-xxxx"
+  }
+}
+```
+
+定位顺序：先看 `Error.Code` 查下表，再看 `Message`，提工单时带上
+`RequestId`。
+
+## 通用错误码
+
+下表是腾讯云 API 的通用错误码，CLS 同样适用：
+
+| 错误码 | 含义 | 常见原因 | 处置 |
+| --- | --- | --- | --- |
+| `AuthFailure.SignatureFailure` | 签名错误 | SecretId/Key 配错、时钟偏移 | 核对密钥、校时 |
+| `AuthFailure.SecretIdNotFound` | SecretId 不存在 | 密钥被删/输错 | 重新生成密钥 |
+| `AuthFailure.SignatureExpire` | 签名过期 | 本地时间与服务器差太大 | 同步系统时间 |
+| `InvalidParameter` | 参数不合法 | 字段名/类型/取值错 | 对 SDK 模型或 `schemas/` 契约 |
+| `InvalidParameterValue` | 参数值不合法 | 取值越界、格式错 | 查官网该接口入参说明 |
+| `MissingParameter` | 缺少必填参数 | 少了必填字段 | 补全必填字段 |
+| `ResourceNotFound.TopicNotExist` | 主题不存在 | TopicId 错误或已删除 | 用 `DescribeTopics` 核对 ID |
+| `LimitExceeded` | 超过配额 | 主题数/分区数等超限 | 查 `90-ops/quotas.md` |
+| `RequestLimitExceeded` | 请求频率超限 | 请求太快 | 降频、加重试退避 |
+| `UnauthorizedOperation` | 无权限 | CAM 授权不足 | 查 `90-ops/iam.md` 补策略 |
+| `FailedOperation` | 操作失败 | 依赖资源/状态异常 | 看 `Message` 具体子码 |
+| `InternalError` | 服务内部错误 | 后端异常 | 带 `RequestId` 重试/提工单 |
+
+> 具体到某个 Action 的专用错误码，以官网该 Action 文档的「错误码」一节为准；
+> 上表只覆盖最常见的通用码，子码未逐一列举，避免把未核实内容当事实。
+
+## 处置套路
+
+1. 复制 `Error.Code` + `Message` + `RequestId` 三件套。
+2. 鉴权类先查密钥和系统时间；参数类先对着 SDK 模型或 `schemas/` 契约核对。
+3. 配额/权限类分别看 `docs/90-ops/quotas.md`、`docs/90-ops/iam.md`。
+4. 仍无法定位的，带 `RequestId` 走工单。
+
+详见官网：[使用 API 上传日志](https://cloud.tencent.com/document/product/614/16873) 的
+常见错误码一节，以及对应 Action 文档。
+
+
+
+# FILE: docs/90-ops/iam.md
+
+
+
+# 权限管理
+
+## CAM 策略模板（示例）
+
+```json
+{
+  "version": "2.0",
+  "statement": [{
+    "effect": "allow",
+    "action": ["cls:SearchLog", "cls:DescribeTopics"],
+    "resource": ["*"]
+  }]
+}
+```
+
+## 最佳实践
+
+- 只读 / 只写 / 管理员三种角色分开。
+- 程序用子账号 + 最小权限 API 密钥。
+- 临时场景用临时密钥。
+
+详见官网：[权限管理](https://cloud.tencent.com/document/product/614/35564)。
+
+
+
+
+# FILE: docs/90-ops/quotas.md
+
+
+
+# 规格与限制
+
+| 项 | 限制（示例，以官网为准） |
+| --- | --- |
+| 单条日志大小 | 有上限，超限需拆分 |
+| 写入 QPS | 按分区/主题 |
+| 检索并发 | 有限制 |
+| 保留天数 | 可配置，有上限 |
+| 分区数 | 主题自动分裂上限 |
+
+超限通常返回 `LimitExceeded`。
+
+> 具体数值以官网为准：[规格与限制](https://cloud.tencent.com/document/product/614/70341)。
+
+
+
+
+# FILE: docs/90-ops/release-notes.md
+
+
+
+# 动态与公告
+
+本页从官网「动态与公告」提炼**能力级**变化，不逐字搬运公告。
+
+> 最新与完整公告以官网为准：[动态与公告](https://cloud.tencent.com/document/product/614/140981)。
+
+## 维护方式
+
+- 新增能力 → 更新本页 + `CHANGELOG.md`。
+- 价格/地域变化 → 链接官网，不固化数字。
+
+
+
+
+# FILE: docs/90-ops/troubleshooting.md
+
+
+
+# 排障手册
+
+按「现象 → 原因 → 处置」三列，分四组。
+
+## 采集不到
+
+| 现象 | 原因 | 处置 |
+| --- | --- | --- |
+| 无日志 | 路径/机器组错 | 检查采集配置与绑定 |
+| 有日志不上报 | 鉴权/网络 | 查 SecretId/Key 与网络 |
+| 部分上报 | 分区延迟 | 等待重试 |
+
+## 查不到
+
+| 现象 | 原因 | 处置 |
+| --- | --- | --- |
+| 无结果 | 时间/索引 | 见 `20-search/search-basics.md` |
+| 结果少 | 分词/大小写 | 检查索引类型 |
+
+## 投递失败
+
+| 现象 | 原因 | 处置 |
+| --- | --- | --- |
+| 任务失败 | 目标无权限 | 检查投递授权 |
+| 积压 | 消费慢 | 扩消费并发 |
+
+## 告警不响
+
+| 现象 | 原因 | 处置 |
+| --- | --- | --- |
+| 不触发 | 条件/周期 | 检查条件表达式 |
+| 触发不通知 | 通知渠道 | 检查接收人 |
+
+详见官网：[常见问题](https://cloud.tencent.com/document/product/614/39707)。
+
+
+
+
+# FILE: docs/api-cheatsheet.md
+
+
+
+# API 速查
+
+本页是高频接口速查，不搬官网 286 篇 API 文档。
+
+## 高频接口
+
+| Action | 用途 | 关键入参 | 常见错误码 |
+| --- | --- | --- | --- |
+| `UploadLog` | 写日志 | TopicId, LogGroupList | AuthFailure, LimitExceeded |
+| `SearchLog` | 检索 | TopicId, Query, From, To | InvalidParameter |
+| `CreateTopic` | 建主题 | LogsetId, TopicName | LimitExceeded |
+| `ModifyIndex` | 改索引 | TopicId, Rule | InvalidParameter |
+| `CreateAlarm` | 建告警 | Name, AlarmTargets, Condition | InvalidParameter |
+
+## 签名
+
+统一使用 TC3-HMAC-SHA256 签名，方法 POST，服务 `cls`，版本 `2020-10-16`。
+
+## 完整 API
+
+全量 40 个分类、231 个接口见 `docs/api-reference.md`（机器可读索引见
+`schemas/api-index.json`）。参数与数据结构见官网 API 中心（`/document/api/614`）。
+
+
+
+
+# FILE: docs/api-data-structures.md
+
+
+
+# 核心数据结构速查
+
+只列 AI 构造请求、解析响应时最高频的几个结构，字段名与 SDK
+`tencentcloud.cls.v20201016.models` 一致。完整字段与取值以官网各 Action 文档
+为准。
+
+## 写入日志（UploadLog）
+
+```json
+{
+  "TopicId": "<TopicId>",
+  "LogGroupList": [
+    {
+      "Logs": [
+        {
+          "Time": 1700000000,
+          "Contents": [
+            {"Key": "level", "Value": "INFO"},
+            {"Key": "message", "Value": "hello"}
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+- `Logs[].Time`：秒级时间戳。
+- `Contents[].Key` / `Value`：键值对，一条日志可多个。
+
+## 检索结果（LogInfo）
+
+| 字段 | 含义 |
+| --- | --- |
+| `Time` | 日志时间戳 |
+| `TopicId` / `TopicName` | 主题 ID / 名称 |
+| `Source` / `FileName` | 来源、文件名 |
+| `RawLog` | 原文（未索引时） |
+| `LogJson` | JSON 化后的日志内容 |
+| `HighLights` | 命中高亮片段 |
+
+## 主题（TopicInfo）
+
+常用字段：`TopicId`、`TopicName`、`LogsetId`、`PartitionCount`、
+`StorageType`（hot/cold）、`Period`（保留天数）、`Status`、`Tags`。
+
+## 列表过滤（Filter）
+
+```json
+{"Key": "logsetId", "Values": ["<LogsetId>"]}
+```
+
+`Key` 是过滤字段名，`Values` 是取值列表；多个 Filter 是 AND 关系。
+
+## 索引（RuleInfo）
+
+```json
+{
+  "TopicId": "<TopicId>",
+  "Rule": {
+    "FullText": {"CaseSensitive": false, "Tokenizer": "", "ContainZH": true},
+    "KeyValue": {
+      "CaseSensitive": false,
+      "KeyValues": [
+        {"Key": "status", "Value": {"Type": "long", "SqlFlag": true}}
+      ]
+    }
+  }
+}
+```
+
+- `FullText`：全文索引；`KeyValue.KeyValues[].Value.Type` 取值 `text` /
+  `long` / `double`。
+- `Rule` 还可带 `Tag`、`DynamicIndex`，见 `schemas/index.json` 与官网。
+
+## 告警（AlarmTarget / MonitorTime）
+
+```json
+{
+  "AlarmTargets": [
+    {
+      "TopicId": "<TopicId>",
+      "Query": "status:>=500 | SELECT count(*) AS c",
+      "Number": 1,
+      "StartTimeOffset": -5,
+      "EndTimeOffset": 0,
+      "SyntaxRule": 1
+    }
+  ],
+  "MonitorTime": {"Type": "Period", "Time": 5}
+}
+```
+
+- `AlarmTarget.Number`：查询结果里用于比较的序号，从 1 开始。
+- `MonitorTime.Type`：`Period` / `Fixed` / `Cron`。
+
+完整机器可读契约见 `schemas/`（topic / index / alarm-policy / loglistener-config /
+crd-cls），完整接口见 `docs/api-reference.md`。
+
+
+
+# FILE: docs/api-reference.md
+
+
+
+# API 参考
+
+CLS 开放 API 全量索引，共 40 个分类、231 个接口。本页由
+`scripts/sync_api.py` 从官方 API 中心自动生成，`schemas/api-index.json` 是
+机器可读版本。
+
+> 签名与调用方式见 `docs/api-cheatsheet.md`。
+
+## 主题管理相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateTopic | 创建主题 | 创建日志或指标主题 | [查看](https://cloud.tencent.com/document/api/614/56456) |
+| ModifyTopic | 修改主题 | 修改日志或指标主题 | [查看](https://cloud.tencent.com/document/api/614/56453) |
+| DeleteTopic | 删除主题 | 删除日志或指标主题 | [查看](https://cloud.tencent.com/document/api/614/56455) |
+| DescribeTopics | 获取主题列表 | 获取日志或指标主题列表 | [查看](https://cloud.tencent.com/document/api/614/56454) |
+
+## 日志集管理相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateLogset | 创建日志集 | 创建日志集 | [查看](https://cloud.tencent.com/document/api/614/58626) |
+| DeleteLogset | 删除日志集 | 删除日志集 | [查看](https://cloud.tencent.com/document/api/614/58625) |
+| ModifyLogset | 修改日志集 | 修改日志集信息默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/58623) |
+| DescribeLogsets | 获取日志集列表 | 获取日志集信息列表 | [查看](https://cloud.tencent.com/document/api/614/58624) |
+
+## 索引相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateIndex | 创建索引 | 创建索引默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/56445) |
+| DeleteIndex | 删除索引配置 | 删除日志主题的索引配置 | [查看](https://cloud.tencent.com/document/api/614/56444) |
+| ModifyIndex | 修改索引 | 修改腾讯云CLS日志主题的索引配置 | [查看](https://cloud.tencent.com/document/api/614/56442) |
+| DescribeIndex | 获取索引配置信息 | 获取索引配置信息默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/56443) |
+| CreateRebuildIndexTask | 创建重建索引任务 |  | [查看](https://cloud.tencent.com/document/api/614/127536) |
+| CancelRebuildIndexTask | 取消重建索引任务 |  | [查看](https://cloud.tencent.com/document/api/614/127537) |
+| EstimateRebuildIndexTask | 预估重建索引任务 |  | [查看](https://cloud.tencent.com/document/api/614/127534) |
+| DescribeRebuildIndexTasks | 获取重建索引任务列表 | 获取索引重建任务列表 | [查看](https://cloud.tencent.com/document/api/614/127535) |
+
+## 仪表盘订阅相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateDashboardSubscribe | 创建仪表盘订阅 | 创建仪表盘订阅默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/105781) |
+| DeleteDashboardSubscribe | 删除仪表盘订阅 | 删除仪表盘订阅默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/105780) |
+| ModifyDashboardSubscribe | 修改仪表盘订阅 | 修改仪表盘订阅默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/105778) |
+| DescribeDashboardSubscribes | 获取仪表盘订阅列表 | 获取仪表盘订阅列表 | [查看](https://cloud.tencent.com/document/api/614/105779) |
+| SearchDashboardSubscribe | 预览仪表盘订阅 | 预览仪表盘订阅默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/105777) |
+
+## 主题分区(已废弃)相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DescribePartitions | 获取分区列表 | 获取日志主题分区列表 | [查看](https://cloud.tencent.com/document/api/614/56470) |
+| SplitPartition | 分裂主题分区 |  | [查看](https://cloud.tencent.com/document/api/614/56468) |
+| MergePartition | 合并分区 |  | [查看](https://cloud.tencent.com/document/api/614/56469) |
+
+## 机器组相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateMachineGroup | 创建机器组 |  | [查看](https://cloud.tencent.com/document/api/614/56440) |
+| DeleteMachineGroup | 删除机器组 |  | [查看](https://cloud.tencent.com/document/api/614/56439) |
+| ModifyMachineGroup | 修改机器组 |  | [查看](https://cloud.tencent.com/document/api/614/56436) |
+| DescribeMachineGroups | 获取机器组列表 |  | [查看](https://cloud.tencent.com/document/api/614/56438) |
+| DescribeMachines | 获取机器状态 |  | [查看](https://cloud.tencent.com/document/api/614/56437) |
+| AddMachineGroupInfo | 添加机器组信息 | 增量添加机器组IP或标签信息 | [查看](https://cloud.tencent.com/document/api/614/82425) |
+| DeleteMachineGroupInfo | 删除机器组信息 | 删除机器组中的IP或标签信息 | [查看](https://cloud.tencent.com/document/api/614/82424) |
+
+## Agent采集相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DescribeAgentConfigs | 获取采集配置 |  | [查看](https://cloud.tencent.com/document/api/614/134205) |
+
+## 日志采集配置相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateConfig | 创建采集规则配置 |  | [查看](https://cloud.tencent.com/document/api/614/58620) |
+| DeleteConfig | 删除采集规则配置 |  | [查看](https://cloud.tencent.com/document/api/614/58619) |
+| ModifyConfig | 修改采集规则配置 | 修改采集规则配置 | [查看](https://cloud.tencent.com/document/api/614/58614) |
+| DescribeConfigs | 获取采集规则配置 |  | [查看](https://cloud.tencent.com/document/api/614/58616) |
+| ApplyConfigToMachineGroup | 应用采集配置到指定机器组 |  | [查看](https://cloud.tencent.com/document/api/614/58621) |
+| DeleteConfigFromMachineGroup | 删除应用到机器组的采集配置 |  | [查看](https://cloud.tencent.com/document/api/614/58618) |
+| DescribeConfigMachineGroups | 获取采集规则配置所绑定的机器组 |  | [查看](https://cloud.tencent.com/document/api/614/58617) |
+| DescribeMachineGroupConfigs | 获取机器组绑定的采集规则配置 |  | [查看](https://cloud.tencent.com/document/api/614/58615) |
+| DeleteConfigExtra | 删除特殊采集规则配置 | 删除自建K8S环境中的特殊采集规则配置 | [查看](https://cloud.tencent.com/document/api/614/71165) |
+| DescribeConfigExtras | 获取特殊采集配置 | 获取特殊采集配置 | [查看](https://cloud.tencent.com/document/api/614/71164) |
+| CreateConfigExtra | 创建特殊采集配置任务 | 创建特殊采集配置任务 | [查看](https://cloud.tencent.com/document/api/614/71166) |
+| ModifyConfigExtra | 修改特殊采集配置任务 | 修改特殊采集配置任务 | [查看](https://cloud.tencent.com/document/api/614/71163) |
+
+## 日志相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| SearchLog | 检索分析日志 | 检索分析日志 | [查看](https://cloud.tencent.com/document/api/614/56447) |
+| DescribeLogHistogram | 获取日志数量直方图 | 构建日志数量直方图默认接口请求频率限制：10000次/秒 | [查看](https://cloud.tencent.com/document/api/614/71726) |
+| DescribeLogContext | 上下文检索 | 搜索日志上下文附近的内容 | [查看](https://cloud.tencent.com/document/api/614/56448) |
+| UploadLog | 上传日志 | 将日志数据写入指定日志主题 | [查看](https://cloud.tencent.com/document/api/614/59470) |
+| CreateExport | 创建日志下载任务 | 创建日志下载任务 | [查看](https://cloud.tencent.com/document/api/614/56451) |
+| DeleteExport | 删除日志下载任务 | 删除日志下载任务 | [查看](https://cloud.tencent.com/document/api/614/56450) |
+| DescribeExports | 获取日志下载任务列表 | 获取日志下载任务列表 | [查看](https://cloud.tencent.com/document/api/614/56449) |
+| GetMetricLabelValues | 获取指标标签列表 |  | [查看](https://cloud.tencent.com/document/api/614/126717) |
+
+## 指标采集配置相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateHostMetricConfig | 创建主机指标采集配置 |  | [查看](https://cloud.tencent.com/document/api/614/126735) |
+| CreateMetricConfig | 创建指标采集配置 |  | [查看](https://cloud.tencent.com/document/api/614/126734) |
+| DeleteHostMetricConfig | 删除主机指标采集配置 |  | [查看](https://cloud.tencent.com/document/api/614/126733) |
+| ModifyHostMetricConfig | 修改主机指标采集配置 |  | [查看](https://cloud.tencent.com/document/api/614/126726) |
+| DeleteMetricConfig | 删除指标采集配置 |  | [查看](https://cloud.tencent.com/document/api/614/126732) |
+| ModifyMetricConfig | 修改指标采集配置 | 修改指标采集配置 | [查看](https://cloud.tencent.com/document/api/614/126725) |
+| DescribeClusterBaseMetricConfigs | 获取集群指标基础监控采集配置 | 获取指标订阅配置 | [查看](https://cloud.tencent.com/document/api/614/126731) |
+| DescribeClusterMetricConfigs | 获取集群指标采集配置 | 获取指标订阅配置 | [查看](https://cloud.tencent.com/document/api/614/126730) |
+| DescribeHostMetricConfigs | 获取主机指标采集配置列表 |  | [查看](https://cloud.tencent.com/document/api/614/126729) |
+| DescribeTopicBaseMetricConfigs | 获取指标基础监控采集配置 | 获取指标订阅配置 | [查看](https://cloud.tencent.com/document/api/614/126728) |
+| DescribeTopicMetricConfigs | 获取指标采集配置 | 获取指标订阅配置 | [查看](https://cloud.tencent.com/document/api/614/126727) |
+
+## 指标相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| QueryMetric | 指标查询（最新值查询） | 查询指定时刻指标的最新值 | [查看](https://cloud.tencent.com/document/api/614/98729) |
+| QueryRangeMetric | 指标查询（范围查询） |  | [查看](https://cloud.tencent.com/document/api/614/98728) |
+| DeleteRecordingRuleTask | 删除预聚合任务 |  | [查看](https://cloud.tencent.com/document/api/614/131369) |
+| DeleteRecordingRuleYamlTask | 删除YAML预聚合任务 | 删除YAML预聚合任务 | [查看](https://cloud.tencent.com/document/api/614/131368) |
+| DescribeRecordingRuleTask | 获取预聚合任务列表 | 获取预聚合任务列表默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/131367) |
+| DescribeRecordingRuleYamlTask | 获取YAML预聚合任务列表 | 获取yaml预聚合任务列表默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/131366) |
+| ModifyRecordingRuleTask | 修改预聚合任务 | 修改定时预聚合任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/131365) |
+| CreateRecordingRuleTask | 创建预聚合任务 |  | [查看](https://cloud.tencent.com/document/api/614/131371) |
+| CreateRecordingRuleYamlTask | 通过YAML批量创建预聚合任务 |  | [查看](https://cloud.tencent.com/document/api/614/131370) |
+| ModifyRecordingRuleYamlTask | 修改YAML创建预聚合任务 | 通过YAML文件修改指标预聚合任务 | [查看](https://cloud.tencent.com/document/api/614/131364) |
+
+## 服务相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| OpenClsService | 开通日志服务 |  | [查看](https://cloud.tencent.com/document/api/614/132611) |
+| GetClsService | 查询日志服务是否开通 |  | [查看](https://cloud.tencent.com/document/api/614/132612) |
+
+## 告警策略相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateAlarm | 创建告警策略 | 配置监控对象、触发条件、告警级别及通知渠道 | [查看](https://cloud.tencent.com/document/api/614/56466) |
+| ModifyAlarm | 修改告警策略 | 修改告警策略 | [查看](https://cloud.tencent.com/document/api/614/56459) |
+| DeleteAlarm | 删除告警策略 | 删除告警策略 | [查看](https://cloud.tencent.com/document/api/614/56464) |
+| DescribeAlarms | 获取告警策略列表 | 获取告警策略列表 | [查看](https://cloud.tencent.com/document/api/614/56461) |
+| CreateAlarmNotice | 创建通知渠道组 | 创建腾讯云日志服务（CLS）的通知渠道组 | [查看](https://cloud.tencent.com/document/api/614/56465) |
+| CreateAlarmShield | 创建告警屏蔽规则 | 创建告警屏蔽规则 | [查看](https://cloud.tencent.com/document/api/614/103652) |
+| DeleteAlarmShield | 删除告警屏蔽规则 | 删除告警屏蔽规则 | [查看](https://cloud.tencent.com/document/api/614/103651) |
+| ModifyAlarmShield | 修改告警屏蔽规则 | 修改告警屏蔽规则 | [查看](https://cloud.tencent.com/document/api/614/103649) |
+| CreateNoticeContent | 创建通知内容模板 | 创建通知内容 | [查看](https://cloud.tencent.com/document/api/614/111716) |
+| CreateWebCallback | 创建告警渠道回调配置 | 创建告警渠道回调配置 | [查看](https://cloud.tencent.com/document/api/614/115231) |
+| DeleteAlarmNotice | 删除通知渠道组 | 删除腾讯云CLS（日志服务）中的通知渠道组 | [查看](https://cloud.tencent.com/document/api/614/56463) |
+| DeleteNoticeContent | 删除通知内容模板 | 删除通知内容配置默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/111715) |
+| DeleteWebCallback | 删除告警渠道回调配置 | 删除告警渠道回调配置 | [查看](https://cloud.tencent.com/document/api/614/115230) |
+| ModifyAlarmNotice | 修改通知渠道组 | 修改通知渠道组 | [查看](https://cloud.tencent.com/document/api/614/56458) |
+| ModifyNoticeContent | 修改通知内容模板 | 修改通知内容模板配置 | [查看](https://cloud.tencent.com/document/api/614/111713) |
+| ModifyWebCallback | 修改告警渠道回调配置 | 修改告警渠道回调配置 | [查看](https://cloud.tencent.com/document/api/614/115228) |
+| DescribeAlarmNotices | 获取通知渠道组列表 | 获取腾讯云日志服务（CLS）的通知渠道组列表 | [查看](https://cloud.tencent.com/document/api/614/56462) |
+| DescribeNoticeContents | 获取通知内容模板 |  | [查看](https://cloud.tencent.com/document/api/614/111714) |
+| DescribeWebCallbacks | 获取告警渠道回调配置列表 |  | [查看](https://cloud.tencent.com/document/api/614/115229) |
+| DescribeAlertRecordHistory | 获取告警历史 |  | [查看](https://cloud.tencent.com/document/api/614/90291) |
+| GetAlarmLog | 获取告警策略执行详情 | 获取告警策略执行详情默认接口请求频率限制：30次/秒 | [查看](https://cloud.tencent.com/document/api/614/56460) |
+| DescribeAlarmShields | 获取告警屏蔽配置规则 |  | [查看](https://cloud.tencent.com/document/api/614/103650) |
+
+## 数据加工相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DeleteDataTransform | 删除数据加工任务 | 删除数据加工任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/72183) |
+| CheckFunction | 语法校验接口 | 验证加工语句合法性 | [查看](https://cloud.tencent.com/document/api/614/101381) |
+| CreateDataTransform | 创建数据加工任务 | 创建数据加工任务 | [查看](https://cloud.tencent.com/document/api/614/72184) |
+| DescribeDataTransformInfo | 获取数据加工任务列表基本信息 | 获取数据加工任务列表基本信息默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/72182) |
+| ModifyDataTransform | 修改数据加工任务 | 修改数据加工任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/72181) |
+
+## 控制台定制相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateConsole | 创建DataSight控制台 | 创建DataSight控制台默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/129856) |
+| DeleteConsole | 删除DataSight控制台 | 删除DataSight控制台默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/129855) |
+| ModifyConsole | 编辑DataSight控制台 | 编辑DataSight控制台默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/129853) |
+| CreateMetricSubscribe | 创建指标订阅配置 |  | [查看](https://cloud.tencent.com/document/api/614/126723) |
+| DeleteMetricSubscribe | 删除指标订阅配置 |  | [查看](https://cloud.tencent.com/document/api/614/126722) |
+| DescribeMetricSubscribePreview | 指标订阅数据预览 | 创建指标订阅配置预览 | [查看](https://cloud.tencent.com/document/api/614/126720) |
+| ModifyMetricSubscribe | 修改指标订阅配置 | 更新指标采集任务 | [查看](https://cloud.tencent.com/document/api/614/126718) |
+| DescribeMetricCorrectDimension | 获取指标校准维度信息 |  | [查看](https://cloud.tencent.com/document/api/614/126721) |
+| DescribeMetricSubscribes | 获取指标订阅配置 |  | [查看](https://cloud.tencent.com/document/api/614/126719) |
+| DescribeConsoles | 查询DataSight控制台实例列表 | 查询DataSight控制台实例列表 | [查看](https://cloud.tencent.com/document/api/614/129854) |
+| CreateConsoleSharing | 创建免密分享 |  | [查看](https://cloud.tencent.com/document/api/614/109800) |
+| DeleteConsoleSharing | 删除免密分享 |  | [查看](https://cloud.tencent.com/document/api/614/109799) |
+| DescribeConsoleSharingList | 获取免密分享列表 |  | [查看](https://cloud.tencent.com/document/api/614/109798) |
+| ModifyConsoleSharing | 修改免密分享 |  | [查看](https://cloud.tencent.com/document/api/614/109797) |
+
+## Kafka协议消费相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CloseKafkaConsumer | 关闭Kafka协议消费 |  | [查看](https://cloud.tencent.com/document/api/614/72340) |
+| DescribeKafkaConsumerGroupDetail | 获取Kafka协议消费组详情 |  | [查看](https://cloud.tencent.com/document/api/614/123312) |
+| DescribeKafkaConsumerGroupList | 获取Kafka协议消费组列表 |  | [查看](https://cloud.tencent.com/document/api/614/123311) |
+| ModifyKafkaConsumer | 修改Kafka协议消费信息 |  | [查看](https://cloud.tencent.com/document/api/614/95720) |
+| ModifyKafkaConsumerGroupOffset | 修改Kafka协议消费组点位 |  | [查看](https://cloud.tencent.com/document/api/614/123310) |
+| OpenKafkaConsumer | 打开Kafka协议消费 |  | [查看](https://cloud.tencent.com/document/api/614/72339) |
+| DescribeKafkaConsumerPreview | kafka协议消费预览接口 | 预览日 | [查看](https://cloud.tencent.com/document/api/614/126751) |
+| DescribeKafkaConsumerTopics | 获取kafka协议消费主题信息列表 | 获取kafka协议消费主题信息列表默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/126750) |
+| DescribeKafkaConsumer | 获取Kafka协议消费信息 |  | [查看](https://cloud.tencent.com/document/api/614/95719) |
+
+## 投递CKafka任务相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateConsumer | 创建投递Ckafka任务 | 创建投递CKafka任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/66228) |
+| DeleteConsumer | 删除投递Ckafka任务 |  | [查看](https://cloud.tencent.com/document/api/614/66227) |
+| DescribeConsumerPreview | 投递kafka数据预览 | kafka投递数据预览默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/126737) |
+| DescribeConsumers | 获取投递到Ckafka的任务配置列表 |  | [查看](https://cloud.tencent.com/document/api/614/126736) |
+| ModifyConsumer | 修改投递Ckafka任务 | 修改投递Ckafka任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/66225) |
+| DescribeConsumer | 获取投递配置 | 获取投递配置 | [查看](https://cloud.tencent.com/document/api/614/66226) |
+
+## Kafka数据订阅相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DescribeKafkaRecharges | 获取Kafka数据订阅任务列表 | 获取Kafka数据订阅任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/94446) |
+| CreateKafkaRecharge | 创建Kafka数据订阅任务 | 创建Kafka数据订阅任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/94448) |
+| ModifyKafkaRecharge | 修改Kafka数据订阅任务 | 修改Kafka数据订阅任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/94445) |
+| DeleteKafkaRecharge | 删除Kafka数据订阅任务 | 删除Kafka数据订阅任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/94447) |
+| PreviewKafkaRecharge | Kafka数据订阅日志预览 | 预览Kafka数据订阅任务客户日志信息默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/94444) |
+| CheckRechargeKafkaServer | Kafka服务集群连通性校验 | 校验Kafka服务集群是否可以正常访问默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/94449) |
+
+## 投递COS任务相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateShipper | 新建投递到COS的任务 |  | [查看](https://cloud.tencent.com/document/api/614/58747) |
+| DeleteShipper | 删除投递COS任务 |  | [查看](https://cloud.tencent.com/document/api/614/58746) |
+| DescribeShipperTasks | 获取投递任务列表 | 获取投递任务列表 | [查看](https://cloud.tencent.com/document/api/614/58745) |
+| DescribeShippers | 获取投递到COS的任务配置信息 |  | [查看](https://cloud.tencent.com/document/api/614/58744) |
+| ModifyShipper | 修改投递COS任务 | 修改现有投递规则 | [查看](https://cloud.tencent.com/document/api/614/58743) |
+| RetryShipperTask | 重试失败的投递任务 |  | [查看](https://cloud.tencent.com/document/api/614/58742) |
+
+## 仪表盘相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DeleteDashboard | 删除仪表盘 | 删除仪表盘默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/127510) |
+| DescribeDashboards | 获取仪表盘 | 获取仪表盘默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/95636) |
+| CreateDashboard | 创建仪表盘 | 创建仪表盘默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/127511) |
+| ModifyDashboard | 修改仪表盘 | 修改仪表盘默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/127509) |
+
+## 投递SCF任务相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateDeliverCloudFunction | 创建投递SCF任务 | 创建投递SCF任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/101967) |
+
+## 定时SQL分析相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DeleteScheduledSql | 删除定时SQL分析任务 | 删除定时SQL分析任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/95520) |
+| DescribeScheduledSqlInfo | 获取定时SQL分析任务列表 | 获取腾讯云日志服务（CLS）的定时SQL分析任务列表 | [查看](https://cloud.tencent.com/document/api/614/95519) |
+| CreateScheduledSql | 创建定时SQL分析任务 | 创建定时SQL分析任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/95138) |
+| ModifyScheduledSql | 修改定时SQL分析任务 | 修改定时SQL分析任务 | [查看](https://cloud.tencent.com/document/api/614/95518) |
+
+## COS数据导入任务相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| SearchCosRechargeInfo | 预览cos导入信息 | 预览cos导入信息默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/97126) |
+| CreateCosRecharge | 创建cos导入任务 | 创建cos导入任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/88100) |
+| DeleteCosRecharge | 删除cos导入任务 | 删除cos导入任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/117835) |
+| ModifyCosRecharge | 修改cos导入任务 | 修改cos导入任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/88098) |
+| DescribeCosRecharges | 获取cos导入配置 | 获取cos导入配置默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/88099) |
+
+## RemoteWrite相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DescribeRemoteWriteTasks | 获取RemoteWrite投递任务列表页 |  | [查看](https://cloud.tencent.com/document/api/614/134201) |
+| DeleteRemoteWriteTask | 删除RemoteWrite任务 |  | [查看](https://cloud.tencent.com/document/api/614/134202) |
+| CreateRemoteWriteTask | 创建RemoteWrite任务 |  | [查看](https://cloud.tencent.com/document/api/614/134203) |
+| ModifyRemoteWriteTask | 修改RemoteWrite任务 |  | [查看](https://cloud.tencent.com/document/api/614/134200) |
+
+## 云产品接入相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DescribeCloudProductLogTasks | 查看云产品日志投递任务列表 |  | [查看](https://cloud.tencent.com/document/api/614/117419) |
+| CreateCloudProductLogCollection | 创建云产品日志投递 |  | [查看](https://cloud.tencent.com/document/api/614/117421) |
+| DeleteCloudProductLogCollection | 删除云产品日志投递 | 删除云产品日志投递任务 | [查看](https://cloud.tencent.com/document/api/614/117420) |
+| ModifyCloudProductLogCollection | 修改云产品日志投递 |  | [查看](https://cloud.tencent.com/document/api/614/117418) |
+
+## 统一消费相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CommitConsumerOffsets | 提交消费点位 |  | [查看](https://cloud.tencent.com/document/api/614/126716) |
+| CreateConsumerGroup | 创建消费组 |  | [查看](https://cloud.tencent.com/document/api/614/126715) |
+| DeleteConsumerGroup | 删除消费组 |  | [查看](https://cloud.tencent.com/document/api/614/126714) |
+| DescribeConsumerGroups | 获取消费组列表 |  | [查看](https://cloud.tencent.com/document/api/614/126713) |
+| DescribeConsumerOffsets | 获取消费组点位信息 | 获取消费组点位信息 | [查看](https://cloud.tencent.com/document/api/614/126712) |
+| ModifyConsumerGroup | 更新消费组信息 |  | [查看](https://cloud.tencent.com/document/api/614/126711) |
+| SendConsumerHeartbeat | 消费组心跳 |  | [查看](https://cloud.tencent.com/document/api/614/126710) |
+
+## AI相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| ChatCompletions | 对话 |  | [查看](https://cloud.tencent.com/document/api/614/130043) |
+
+## 投递DLC任务相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DescribeDlcDelivers | 获取DLC投递任务列表 |  | [查看](https://cloud.tencent.com/document/api/614/125884) |
+| CreateDlcDeliver | 创建DLC投递任务 | 创建DLC投递任务 | [查看](https://cloud.tencent.com/document/api/614/125886) |
+| DeleteDlcDeliver | 删除DLC投递任务 |  | [查看](https://cloud.tencent.com/document/api/614/125885) |
+| ModifyDlcDeliver | 修改DLC投递任务 |  | [查看](https://cloud.tencent.com/document/api/614/125883) |
+
+## es数据导入任务相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateEsRecharge | 创建es导入任务 |  | [查看](https://cloud.tencent.com/document/api/614/126743) |
+| DescribeEsRechargePreview | es导入预览 |  | [查看](https://cloud.tencent.com/document/api/614/126741) |
+| ModifyEsRecharge | 修改es导入任务 |  | [查看](https://cloud.tencent.com/document/api/614/126739) |
+| DeleteEsRecharge | 删除es导入配置 |  | [查看](https://cloud.tencent.com/document/api/614/126742) |
+| DescribeEsRecharges | 获取es导入配置 |  | [查看](https://cloud.tencent.com/document/api/614/126740) |
+
+## Splunk投递相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateSplunkDeliver | 创建Splunk投递任务 |  | [查看](https://cloud.tencent.com/document/api/614/126749) |
+| DeleteSplunkDeliver | 删除Splunk投递任务 |  | [查看](https://cloud.tencent.com/document/api/614/126748) |
+| DescribeSplunkDelivers | 获取Splunk投递任务列表 |  | [查看](https://cloud.tencent.com/document/api/614/126747) |
+| DescribeSplunkPreview | Splunk投递任务预览 |  | [查看](https://cloud.tencent.com/document/api/614/126746) |
+| ModifySplunkDeliver | 修改splunk任务投递信息 |  | [查看](https://cloud.tencent.com/document/api/614/126745) |
+
+## 资源图谱相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateResourceGraph | 创建资源图谱 |  | [查看](https://cloud.tencent.com/document/api/614/137648) |
+| DeleteResourceGraph | 删除资源图谱 |  | [查看](https://cloud.tencent.com/document/api/614/137647) |
+| DescribeResourceGraphDetail | 查询资源图谱详情 |  | [查看](https://cloud.tencent.com/document/api/614/137646) |
+| DescribeResourceGraphs | 查询资源图谱列表 |  | [查看](https://cloud.tencent.com/document/api/614/137644) |
+| ModifyResourceGraph | 编辑资源图谱 |  | [查看](https://cloud.tencent.com/document/api/614/137643) |
+| DescribeResourceGraphFailureDetail | 查询资源图谱失败详情 |  | [查看](https://cloud.tencent.com/document/api/614/137645) |
+| RetryResourceGraph | 重试资源图谱 |  | [查看](https://cloud.tencent.com/document/api/614/137642) |
+
+## 资源图谱-数据接入相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateResourceGraphProductIngestTask | 创建资源图谱的产品接入任务 |  | [查看](https://cloud.tencent.com/document/api/614/137662) |
+| DescribeResourceGraphProductIngestTaskDetail | 查询资源图谱的产品接入任务详情 | 查询腾讯云日志服务（CLS）中单个云产品接入任务的详情 | [查看](https://cloud.tencent.com/document/api/614/137659) |
+| DescribeResourceGraphProductIngestTaskList | 查询资源图谱的产品接入任务列表 |  | [查看](https://cloud.tencent.com/document/api/614/137658) |
+| ModifyResourceGraphProductIngestTask | 编辑资源图谱的产品接入任务 |  | [查看](https://cloud.tencent.com/document/api/614/137656) |
+| DeleteResourceGraphProductIngestTask | 删除资源图谱的产品接入任务 |  | [查看](https://cloud.tencent.com/document/api/614/137661) |
+| DescribeResourceGraphIngestTaskFailureDetail | 查询资源图谱接入任务失败详情 |  | [查看](https://cloud.tencent.com/document/api/614/137660) |
+| DescribeResourceGraphTkeClusterStatus | 查询资源图谱tke集群接入状态 | 查询TKE集群接入状态 | [查看](https://cloud.tencent.com/document/api/614/137657) |
+| RetryResourceGraphProductIngestTask | 重试资源图谱接入任务 |  | [查看](https://cloud.tencent.com/document/api/614/137655) |
+
+## 资源图谱-资源视图相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DescribeResourceGraphEntities | 查询实体列表 |  | [查看](https://cloud.tencent.com/document/api/614/137653) |
+| DescribeResourceGraphEntityDependency | 查询实体依赖拓扑 |  | [查看](https://cloud.tencent.com/document/api/614/137652) |
+| DescribeResourceGraphEntityDetail | 查询实体详情 |  | [查看](https://cloud.tencent.com/document/api/614/137651) |
+| ModifyResourceGraphEntityTopicsRelation | 修改资源图谱实体与日志主题关系 |  | [查看](https://cloud.tencent.com/document/api/614/137650) |
+
+## Agent可观测相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateAgentApplication | 创建Agent应用 | 创建Agent应用默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/134210) |
+| DeleteAgentApplication | 删除Agent应用 | 删除Agent应用默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/134209) |
+| ModifyAgentApplication | 修改Agent应用 | 修改Agent应用默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/134207) |
+| DescribeAgentApplications | 获取Agent应用列表 |  | [查看](https://cloud.tencent.com/document/api/614/134208) |
+
+## OpenClaw相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| OpenClawService | 创建OpenClaw服务 | 创建OpenClaw依赖的资源与索引默认接口请求频率限制：200次/秒 | [查看](https://cloud.tencent.com/document/api/614/129456) |
+
+## 跨账号投递相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateCLSDeliverTask | 新建CLS投递任务 |  | [查看](https://cloud.tencent.com/document/api/614/138200) |
+| DeleteCLSDeliverTask | 删除CLS投递任务 |  | [查看](https://cloud.tencent.com/document/api/614/138199) |
+| ModifyCLSDeliverTask | 修改CLS投递任务 |  | [查看](https://cloud.tencent.com/document/api/614/138197) |
+| DescribeCLSDeliverTasks | 获取CLS投递任务列表 |  | [查看](https://cloud.tencent.com/document/api/614/138198) |
+
+## 查询视图相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| CreateSearchView | 新建查询视图 |  | [查看](https://cloud.tencent.com/document/api/614/130943) |
+| DeleteSearchView | 删除查询视图 |  | [查看](https://cloud.tencent.com/document/api/614/130942) |
+| ModifySearchView | 修改查询视图 |  | [查看](https://cloud.tencent.com/document/api/614/130940) |
+| DescribeSearchViews | 获取查询视图列表 |  | [查看](https://cloud.tencent.com/document/api/614/130941) |
+
+## AWS数据导入相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| SearchS3RechargeInfo | 预览aws导入信息 | 预览AWS S3导入信息 | [查看](https://cloud.tencent.com/document/api/614/134212) |
+| CreateS3Recharge | 创建aws导入任务 | 创建aws导入任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/134216) |
+| ModifyS3Recharge | 修改aws导入任务 | 修改aws导入任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/134213) |
+| DeleteS3Recharge | 删除aws导入任务 | 删除aws导入任务默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/134215) |
+| DescribeS3Recharges | 获取aws导入配置 | 获取cos导入配置默认接口请求频率限制：20次/秒 | [查看](https://cloud.tencent.com/document/api/614/134214) |
+
+## 网络应用相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DescribeNetworkApplicationDetail | 获取网络应用详情 |  | [查看](https://cloud.tencent.com/document/api/614/129004) |
+| DescribeNetworkApplications | 获取网络应用列表 | 获取网络应用列表 | [查看](https://cloud.tencent.com/document/api/614/129003) |
+| CreateNetworkApplication | 创建网络应用 |  | [查看](https://cloud.tencent.com/document/api/614/129006) |
+| DeleteNetworkApplication | 删除网络应用 | 删除网络应用 | [查看](https://cloud.tencent.com/document/api/614/129005) |
+| ModifyNetworkApplication | 修改网络应用 |  | [查看](https://cloud.tencent.com/document/api/614/129002) |
+
+## 日志修改及删除相关接口
+
+| 接口 | 中文名 | 用途 | 链接 |
+| --- | --- | --- | --- |
+| DeleteLog | 删除日志 |  | [查看](https://cloud.tencent.com/document/api/614/135612) |
+| ModifyLog | 修改日志 |  | [查看](https://cloud.tencent.com/document/api/614/135611) |
+
+

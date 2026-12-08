@@ -1,0 +1,2320 @@
+# FILE: en/docs/00-start/architecture.md
+
+
+
+# Architecture overview
+
+This page turns the product architecture diagram into AI-readable structure:
+a Mermaid pipeline plus six capability matrices.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    subgraph I[Ingestion]
+        L1[LogListener]
+        L2[Open-source ecosystem]
+        L3[Cloud products]
+        L4[SDK/API]
+    end
+    subgraph S[Storage & index]
+        S1[Standard]
+        S2[Infrequent]
+        S3[Metric]
+    end
+    subgraph A[Analytics]
+        A1[CQL]
+        A2[SQL 300+ functions]
+        A3[Join analysis]
+        A4[PromQL]
+    end
+    subgraph E[Egress]
+        O1[COS / CKafka / SCF]
+        O2[Kafka protocol]
+        O3[Prometheus protocol]
+        O4[API/SDK]
+    end
+    subgraph V[Visualize & alert]
+        V1[DataSight]
+        V2[Grafana]
+        V3[Alert channels]
+    end
+    I --> S --> A --> E
+    A --> V
+    E --> O2
+```
+
+## Ingestion protocol matrix
+
+| Protocol / way | Fit | Note |
+| --- | --- | --- |
+| LogListener | Host/self-hosted K8s | Official collector |
+| Kafka protocol | Existing Kafka clients | Second-level write |
+| Prometheus protocol | Metrics | Prometheus ecosystem |
+| API/SDK | Any language | PutLogs/SearchLog |
+| Open-source ecosystem | beats, logstash, fluentd, log4j, logback, VictoriaMetrics, OpenTelemetry | Reuse collectors |
+| Syslog | Network devices | RFC3164/5424 |
+| Windows events | Windows hosts | Event log |
+| MySQL etc. | Database logs | On demand |
+
+## Cloud product entry points
+
+| Product | Log type |
+| --- | --- |
+| CVM | System/app logs |
+| TKE / EKS | Container logs |
+| SCF | Function logs |
+| CDN / CLB | Access logs |
+| COS | Operation audit |
+| Oceanus / TI-ONE | Compute/training logs |
+| Flow logs | Network flow logs |
+
+## Analytics boundaries
+
+| Capability | Note |
+| --- | --- |
+| CQL | Full-text/key-value, regex, range, boolean |
+| SQL | 300+ functions, aggregation, bucketing, JSON, regex |
+| Join analysis | Join MySQL/CSV external data |
+| PromQL | Time-series on metric topics |
+
+## Storage tiers and flow
+
+| Tier | Use |
+| --- | --- |
+| Standard | Hot data, realtime search |
+| Infrequent | Cold data, lower cost |
+| Metric | Scheduled SQL / metric topics |
+
+Hot-to-cold is lifecycle-controlled; scheduled SQL can write back to metric
+storage.
+
+## Alert channels
+
+WeCom Work, email, SMS, phone, WeChat, DingTalk, Feishu, custom callback.
+
+## Egress channels
+
+| Channel | Target |
+| --- | --- |
+| Delivery | COS, CKafka, SCF, DLC, Splunk |
+| Kafka protocol | Flink, Spark, ClickHouse, self-hosted Kafka |
+| Prometheus protocol | Grafana, VictoriaMetrics |
+| API/SDK | Custom consumers |
+
+> Product page: [https://cloud.tencent.com/product/cls](https://cloud.tencent.com/product/cls).
+
+
+
+
+# FILE: en/docs/00-start/capability-map.md
+
+
+
+# Capability map
+
+```mermaid
+flowchart LR
+    A[Ingest] --> B[Store]
+    B --> C[Search & SQL]
+    B --> D[Process]
+    C --> E[Visualize & Alert]
+    D --> B
+    D --> F[Deliver]
+    B --> F
+    E --> G[AI: MCP / Skill]
+    C --> G
+```
+
+## Capability matrix
+
+| Block | Includes | Status | Directory |
+| --- | --- | --- | --- |
+| Ingestion | LogListener, K8s/TKE, SDK, API, Appender, FluentBit, Logstash, Syslog, Kafka, Nginx, import | ga | `10-ingest/` |
+| Storage & index | Realtime/infrequent storage, full-text/key-value/delimiter/JSON indexes | ga | `20-search/` |
+| Search & analytics | CQL, SQL, aggregations | ga | `20-search/` |
+| Processing | Mask, extract, route, scheduled SQL | ga | `30-process/` |
+| Delivery | COS, CKafka, SCF, DLC, Splunk | ga | `40-deliver/` |
+| Visualize & alert | Dashboards, alarms, metrics, resource graph | ga | `50-observe/` |
+| AI | MCP Server, Skill, NL query | ga | `60-ai/` |
+
+`status`: `ga` generally available, `beta`, `unsupported`. See
+[产品优势](https://cloud.tencent.com/document/product/614/11265).
+
+
+
+
+# FILE: en/docs/00-start/competitors.md
+
+
+
+# Competitor positioning
+
+This page is a high-level positioning comparison for a 3-minute first pass, not a
+purchasing decision. Competitor capabilities and pricing change over time; always
+check the vendor's own site.
+
+## At a glance
+
+| Product | Positioning | Deployment | Search / analysis | Billing |
+| --- | --- | --- | --- | --- |
+| Tencent Cloud CLS | Integrated log service PaaS for cloud-native observability and AI | Managed | CQL search + SQL analysis | Pay-as-you-go |
+| Alibaba Cloud SLS | Alibaba Cloud log service | Managed | Query + SQL/SPL | Pay-as-you-go |
+| Volcano Engine TLS | Volcano Cloud log service | Managed | Search + SQL | Pay-as-you-go |
+| Datadog | Unified observability SaaS (logs/metrics/traces/LLM) | SaaS | Proprietary query | Per host / usage |
+| Splunk | Enterprise log search & analytics | Self-hosted / cloud | SPL | License / volume |
+| Elastic (ELK) | Open-source search & analytics stack | Self-hosted / cloud | KQL / ESQL / DSL | Self-managed cost / cloud |
+
+## Key differences
+
+- **CLS**: native Tencent Cloud integration, fully managed, and built-in MCP
+  Server / Skill / natural-language log querying (`docs/60-ai/`). Good fit when
+  you are already on Tencent Cloud and want logs available to AI.
+- **SLS / TLS**: same category as CLS; selection mostly comes down to cloud
+  vendor lock-in and existing ecosystem.
+- **Datadog**: strong unified logs + metrics + traces + LLM observability, but
+  pricier; good for multi-cloud teams with budget.
+- **Splunk**: strong SPL and mature security/IT-analytics ecosystem; good for
+  teams with existing SPL.
+- **Elastic**: Elasticsearch compatibility and self-hosting; good for existing
+  ES stacks that need data sovereignty.
+
+## Selection hints
+
+- Prefer CLS: already on Tencent Cloud, want managed operations, want a native AI
+  query entry point, want pay-as-you-go to start.
+- Look elsewhere: multi-cloud unified observability, existing SPL/ES ecosystem,
+  or specific compliance deployment requirements.
+
+For capability boundaries see `docs/00-start/capability-map.md` and the official
+site; this page does not enumerate feature lists.
+
+
+
+# FILE: en/docs/00-start/concepts.md
+
+
+
+# Core concepts
+
+## Relationships
+
+```mermaid
+erDiagram
+    LOGSET ||--o{ TOPIC : contains
+    TOPIC ||--o{ PARTITION : has
+    TOPIC ||--|| INDEX : indexed_by
+    INGEST_CONFIG ||--o{ TOPIC : writes_to
+    MACHINE_GROUP ||--o{ INGEST_CONFIG : bound_to
+    TOPIC ||--o{ DELIVERY_TASK : delivered_by
+    TOPIC ||--o{ ALARM_POLICY : monitored_by
+```
+
+## Glossary
+
+| Term | Definition | Required | Common confusion |
+| --- | --- | --- | --- |
+| Logset | Container of topics, one per region | Yes | Not "one app", just grouping |
+| Topic | Smallest unit for one kind of log | Yes | Keep log format consistent |
+| Partition | Physical shard, read/write concurrency limit | Auto | More partitions cost more |
+| Index | Decides which fields are searchable | Recommended | Unindexed fields can't be searched |
+| Machine group | Set of hosts bound by ingest config | For ingestion | One host can join many groups |
+| Ingest config | "From where, what, to which topic" | For ingestion | One config can bind many groups |
+| Delivery task | Periodically ships topic data out | For delivery | Async, has latency |
+| Alarm policy | Condition + period + notify channel | For alerting | Condition syntax differs from search |
+
+Rewritten for AI comprehension; see
+[基本概念](https://cloud.tencent.com/document/product/614/35675).
+
+
+
+
+# FILE: en/docs/00-start/pricing-model.md
+
+
+
+# Pricing model
+
+This page explains where money goes; it does not hard-code prices (they change by
+region and promotion — check the official page).
+
+## Billing dimensions
+
+| Dimension | Meaning | Saving direction |
+| --- | --- | --- |
+| Write traffic | Traffic from ingesting logs | Drop useless logs |
+| Storage | Actual disk size | Lifecycle + infrequent storage |
+| Index traffic/storage | Index usage | Index only necessary fields |
+| Read/write requests | Search/API calls | Narrow time range |
+| Partitions | Partition count | Avoid too many partitions |
+| Process/delivery | Processing and delivery usage | Enable on demand |
+
+## Three saving actions
+
+1. **Index only necessary fields** — full-text body is the most expensive; disable it for debug logs.
+2. **Lifecycle + infrequent storage** — hot data realtime, history to infrequent.
+3. **Filter at ingestion** — dropping logs at the source is cheaper than deleting later.
+
+See [计费概述](https://cloud.tencent.com/document/product/614/45801).
+
+
+
+
+# FILE: en/docs/00-start/quickstart-5min.md
+
+
+
+# 5-minute quickstart
+
+Goal: from zero to "one log shows up in search".
+
+## Console walkthrough
+
+1. Sign in and open CLS in the console.
+2. Choose a region `<Region>`, click "Log Topic" → "Create".
+3. Name the topic, keep the default logset, confirm.
+4. Open the topic → "Index Config", enable full-text index (optionally add key-value indexes for `status`, `ip`).
+5. Copy the topic ID `<TopicId>`.
+6. Write one test log via SDK/API (see `docs/10-ingest/sdk-upload.md`).
+7. Back in the topic, open "Search Analysis", time range "last 15 minutes".
+8. Enter `*`, search, see one log.
+
+## Done when
+
+- [ ] `*` returns >= 1 record.
+- [ ] A key-value filter like `status:200` filters correctly.
+
+## Troubleshooting
+
+See `docs/90-ops/troubleshooting.md`, "search returns nothing".
+
+See the official doc: [快速体验 CLS](https://cloud.tencent.com/document/product/614/64538).
+
+
+
+
+# FILE: en/docs/00-start/what-is-cls.md
+
+
+
+# What is CLS
+
+CLS (Cloud Log Service) is an integrated observability PaaS and AI-native cloud
+product. Centered on logs, it
+chains ingestion, storage, search & analytics, processing, delivery, and alerting
+into one pipeline.
+
+In one sentence: **collect scattered logs, store them, search them fast, deliver
+them as needed.**
+
+## The four things it handles
+
+| Stage | What it does | Directory |
+| --- | --- | --- |
+| Ingestion | Collect logs from hosts, containers, apps, message queues | `docs/10-ingest/` |
+| Storage | Realtime/infrequent storage, on-demand indexing | `docs/20-search/index-tuning.md` |
+| Search & analytics | CQL search + SQL aggregation | `docs/20-search/` |
+| Process/deliver/alert | Clean, forward, notify | `docs/30-process/`, `docs/40-deliver/`, `docs/50-observe/` |
+
+## What it does NOT do
+
+- **Not an APM**: it does not sample traces; logs can carry TraceID but there is no trace visualization.
+- **Not a BI tool**: SQL targets log aggregation, not a general data warehouse.
+- **Not a message queue**: the Kafka protocol is an ingestion channel, not a full broker.
+
+## Typical scenarios
+
+1. **Application troubleshooting**: centralized error logs, correlation by TraceID/RequestID.
+2. **Security audit**: operation logs, keyword alerting, compliant archival to COS.
+3. **Observability dashboard**: Nginx availability, latency, error rate.
+
+See the official doc: [产品概述](https://cloud.tencent.com/document/product/614/11254).
+
+
+
+
+# FILE: en/docs/10-ingest/api-upload.md
+
+
+
+# Upload logs via API
+
+Languages without an SDK can call the API directly. Signing is TC3-HMAC-SHA256.
+
+## Signing essentials
+
+1. POST, Content-Type `application/json`.
+2. Service `cls`, Action `UploadLog`, version `2020-10-16`.
+3. Sign with `<SecretId>/<SecretKey>`, timestamp in valid window.
+
+## curl example (placeholder)
+
+```bash
+curl -X POST https://cls.tencentcloudapi.com \
+  -H "X-TC-Action: UploadLog" \
+  -H "X-TC-Version: 2020-10-16" \
+  -H "Content-Type: application/json" \
+  -d '{"TopicId":"<TopicId>","LogGroupList":[...]}'
+```
+
+## Common error codes
+
+| Code | Meaning |
+| --- | --- |
+| `AuthFailure` | Bad signature/key |
+| `InvalidParameter` | Invalid parameter |
+| `ResourceNotFound.TopicNotExist` | Topic missing |
+| `LimitExceeded` | Quota exceeded |
+
+See [使用 API 上传日志](https://cloud.tencent.com/document/product/614/16873).
+
+
+
+
+# FILE: en/docs/10-ingest/appender.md
+
+
+
+# Java Appender zero-change
+
+Appenders send logs asynchronously without touching business code.
+
+## Logback (logback.xml)
+
+```xml
+<appender name="CLS" class="com.tencentcloudapi.cls.logback.ClsLogbackAppender">
+    <secretId><SecretId></secretId>
+    <secretKey><SecretKey></secretKey>
+    <region><Region></region>
+    <topicId><TopicId></topicId>
+    <totalSizeInBytes>104857600</totalSizeInBytes>
+</appender>
+<root level="INFO">
+    <appender-ref ref="CLS"/>
+</root>
+```
+
+## Common errors
+
+| Error | Cause |
+| --- | --- |
+| Auth failure | Wrong SecretId/Key |
+| Topic not found | Wrong topicId/region |
+| Send timeout | Network/batch params |
+
+> Runnable version in `examples/java/logback_appender`. See
+> [使用 Log4j Appender 上传日志](https://cloud.tencent.com/document/product/614/66244).
+
+
+
+
+# FILE: en/docs/10-ingest/cloud-products.md
+
+
+
+# Cloud product log ingestion
+
+Some cloud products ship logs to CLS with one click, no collector needed.
+
+## Examples
+
+| Product | Log type | Toggle |
+| --- | --- | --- |
+| CDN | Access logs | CDN console |
+| CLB | Access/health logs | CLB console |
+| COS | Operation audit | COS console |
+| WAF | Attack/access logs | WAF console |
+
+> Exact list per the official ingest overview:
+> [采集概述](https://cloud.tencent.com/document/product/614/33494).
+
+## Notes
+
+- One-click usually auto-creates topics; check naming and indexes.
+- Cloud product volume is large; disable unneeded index fields.
+
+
+
+
+# FILE: en/docs/10-ingest/data-import.md
+
+
+
+# Data import
+
+Import historical files from object storage or local files.
+
+## Options
+
+| Way | Fit | Note |
+| --- | --- | --- |
+| COS import | Large, archived | Reads from a bucket |
+| Local import | Small, one-off | Console/tool upload |
+
+## Requirements
+
+- Files follow the import spec (line-based / archives).
+- One-off for archive; periodic for incremental.
+
+See [数据导入](https://cloud.tencent.com/document/product/614/66675).
+
+
+
+
+# FILE: en/docs/10-ingest/decision-tree.md
+
+
+
+# Ingestion decision tree
+
+```mermaid
+flowchart TD
+    A[Where are logs] --> B{Runtime}
+    B -->|Host| C[LogListener]
+    B -->|Self-hosted K8s| D[CRD / Console]
+    B -->|TKE| E[TKE one-click]
+    B -->|Serverless/custom| F{SDK available?}
+    F -->|Yes| G[SDK upload]
+    F -->|No / existing collector| H[FluentBit/Logstash/Kafka]
+    A -->|Network devices| I[Syslog]
+    A -->|Historical files| J[Import]
+```
+
+## Comparison
+
+| Method | Fit | Component | Latency | Doc |
+| --- | --- | --- | --- | --- |
+| LogListener | Host/self-hosted K8s | Yes | seconds | `loglistener.md` |
+| CRD | Self-hosted K8s GitOps | LogListener | seconds | `kubernetes.md` |
+| TKE one-click | Managed K8s | No | seconds | `tke.md` |
+| SDK | In-app logging | Yes | realtime | `sdk-upload.md` |
+| API | No SDK | No | realtime | `api-upload.md` |
+| Appender | Java zero-change | Yes | realtime | `appender.md` |
+| FluentBit/Logstash | Existing collector | Yes | seconds | `fluentbit.md`/`logstash.md` |
+| Syslog | Network devices | No | seconds | `syslog.md` |
+| Kafka | Message channel | No | seconds | `kafka.md` |
+| Import | Historical files | No | minutes | `data-import.md` |
+
+See [采集概述](https://cloud.tencent.com/document/product/614/33494).
+
+
+
+
+# FILE: en/docs/10-ingest/fluentbit.md
+
+
+
+# FluentBit upload
+
+With an existing FluentBit pipeline, add one output plugin.
+
+## Config (field names per the official plugin)
+
+```ini
+[OUTPUT]
+    Name     cls          # official plugin name per docs
+    Match    *
+    # region / topic / secret fields: see the official output plugin params
+```
+
+## FluentBit vs LogListener
+
+| Dimension | FluentBit | LogListener |
+| --- | --- | --- |
+| Ecosystem | CNCF generic | CLS-specific |
+| Config | Generic syntax | CLS ingest config |
+| Choose | Existing unified layer | Pure CLS |
+
+## Buffering & retry
+
+- Enable disk buffering to avoid loss during outage.
+- Set a reasonable `Retry_Limit`.
+
+See [FluentBit 日志上传](https://cloud.tencent.com/document/product/614/95270).
+
+
+
+
+# FILE: en/docs/10-ingest/kafka.md
+
+
+
+# Kafka protocol upload
+
+CLS exposes a Kafka-protocol endpoint; apps can write with existing Kafka clients.
+
+## Mapping
+
+| Kafka concept | CLS concept |
+| --- | --- |
+| bootstrap server | CLS endpoint |
+| topic | Log topic |
+| key | Partition routing key |
+
+## Producer tips
+
+- `acks=1` balances reliability and throughput.
+- Enable batching and `compression.type=lz4`.
+- Even keys avoid partition hotspots.
+
+## Auth
+
+Use `<SecretId>/<SecretKey>` for SASL auth (per official support).
+
+> Examples: `examples/go/kafka_producer`, `examples/node/kafka_producer`.
+> See [使用 Kafka 协议上传日志](https://cloud.tencent.com/document/product/614/64157).
+
+
+
+
+# FILE: en/docs/10-ingest/kubernetes.md
+
+
+
+# Self-hosted K8s ingestion
+
+Two paths: console config (small scale) and CRD (GitOps, recommended for
+production).
+
+## Minimal CRD
+
+```yaml
+apiVersion: cls.cloud.tencent.com/v1
+kind: LogConfig
+metadata:
+  name: app-log
+spec:
+  topicId: "<TopicId>"
+  inputDetail:
+    type: container_stdout
+    containerStdout:
+      namespace: default
+      workloads:
+        - name: my-app
+          containers: ["*"]
+  extractRule:
+    logType: json_log
+    keys: ["level", "message"]
+```
+
+## Path mapping
+
+| Container path | Host path |
+| --- | --- |
+| stdout | Collected by runtime |
+| `/var/log/app.log` | volume-mapped path |
+
+## Resource
+
+DaemonSet runs one LogListener per node; set requests/limits in production.
+
+See [使用 CRD 配置自建 K8S 集群日志采集](https://cloud.tencent.com/document/product/614/61244).
+
+
+
+
+# FILE: en/docs/10-ingest/loglistener.md
+
+
+
+# LogListener install & config
+
+LogListener is the official CLS collector running on hosts/K8s nodes.
+
+## Install (Linux)
+
+Use the one-command installer shown in the console's "Install LogListener" page.
+The snippet below is structural only (not a real URL):
+
+```bash
+curl -fsSL https://<install-script-url> | sh
+```
+
+## Ingest config (JSON shape)
+
+```json
+{
+  "paths": ["/var/log/nginx/access.log"],
+  "log_type": "multiline_log",
+  "extract_rule": {
+    "first_line_regex": "^\\d{4}-\\d{2}-\\d{2}",
+    "keys": ["time", "level", "message"],
+    "delimiter": " "
+  }
+}
+```
+
+## Five common pitfalls
+
+| Pitfall | Note |
+| --- | --- |
+| Path glob | Cover rotated files `*.log.*` |
+| Encoding | Chinese logs need UTF-8 |
+| Timezone | Non-UTC timestamps need a zone |
+| inode rotation | Track `rename` rotation correctly |
+| Container paths | Map to host paths |
+
+See [LogListener 安装指南](https://cloud.tencent.com/document/product/614/122939).
+
+
+
+
+# FILE: en/docs/10-ingest/logstash.md
+
+
+
+# Logstash upload
+
+Add an output plugin at the end of the pipeline.
+
+## Config (field names per the official plugin)
+
+```conf
+output {
+  cls {
+    # region / topic / secret fields: see the official plugin params
+  }
+}
+```
+
+## Performance
+
+- Raise `workers` and batch size for throughput.
+- For heavy traffic, stage through Kafka to avoid backpressure.
+
+See [Logstash 日志上传](https://cloud.tencent.com/document/product/614/111986).
+
+
+
+
+# FILE: en/docs/10-ingest/nginx.md
+
+
+
+# Collect Nginx access logs
+
+## Log format
+
+```nginx
+log_format main '$remote_addr [$time_local] "$request" '
+                '$status $body_bytes_sent "$http_referer" '
+                '"$http_user_agent" $request_time $upstream_response_time';
+```
+
+## Field mapping
+
+| Field | Meaning | Suggested index |
+| --- | --- | --- |
+| `remote_addr` | Source IP | key-value |
+| `status` | Status code | key-value |
+| `request` | Request line | full-text |
+| `request_time` | Total time | key-value (numeric) |
+| `upstream_response_time` | Upstream time | key-value (numeric) |
+
+See [采集 Nginx 访问日志](https://cloud.tencent.com/document/product/614/37735).
+
+
+
+
+# FILE: en/docs/10-ingest/sdk-upload.md
+
+
+
+# Upload logs with SDK
+
+Write model: log → LogGroup (batch) → Topic → Partition (auto).
+
+## Python minimal example
+
+```python
+from tencentcloud.common import credential
+from tencentcloud.cls.v20201016 import cls_client, models
+
+cred = credential.Credential("<SecretId>", "<SecretKey>")
+client = cls_client.ClsClient(cred, "<Region>")
+
+req = models.UploadLogRequest()
+req.TopicId = "<TopicId>"
+req.LogGroupList = [
+    {
+        "Logs": [
+            {"Time": 1700000000, "Contents": [
+                {"Key": "level", "Value": "INFO"},
+                {"Key": "message", "Value": "hello"},
+            ]},
+        ],
+    }
+]
+print(client.UploadLog(req).to_json_string())
+```
+
+> Runnable version in `examples/python/put_logs`. See
+> [使用 SDK 上传日志](https://cloud.tencent.com/document/product/614/67157).
+
+## Performance
+
+- Batch writes; single-record writes are slow and costly.
+- Retry with exponential backoff.
+
+
+
+
+# FILE: en/docs/10-ingest/syslog.md
+
+
+
+# Collect Syslog
+
+Network devices and system logs often use Syslog. CLS accepts RFC3164 / RFC5424.
+
+## Choices
+
+| Dimension | Recommendation |
+| --- | --- |
+| Format | Prefer RFC5424 (better structure) |
+| Transport | TCP for reliability, UDP for throughput |
+| Port | Point devices to CLS receiver |
+
+## Notes
+
+- UDP does not guarantee order/delivery; use TCP for critical logs.
+- Calibrate device NTP for correct timestamps.
+
+See [采集 Syslog](https://cloud.tencent.com/document/product/614/81454).
+
+
+
+
+# FILE: en/docs/10-ingest/tke.md
+
+
+
+# TKE one-click ingestion
+
+TKE enables collection from the console without installing LogListener manually.
+
+## Steps
+
+1. TKE cluster → log collection (or CLS entry).
+2. Enable, choose or auto-create a topic.
+3. Choose source: stdout or container file path.
+4. Configure extract rule (JSON / delimiter / regex).
+5. Verify in CLS search.
+
+See [采集 TKE K8s 集群日志](https://cloud.tencent.com/document/product/614/101449).
+
+
+
+
+# FILE: en/docs/20-search/cql.md
+
+
+
+# CQL search syntax
+
+Query skeleton:
+
+```
+[search condition] | [SQL aggregation]
+```
+
+The part before `|` filters; the part after is optional SQL. This page covers the
+filter part.
+
+## Elements
+
+| Syntax | Meaning | Example |
+| --- | --- | --- |
+| `key:value` | Key-value match | `status:500` |
+| `"phrase"` | Phrase, not split | `"connection refused"` |
+| `*` / `?` | Wildcard 0+ / 1 | `app-serv*` |
+| `[a TO b]` | Closed range | `status:[400 TO 499]` |
+| `{a TO b}` | Open range | `latency:{1000 TO *}` |
+| `/regex/` | Regex | `ip:/10\.0\..*/` |
+| `AND` / `OR` / `NOT` | Boolean | `error AND NOT debug` |
+
+## Good examples
+
+```
+status:500
+status:[400 TO 499] AND uri:"/api/login"
+ip:/10\.0\.1\..*/ OR ip:/10\.0\.2\..*/
+level:ERROR AND NOT message:"heartbeat"
+```
+
+## Bad examples
+
+| Query | Why wrong |
+| --- | --- |
+| `status=500` | Use `:` not `=` |
+| `status:[400 - 499]` | Range uses `TO` |
+| `ip:10.0.*` | `.` is any char; escape or use regex |
+| `"status":"500"` | Don't quote the key |
+
+See [语法规则](https://cloud.tencent.com/document/product/614/47044).
+
+
+
+
+# FILE: en/docs/20-search/index-tuning.md
+
+
+
+# Index tuning
+
+Indexes cut both ways: more makes queries fast but expensive; fewer is cheap but
+may return nothing.
+
+## Decision table
+
+| Field | Suggestion | Why |
+| --- | --- | --- |
+| Log body | Full-text on demand | Most expensive; disable for debug |
+| `status`, `level` | Key-value | High-frequency exact filter |
+| `uri`, `ip` | Key-value | High-frequency grouping |
+| `user_id`, `trace_id` | Key-value | High-frequency exact match |
+| Large JSON body | Index only key subfields | Reduce index size |
+| Time | Default | Handled by `__TIMESTAMP__` |
+
+## Common mistakes
+
+- Full-text on everything → cost explosion.
+- Exact-match fields only full-text → empty or false hits.
+- Wrong field type: numeric stored as text breaks range queries.
+
+## Narrowing queries
+
+1. Limit time range, then key-value fields, then full-text.
+2. Avoid `*` full scans feeding high-cardinality `GROUP BY`.
+
+See [索引配置](https://cloud.tencent.com/document/product/614/50922).
+
+
+
+
+# FILE: en/docs/20-search/recipes.md
+
+
+
+# 50 query recipes
+
+Field names (`status`, `uri`, `latency`, `level`, `ip`, `user_id`, `message`)
+assume they are indexed; replace with your own.
+
+## Error rate & status codes
+
+1. All errors: `status:>=500`
+2. Status distribution: `* | SELECT status, count(*) AS c GROUP BY status ORDER BY c DESC`
+3. Errors per minute: `status:>=500 | SELECT histogram(__TIMESTAMP__, interval 1 minute) AS t, count(*) AS c GROUP BY t ORDER BY t`
+4. 5xx ratio: `* | SELECT round(count_if(status>=500)*1.0/count(*),4) AS err_rate`
+5. Top 404 endpoints: `status:404 | SELECT uri, count(*) AS c GROUP BY uri ORDER BY c DESC LIMIT 10`
+
+## Latency
+
+6. P99: `* | SELECT approx_percentile(latency, 0.99) AS p99`
+7. Slow endpoints: `* | SELECT uri, approx_percentile(latency,0.95) AS p95 GROUP BY uri ORDER BY p95 DESC LIMIT 10`
+8. Timeouts: `latency:>3000 | SELECT count(*) AS c`
+9. Latency buckets: `* | SELECT histogram(latency, interval 100) AS bucket, count(*) AS c GROUP BY bucket ORDER BY bucket`
+10. Avg by endpoint: `* | SELECT uri, avg(latency) AS avg_l GROUP BY uri ORDER BY avg_l DESC`
+
+## Top N & sources
+
+11. Top source IPs: `* | SELECT ip, count(*) AS c GROUP BY ip ORDER BY c DESC LIMIT 20`
+12. Top users: `* | SELECT user_id, count(*) AS c GROUP BY user_id ORDER BY c DESC LIMIT 20`
+13. Hot endpoints: `* | SELECT uri, count(*) AS c GROUP BY uri ORDER BY c DESC LIMIT 10`
+14. IP spike: `* | SELECT ip, count(*) AS c GROUP BY ip HAVING c > 1000 ORDER BY c DESC`
+
+## Nginx / gateway
+
+15. 2xx count: `status:[200 TO 299] | SELECT count(*) AS c`
+16. Non-200: `NOT status:200 | SELECT uri, status, count(*) AS c GROUP BY uri,status ORDER BY c DESC LIMIT 20`
+17. Slow upstream: `upstream_time:>1 | SELECT uri, upstream_time ORDER BY upstream_time DESC LIMIT 10`
+18. QPS: `* | SELECT histogram(__TIMESTAMP__, interval 1 second) AS t, count(*) AS qps GROUP BY t`
+
+## JSON fields
+
+19. JSON scalar: `* | SELECT json_extract_scalar(body, '$.uid') AS uid LIMIT 10`
+20. Group by JSON: `* | SELECT json_extract_scalar(body,'$.app') AS app, count(*) AS c GROUP BY app`
+21. Array length filter: `* | SELECT count(*) AS c WHERE json_array_length(body,'$.tags') > 2`
+
+## Anomalies & keywords
+
+22. Error clustering: `level:ERROR | SELECT message, count(*) AS c GROUP BY message ORDER BY c DESC LIMIT 20`
+23. Exceptions: `"Exception" OR "Panic" OR "Traceback"`
+24. Heartbeat filter: `NOT message:"heartbeat"`
+25. Keyword count: `* | SELECT count_if(message LIKE '%timeout%') AS timeouts`
+
+## Period-over-period
+
+26. Today vs yesterday: `* | SELECT count(*) AS c, date_format(__TIMESTAMP__,'%Y-%m-%d') AS d GROUP BY d ORDER BY d DESC LIMIT 2`
+27. Growth: fetch two window counts, compute difference downstream.
+
+## Security audit
+
+28. Login failures: `"login failed" | SELECT ip, count(*) AS c GROUP BY ip ORDER BY c DESC LIMIT 50`
+29. High-risk ops: `action:DELETE OR action:DROP OR action:rm`
+30. Permission changes: `action:"UpdateRole" OR action:"AttachPolicy"`
+
+## Cost & ops
+
+31. Write volume estimate: `* | SELECT count(*) AS c`
+32. Partition hotspots: `* | SELECT __SOURCE__, count(*) AS c GROUP BY __SOURCE__ ORDER BY c DESC`
+33. Empty topic: check time range first, then ingest config.
+
+These are skeletons; adapt field names. See
+[SQL 案例](https://cloud.tencent.com/document/product/614/103751).
+
+
+
+
+# FILE: en/docs/20-search/search-basics.md
+
+
+
+# Why search returns nothing
+
+90% of empty results come down to index and time range.
+
+## Four index types
+
+| Type | Use | Example |
+| --- | --- | --- |
+| Full-text | Tokenize whole log | `error` matches body |
+| Key-value | Exact match on a field | `status:500` |
+| Delimiter | Split by separator | `key1:val1` |
+| JSON | Parse JSON, nested fields | `user.id:1001` |
+
+## Search semantics
+
+- `*` matches 0+ chars; `?` matches one.
+- `""` is a phrase, not split.
+- Key-value search depends on field type: numeric uses range `[1 TO 100]`, text uses `value`.
+
+## Seven reasons for empty results
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Nothing | Time range excludes data | Widen window |
+| Partial | Partition lag | Wait 1–2 min |
+| Field not found | Field not indexed | Add key-value index |
+| Chinese not found | No full-text/tokenizer | Check full-text index |
+| Case mismatch | Case-sensitive index | Normalize or use key-value |
+| `status:500` empty | `status` not key-indexed | Add key-value index |
+| New field empty | Index config not updated | Update index |
+
+See [索引配置](https://cloud.tencent.com/document/product/614/50922).
+
+
+
+
+# FILE: en/docs/20-search/sql-functions.md
+
+
+
+# SQL function cheat sheet
+
+## Date/time
+
+| Function | Use | Example |
+| --- | --- | --- |
+| `histogram(field, interval N unit)` | Time buckets | `histogram(__TIMESTAMP__, interval 1 minute)` |
+| `date_format(ts, fmt)` | Format | `date_format(__TIMESTAMP__, '%Y-%m-%d')` |
+
+## String
+
+| Function | Use | Example |
+| --- | --- | --- |
+| `concat(a, b)` | Join | `concat('code=', code)` |
+| `lower(s)` / `upper(s)` | Case | `lower(uri)` |
+| `substr(s, i, n)` | Substring | `substr(uri, 1, 20)` |
+| `split(s, sep, idx)` | Split, take idx | `split(path, '/', 2)` |
+
+## JSON
+
+| Function | Use | Example |
+| --- | --- | --- |
+| `json_extract_scalar(j, '$.k')` | Scalar | `json_extract_scalar(body, '$.uid')` |
+| `json_array_length(j, '$.list')` | Array length | `json_array_length(body, '$.tags')` |
+
+## Aggregation
+
+| Function | Use | Example |
+| --- | --- | --- |
+| `count(*)` | Count | `count(*)` |
+| `count_if(cond)` | Conditional count | `count_if(status>=500)` |
+| `avg(x)` / `sum(x)` / `min(x)` / `max(x)` | Basic | `avg(latency)` |
+| `approx_percentile(x, p)` | Approx quantile | `approx_percentile(latency, 0.95)` |
+| `approx_distinct(x)` | Approx distinct | `approx_distinct(ip)` |
+
+See [SQL 函数](https://cloud.tencent.com/document/product/614/44063) for the full list.
+
+
+
+
+# FILE: en/docs/20-search/sql.md
+
+
+
+# SQL analytics
+
+The part after `|` is SQL, applied to the logs filtered before `|`.
+
+## Structure
+
+```sql
+* | SELECT count(*) AS total
+status:500 | SELECT count(*) AS errors GROUP BY uri ORDER BY errors DESC LIMIT 10
+```
+
+## Special fields
+
+| Field | Meaning |
+| --- | --- |
+| `__TIMESTAMP__` | Log timestamp |
+| `__SOURCE__` | Source info |
+
+## Common queries
+
+```sql
+* | SELECT count(*) AS total
+
+* | SELECT histogram(__TIMESTAMP__, interval 1 minute) AS t,
+          count_if(status>=500) / count(*) AS error_rate
+    GROUP BY t ORDER BY t
+
+* | SELECT approx_distinct(user_id) AS uv
+```
+
+## Trade-offs
+
+- `count_distinct` is exact but slow; `approx_distinct` is approximate but fast.
+- Large time range + high cardinality is slow; narrow the filter first.
+
+See [检索分析](https://cloud.tencent.com/document/product/614/44062).
+
+
+
+
+# FILE: en/docs/30-process/data-process.md
+
+
+
+# Data processing
+
+Data processing inserts a SQL step between ingestion and storage, writing cleaned
+data from a source topic to a target topic.
+
+## Model
+
+```mermaid
+flowchart LR
+    A[Source topic] --> B[Processing SQL] --> C[Target topic]
+```
+
+## Five templates
+
+| Scenario | Logic |
+| --- | --- |
+| Masking | Mask/drop phone, ID fields |
+| Extract | Flatten JSON fields |
+| Drop debug | `WHERE level != 'DEBUG'` |
+| Enrich | Add region/env tags |
+| Fan-out | `WHERE` route to multiple topics |
+
+See [数据处理](https://cloud.tencent.com/document/product/614/63923).
+
+
+
+
+# FILE: en/docs/30-process/scheduled-sql.md
+
+
+
+# Scheduled SQL
+
+Runs aggregation on a cron schedule; results can be written back, delivered, or
+notified.
+
+## Schedule
+
+Cron semantics (per console), e.g. hourly `0 * * * *`.
+
+## Sinks
+
+| Sink | Fit |
+| --- | --- |
+| Write back to topic | Re-search / alert |
+| Deliver | COS / CKafka |
+| Notify | Alert linkage |
+
+See [定时 SQL 分析](https://cloud.tencent.com/document/product/614/102533).
+
+
+
+
+# FILE: en/docs/40-deliver/ckafka.md
+
+
+
+# Deliver to CKafka
+
+For downstream realtime pipelines.
+
+## Notes
+
+- Topic mapping: one topic can deliver to one or more Kafka topics.
+- Consumer groups: independent groups per consumer.
+- Lag: compare consume speed vs deliver speed.
+
+See [投递到 CKafka](https://cloud.tencent.com/document/product/614/14034).
+
+
+
+
+# FILE: en/docs/40-deliver/consumption.md
+
+
+
+# Consume logs directly
+
+## Model
+
+- Consumer group: shared by consumers.
+- Cursor: records position.
+- Concurrency: per partition.
+
+## Direct consume vs deliver
+
+| Dimension | Direct consume | Deliver to CKafka |
+| --- | --- | --- |
+| Realtime | High | Slight latency |
+| Ops | Manage cursors | Reuse Kafka ecosystem |
+| Fit | Light consumption | Complex downstream |
+
+## Resume
+
+Save the cursor; resume from last position on recovery.
+
+See [投递与消费](https://cloud.tencent.com/document/product/614/14034).
+
+
+
+
+# FILE: en/docs/40-deliver/cos.md
+
+
+
+# Deliver to COS
+
+For archival, compliance, and offline analysis.
+
+## Fields
+
+- Target bucket and prefix.
+- Partition rule (time directories).
+- File format: CSV / Parquet.
+
+## Choose
+
+- Further analysis → Parquet.
+- Simple archive / human reading → CSV.
+
+See [投递到 COS](https://cloud.tencent.com/document/product/614/14034).
+
+
+
+
+# FILE: en/docs/40-deliver/delivery-matrix.md
+
+
+
+# Delivery matrix
+
+| Target | Fit | Latency | Compress | Pitfall |
+| --- | --- | --- | --- | --- |
+| COS | Archive, compliance | minutes | yes | File/partition rules |
+| CKafka | Realtime re-consume | seconds | optional | Consumer lag |
+| SCF | Function triggers | seconds | no | Idempotency |
+| DLC | Data lake | minutes | yes | Schema management |
+| Splunk/ES | Existing platform | varies | varies | Format conversion |
+
+Beyond delivery tasks, there are three egress channels:
+
+| Channel | Downstream examples | Fit |
+| --- | --- | --- |
+| Kafka protocol | Flink, Spark, ClickHouse, self-hosted Kafka | Realtime streaming |
+| Prometheus protocol | Grafana, VictoriaMetrics | Metric consumption |
+| API/SDK | Custom programs | Custom consumption |
+
+See [投递与消费](https://cloud.tencent.com/document/product/614/14034).
+
+
+
+
+# FILE: en/docs/40-deliver/scf.md
+
+
+
+# Deliver to SCF
+
+Logs trigger a function for realtime alerting and light processing.
+
+## Event shape (example)
+
+```json
+{
+  "cls": {
+    "topicId": "<TopicId>",
+    "logs": [{"time": 1700000000, "content": "..."}]
+  }
+}
+```
+
+## Idempotency
+
+SCF may retry; processing must be idempotent (dedupe by log unique ID/hash).
+
+See [投递到 SCF](https://cloud.tencent.com/document/product/614/14034).
+
+
+
+
+# FILE: en/docs/50-observe/alarm.md
+
+
+
+# Alarms
+
+Policy = target + condition + period + notify channel.
+
+## Five templates
+
+| Scenario | Condition example |
+| --- | --- |
+| Error spike | 5-min errors > threshold |
+| No data | No logs for 5 min |
+| P99 over limit | P99 > 3s |
+| Keyword hit | `panic`/`timeout` hit |
+| Delivery failure | Task keeps failing |
+
+## Notification channels
+
+WeCom Work, email, SMS, phone, WeChat, DingTalk, Feishu, custom callback (Webhook).
+
+## Suppression & mute
+
+- Set notify frequency to avoid storms.
+- Mute maintenance windows.
+
+See [监控告警](https://cloud.tencent.com/document/product/614/44223).
+
+
+
+
+# FILE: en/docs/50-observe/dashboard.md
+
+
+
+# Dashboards
+
+## Chart selection
+
+| Chart | Fit |
+| --- | --- |
+| Line | Time trends (QPS, errors) |
+| Bar | Category comparison (Top endpoints) |
+| Pie | Share (status distribution) |
+| Table | Detail list |
+| Number | Key metric |
+
+## Three copyable dashboards
+
+1. **Nginx availability**: QPS line + non-200 ratio + slow endpoints table.
+2. **App error rate**: error line + top error endpoints + keyword clustering.
+3. **Cost trend**: write volume + storage + partitions.
+
+See [仪表盘](https://cloud.tencent.com/document/product/614/74519).
+
+
+
+
+# FILE: en/docs/50-observe/metrics.md
+
+
+
+# Metric topics
+
+CLS supports metrics, compatible with Prometheus-style ingestion (per official
+support).
+
+## Boundaries
+
+- Metric and log topics coexist and can be analyzed together.
+- Metric topics serve time-series; log topics serve full-text/aggregation.
+
+## Combined use
+
+- Metrics for trend, logs for detail, correlated by time/labels.
+- Alerts on metrics (fast), drill into logs (complete).
+
+
+
+
+# FILE: en/docs/50-observe/resource-graph.md
+
+
+
+# Resource graph
+
+Graphs topics, ingest configs, machine groups, delivery tasks, alarm policies.
+
+## Node/edge model
+
+- Nodes: topic, ingest config, machine group, delivery task, alarm policy.
+- Edges: writes, binds, delivers, monitors.
+
+## Typical path
+
+```text
+Alarm fires → topic → ingest config → machine group → faulty host
+```
+
+See [资源图谱](https://cloud.tencent.com/document/product/614/138312).
+
+
+
+
+# FILE: en/docs/60-ai/agent-integration.md
+
+
+
+# Integrate your own agent
+
+## Three ways
+
+| Way | Fit | Notes |
+| --- | --- | --- |
+| MCP Server | Claude/Cursor | `60-ai/mcp-server.md` |
+| Skill | WorkBuddy etc. | `60-ai/skill.md` |
+| Custom agent + SDK | Full control | `examples/python/search_log` as the backend |
+
+## Context trimming
+
+Don't dump raw results into the model:
+
+1. Aggregate first, then detail: run SQL for Top N, fetch only Top N raw logs.
+2. Field projection: keep `timestamp/level/message/trace_id`.
+3. Truncate and sample: 500 chars per record, 20 records max.
+4. Output as table/JSON, not prose.
+
+## Reusable AGENTS snippet
+
+```markdown
+## CLS query rules
+1. Read docs/60-ai/nl2query.md first.
+2. Use credential placeholders; require confirmation for writes.
+3. Trim results before answering.
+```
+
+Feed this repo's `AGENTS.md` and `llms.txt` as retrieval corpus to give any agent
+CLS domain knowledge.
+
+
+
+
+# FILE: en/docs/60-ai/mcp-server.md
+
+
+
+# Query logs via MCP Server
+
+CLS ships an MCP Server so MCP-capable clients (Claude, Cursor, other agents) can
+run natural-language queries and topic queries directly.
+
+## Setup
+
+Add to your MCP client config (replace placeholders):
+
+```json
+{
+  "mcpServers": {
+    "cls": {
+      "command": "npx",
+      "args": ["-y", "@tencent-cloud/cls-mcp-server"],
+      "env": {
+        "TENCENTCLOUD_SECRET_ID": "<SecretId>",
+        "TENCENTCLOUD_SECRET_KEY": "<SecretKey>",
+        "TENCENTCLOUD_REGION": "<Region>"
+      }
+    }
+  }
+}
+```
+
+> Package name and args are illustrative; see
+> [通过 MCP Server/Dify Tool 查询日志](https://cloud.tencent.com/document/product/614/118699).
+
+## Tool list (example)
+
+| Tool | Input | Returns |
+| --- | --- | --- |
+| `list_topics` | none/region | Topic list |
+| `search_log` | topic, range, query | Log list |
+| `sql_query` | topic, range, SQL | Aggregated result |
+
+## Example dialogue
+
+```text
+User: which endpoint had the most 500s in the last hour?
+Agent: list_topics → pick topic → search_log(status>=500, group by uri)
+```
+
+## Least privilege
+
+- Use a read-only sub-account so the agent cannot delete resources.
+- Scope to specific topics.
+
+
+
+
+# FILE: en/docs/60-ai/nl2query.md
+
+
+
+# Natural language to query
+
+This is the highest-value page for AI: mapping "how users phrase it" to "which
+query to generate", plus the fields the query requires.
+
+## Mapping (40 entries, excerpt)
+
+| User says | Generated query | Required fields |
+| --- | --- | --- |
+| How many 500 errors recently? | `status:>=500 \| SELECT count(*)` | status |
+| Which endpoint errors most? | `status:>=500 \| SELECT uri, count(*) c GROUP BY uri ORDER BY c DESC LIMIT 10` | status, uri |
+| What is P99 latency? | `* \| SELECT approx_percentile(latency,0.99)` | latency |
+| Top 10 slow endpoints | `* \| SELECT uri, avg(latency) l GROUP BY uri ORDER BY l DESC LIMIT 10` | uri, latency |
+| Top 20 source IPs | `* \| SELECT ip, count(*) c GROUP BY ip ORDER BY c DESC LIMIT 20` | ip |
+| Errors per minute | `status:>=500 \| SELECT histogram(__TIMESTAMP__,interval 1 minute) t,count(*) c GROUP BY t` | status |
+| Most login failures by IP | `"login failed" \| SELECT ip,count(*) c GROUP BY ip ORDER BY c DESC LIMIT 50` | ip, full-text |
+| Today vs yesterday | Two-window `count(*)` comparison | — |
+| A user's activity | `user_id:<uid>` | user_id |
+| Timed-out requests | `latency:>3000` | latency |
+
+## Generation rules
+
+1. Exact match → key-value (`key:value`); body keyword → full-text.
+2. Count/distribution → `GROUP BY` + `ORDER BY ... DESC LIMIT`.
+3. Rate/percentile → `count_if` / `approx_percentile`.
+4. Missing required field → tell the user "index field X first".
+
+
+
+
+# FILE: en/docs/60-ai/skill.md
+
+
+
+# Use CLS via Skill
+
+The CLS expert skill supports natural-language search, root-cause analysis,
+resource management, and alert ops without signing into the console.
+
+## What it can do
+
+- Natural-language search and aggregation.
+- Root-cause analysis and anomaly location.
+- Topic/index/alarm resource management (writes require confirmation).
+
+## What it cannot do
+
+- It does not bypass CAM; writes still respect permissions.
+- Large scans need topic + time-range confirmation to avoid runaway cost.
+
+## MCP vs Skill
+
+| Dimension | MCP Server | Skill |
+| --- | --- | --- |
+| Form | Tool set | Packaged workflow |
+| Fit | Custom agents | Turnkey assistants |
+| Writes | Depends on tools | Usually confirmed |
+
+See [通过 Skill 使用 CLS](https://cloud.tencent.com/document/product/614/134711).
+
+
+
+
+# FILE: en/docs/90-ops/billing.md
+
+
+
+# Billing & cost attribution
+
+## Attribution
+
+- Tag topics (team/app/env).
+- Split by tag to find the biggest spenders.
+
+## Before/after
+
+| Action | Effect |
+| --- | --- |
+| Disable debug body index | Large index drop |
+| Move history to infrequent storage | Lower storage price |
+| Drop useless logs at source | Lower all costs |
+
+See [计费概述](https://cloud.tencent.com/document/product/614/45801).
+
+
+
+
+# FILE: en/docs/90-ops/error-codes.md
+
+
+
+# Error code quick reference
+
+CLS API errors are returned in the response body:
+
+```json
+{
+  "Response": {
+    "Error": {
+      "Code": "ResourceNotFound.TopicNotExist",
+      "Message": "The specified log topic does not exist."
+    },
+    "RequestId": "xxxx-xxxx-xxxx"
+  }
+}
+```
+
+Read `Error.Code` first, look it up below, then read `Message`. When opening a
+ticket, include the `RequestId`.
+
+## Common error codes
+
+These are Tencent Cloud API common codes and also apply to CLS:
+
+| Code | Meaning | Common cause | Fix |
+| --- | --- | --- | --- |
+| `AuthFailure.SignatureFailure` | Bad signature | Wrong SecretId/Key, clock skew | Check credentials, sync time |
+| `AuthFailure.SecretIdNotFound` | SecretId missing | Key deleted or mistyped | Regenerate the key |
+| `AuthFailure.SignatureExpire` | Signature expired | Large clock offset | Sync system time |
+| `InvalidParameter` | Invalid parameter | Wrong field name/type/value | Check SDK model or `schemas/` |
+| `InvalidParameterValue` | Invalid value | Out of range or bad format | Check the action's input docs |
+| `MissingParameter` | Missing required parameter | Required field omitted | Add the required field |
+| `ResourceNotFound.TopicNotExist` | Topic missing | Wrong or deleted TopicId | Verify with `DescribeTopics` |
+| `LimitExceeded` | Quota exceeded | Too many topics/partitions etc. | See `90-ops/quotas.md` |
+| `RequestLimitExceeded` | Rate limited | Requests too fast | Back off and retry |
+| `UnauthorizedOperation` | No permission | Insufficient CAM policy | See `90-ops/iam.md` |
+| `FailedOperation` | Operation failed | Dependency/state error | Read `Message` for the sub-code |
+| `InternalError` | Internal service error | Backend fault | Retry or open a ticket with `RequestId` |
+
+> Action-specific error codes live in each action's official doc page; this table
+> covers only the most common general codes and does not enumerate every sub-code.
+
+## Debugging loop
+
+1. Copy `Error.Code`, `Message`, and `RequestId`.
+2. For auth errors check credentials and clock; for parameter errors diff against
+   the SDK model or `schemas/`.
+3. For quota/permission errors see `docs/90-ops/quotas.md` and `docs/90-ops/iam.md`.
+4. If unresolved, open a ticket with the `RequestId`.
+
+See the official docs: [Upload logs over API](https://cloud.tencent.com/document/product/614/16873).
+
+
+
+# FILE: en/docs/90-ops/iam.md
+
+
+
+# Access control
+
+## CAM policy (example)
+
+```json
+{
+  "version": "2.0",
+  "statement": [{
+    "effect": "allow",
+    "action": ["cls:SearchLog", "cls:DescribeTopics"],
+    "resource": ["*"]
+  }]
+}
+```
+
+## Best practices
+
+- Separate read-only / write-only / admin roles.
+- Programs use sub-account + least-privilege keys.
+- Use temporary credentials for short-lived needs.
+
+See [权限管理](https://cloud.tencent.com/document/product/614/35564).
+
+
+
+
+# FILE: en/docs/90-ops/quotas.md
+
+
+
+# Quotas & limits
+
+| Item | Limit (example; check official) |
+| --- | --- |
+| Single log size | Capped; split if exceeded |
+| Write QPS | Per partition/topic |
+| Search concurrency | Limited |
+| Retention days | Configurable, capped |
+| Partitions | Auto-split ceiling |
+
+Exceeding usually returns `LimitExceeded`.
+
+> Exact values: [规格与限制](https://cloud.tencent.com/document/product/614/70341).
+
+
+
+
+# FILE: en/docs/90-ops/release-notes.md
+
+
+
+# Release notes
+
+Distills capability-level changes from the official announcements; does not
+reproduce them verbatim.
+
+> Latest: [动态与公告](https://cloud.tencent.com/document/product/614/140981).
+
+## Maintenance
+
+- New capability → update this page + `CHANGELOG.md`.
+- Price/region changes → link official, don't hard-code.
+
+
+
+
+# FILE: en/docs/90-ops/troubleshooting.md
+
+
+
+# Troubleshooting
+
+Four groups: ingest, search, delivery, alarm.
+
+## Nothing ingested
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| No logs | Wrong path/group | Check config and binding |
+| Logs not sent | Auth/network | Check keys and network |
+| Partial | Partition lag | Wait/retry |
+
+## Search returns nothing
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| No result | Time/index | `20-search/search-basics.md` |
+| Few results | Tokenizer/case | Check index type |
+
+## Delivery fails
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Task fails | No target permission | Check delivery auth |
+| Lag | Slow consume | Scale consumers |
+
+## Alarm silent
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Not fired | Condition/period | Check expression |
+| Fired, no notify | Channel | Check recipients |
+
+See [常见问题](https://cloud.tencent.com/document/product/614/39707).
+
+
+
+
+# FILE: en/docs/api-cheatsheet.md
+
+
+
+# API cheat sheet
+
+A quick reference, not a mirror of the full API docs.
+
+## High-frequency APIs
+
+| Action | Use | Key params | Common errors |
+| --- | --- | --- | --- |
+| `UploadLog` | Write logs | TopicId, LogGroupList | AuthFailure, LimitExceeded |
+| `SearchLog` | Search | TopicId, Query, From, To | InvalidParameter |
+| `CreateTopic` | Create topic | LogsetId, TopicName | LimitExceeded |
+| `ModifyIndex` | Edit index | TopicId, Rule | InvalidParameter |
+| `CreateAlarm` | Create alarm | Name, AlarmTargets, Condition | InvalidParameter |
+
+## Signing
+
+TC3-HMAC-SHA256, POST, service `cls`, version `2020-10-16`.
+
+## Full API
+
+The full 40 categories and 231 actions are in `docs/api-reference.md` (machine-
+readable index in `schemas/api-index.json`). Parameters and data structures are
+in the official API center (`/document/api/614`).
+
+
+
+
+# FILE: en/docs/api-data-structures.md
+
+
+
+# Core data structures
+
+Only the structures you need most when building requests or parsing responses.
+Field names match the `tencentcloud.cls.v20201016.models` SDK. Full fields and
+value ranges live in each action's official doc.
+
+## Write logs (UploadLog)
+
+```json
+{
+  "TopicId": "<TopicId>",
+  "LogGroupList": [
+    {
+      "Logs": [
+        {
+          "Time": 1700000000,
+          "Contents": [
+            {"Key": "level", "Value": "INFO"},
+            {"Key": "message", "Value": "hello"}
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+- `Logs[].Time`: epoch seconds.
+- `Contents[].Key` / `Value`: key-value pairs; a log may have many.
+
+## Search result (LogInfo)
+
+| Field | Meaning |
+| --- | --- |
+| `Time` | Log timestamp |
+| `TopicId` / `TopicName` | Topic id / name |
+| `Source` / `FileName` | Source and file name |
+| `RawLog` | Raw text (when not indexed) |
+| `LogJson` | Parsed log as JSON |
+| `HighLights` | Hit highlight fragments |
+
+## Topic (TopicInfo)
+
+Common fields: `TopicId`, `TopicName`, `LogsetId`, `PartitionCount`,
+`StorageType` (hot/cold), `Period` (retention days), `Status`, `Tags`.
+
+## List filter (Filter)
+
+```json
+{"Key": "logsetId", "Values": ["<LogsetId>"]}
+```
+
+`Key` is the field name and `Values` the allowed values; multiple filters are ANDed.
+
+## Index (RuleInfo)
+
+```json
+{
+  "TopicId": "<TopicId>",
+  "Rule": {
+    "FullText": {"CaseSensitive": false, "Tokenizer": "", "ContainZH": true},
+    "KeyValue": {
+      "CaseSensitive": false,
+      "KeyValues": [
+        {"Key": "status", "Value": {"Type": "long", "SqlFlag": true}}
+      ]
+    }
+  }
+}
+```
+
+- `FullText`: full-text index; `KeyValue.KeyValues[].Value.Type` is `text`,
+  `long`, or `double`.
+- `Rule` may also carry `Tag` and `DynamicIndex`; see `schemas/index.json`.
+
+## Alarm (AlarmTarget / MonitorTime)
+
+```json
+{
+  "AlarmTargets": [
+    {
+      "TopicId": "<TopicId>",
+      "Query": "status:>=500 | SELECT count(*) AS c",
+      "Number": 1,
+      "StartTimeOffset": -5,
+      "EndTimeOffset": 0,
+      "SyntaxRule": 1
+    }
+  ],
+  "MonitorTime": {"Type": "Period", "Time": 5}
+}
+```
+
+- `AlarmTarget.Number`: 1-based index of the query result used for comparison.
+- `MonitorTime.Type`: `Period`, `Fixed`, or `Cron`.
+
+For machine-readable contracts see `schemas/`; for the full action list see
+`docs/api-reference.md`.
+
+
+
+# FILE: en/docs/api-reference.md
+
+
+
+# API Reference
+
+Complete index of the CLS open API: 40 categories, 231 actions. This page is
+generated by `scripts/sync_api.py` from the official API center;
+`schemas/api-index.json` is the machine-readable version. Action purposes are
+sourced from the Chinese official docs.
+
+> Signing and invocation: `docs/api-cheatsheet.md`.
+
+## Topic management
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateTopic | 创建主题 | 创建日志或指标主题 | [docs](https://cloud.tencent.com/document/api/614/56456) |
+| ModifyTopic | 修改主题 | 修改日志或指标主题 | [docs](https://cloud.tencent.com/document/api/614/56453) |
+| DeleteTopic | 删除主题 | 删除日志或指标主题 | [docs](https://cloud.tencent.com/document/api/614/56455) |
+| DescribeTopics | 获取主题列表 | 获取日志或指标主题列表 | [docs](https://cloud.tencent.com/document/api/614/56454) |
+
+## Logset management
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateLogset | 创建日志集 | 创建日志集 | [docs](https://cloud.tencent.com/document/api/614/58626) |
+| DeleteLogset | 删除日志集 | 删除日志集 | [docs](https://cloud.tencent.com/document/api/614/58625) |
+| ModifyLogset | 修改日志集 | 修改日志集信息默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/58623) |
+| DescribeLogsets | 获取日志集列表 | 获取日志集信息列表 | [docs](https://cloud.tencent.com/document/api/614/58624) |
+
+## Index
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateIndex | 创建索引 | 创建索引默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/56445) |
+| DeleteIndex | 删除索引配置 | 删除日志主题的索引配置 | [docs](https://cloud.tencent.com/document/api/614/56444) |
+| ModifyIndex | 修改索引 | 修改腾讯云CLS日志主题的索引配置 | [docs](https://cloud.tencent.com/document/api/614/56442) |
+| DescribeIndex | 获取索引配置信息 | 获取索引配置信息默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/56443) |
+| CreateRebuildIndexTask | 创建重建索引任务 |  | [docs](https://cloud.tencent.com/document/api/614/127536) |
+| CancelRebuildIndexTask | 取消重建索引任务 |  | [docs](https://cloud.tencent.com/document/api/614/127537) |
+| EstimateRebuildIndexTask | 预估重建索引任务 |  | [docs](https://cloud.tencent.com/document/api/614/127534) |
+| DescribeRebuildIndexTasks | 获取重建索引任务列表 | 获取索引重建任务列表 | [docs](https://cloud.tencent.com/document/api/614/127535) |
+
+## Dashboard subscription
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateDashboardSubscribe | 创建仪表盘订阅 | 创建仪表盘订阅默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/105781) |
+| DeleteDashboardSubscribe | 删除仪表盘订阅 | 删除仪表盘订阅默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/105780) |
+| ModifyDashboardSubscribe | 修改仪表盘订阅 | 修改仪表盘订阅默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/105778) |
+| DescribeDashboardSubscribes | 获取仪表盘订阅列表 | 获取仪表盘订阅列表 | [docs](https://cloud.tencent.com/document/api/614/105779) |
+| SearchDashboardSubscribe | 预览仪表盘订阅 | 预览仪表盘订阅默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/105777) |
+
+## Topic partitions (deprecated)
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DescribePartitions | 获取分区列表 | 获取日志主题分区列表 | [docs](https://cloud.tencent.com/document/api/614/56470) |
+| SplitPartition | 分裂主题分区 |  | [docs](https://cloud.tencent.com/document/api/614/56468) |
+| MergePartition | 合并分区 |  | [docs](https://cloud.tencent.com/document/api/614/56469) |
+
+## Machine group
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateMachineGroup | 创建机器组 |  | [docs](https://cloud.tencent.com/document/api/614/56440) |
+| DeleteMachineGroup | 删除机器组 |  | [docs](https://cloud.tencent.com/document/api/614/56439) |
+| ModifyMachineGroup | 修改机器组 |  | [docs](https://cloud.tencent.com/document/api/614/56436) |
+| DescribeMachineGroups | 获取机器组列表 |  | [docs](https://cloud.tencent.com/document/api/614/56438) |
+| DescribeMachines | 获取机器状态 |  | [docs](https://cloud.tencent.com/document/api/614/56437) |
+| AddMachineGroupInfo | 添加机器组信息 | 增量添加机器组IP或标签信息 | [docs](https://cloud.tencent.com/document/api/614/82425) |
+| DeleteMachineGroupInfo | 删除机器组信息 | 删除机器组中的IP或标签信息 | [docs](https://cloud.tencent.com/document/api/614/82424) |
+
+## Agent collection
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DescribeAgentConfigs | 获取采集配置 |  | [docs](https://cloud.tencent.com/document/api/614/134205) |
+
+## Log collection config
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateConfig | 创建采集规则配置 |  | [docs](https://cloud.tencent.com/document/api/614/58620) |
+| DeleteConfig | 删除采集规则配置 |  | [docs](https://cloud.tencent.com/document/api/614/58619) |
+| ModifyConfig | 修改采集规则配置 | 修改采集规则配置 | [docs](https://cloud.tencent.com/document/api/614/58614) |
+| DescribeConfigs | 获取采集规则配置 |  | [docs](https://cloud.tencent.com/document/api/614/58616) |
+| ApplyConfigToMachineGroup | 应用采集配置到指定机器组 |  | [docs](https://cloud.tencent.com/document/api/614/58621) |
+| DeleteConfigFromMachineGroup | 删除应用到机器组的采集配置 |  | [docs](https://cloud.tencent.com/document/api/614/58618) |
+| DescribeConfigMachineGroups | 获取采集规则配置所绑定的机器组 |  | [docs](https://cloud.tencent.com/document/api/614/58617) |
+| DescribeMachineGroupConfigs | 获取机器组绑定的采集规则配置 |  | [docs](https://cloud.tencent.com/document/api/614/58615) |
+| DeleteConfigExtra | 删除特殊采集规则配置 | 删除自建K8S环境中的特殊采集规则配置 | [docs](https://cloud.tencent.com/document/api/614/71165) |
+| DescribeConfigExtras | 获取特殊采集配置 | 获取特殊采集配置 | [docs](https://cloud.tencent.com/document/api/614/71164) |
+| CreateConfigExtra | 创建特殊采集配置任务 | 创建特殊采集配置任务 | [docs](https://cloud.tencent.com/document/api/614/71166) |
+| ModifyConfigExtra | 修改特殊采集配置任务 | 修改特殊采集配置任务 | [docs](https://cloud.tencent.com/document/api/614/71163) |
+
+## Log
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| SearchLog | 检索分析日志 | 检索分析日志 | [docs](https://cloud.tencent.com/document/api/614/56447) |
+| DescribeLogHistogram | 获取日志数量直方图 | 构建日志数量直方图默认接口请求频率限制：10000次/秒 | [docs](https://cloud.tencent.com/document/api/614/71726) |
+| DescribeLogContext | 上下文检索 | 搜索日志上下文附近的内容 | [docs](https://cloud.tencent.com/document/api/614/56448) |
+| UploadLog | 上传日志 | 将日志数据写入指定日志主题 | [docs](https://cloud.tencent.com/document/api/614/59470) |
+| CreateExport | 创建日志下载任务 | 创建日志下载任务 | [docs](https://cloud.tencent.com/document/api/614/56451) |
+| DeleteExport | 删除日志下载任务 | 删除日志下载任务 | [docs](https://cloud.tencent.com/document/api/614/56450) |
+| DescribeExports | 获取日志下载任务列表 | 获取日志下载任务列表 | [docs](https://cloud.tencent.com/document/api/614/56449) |
+| GetMetricLabelValues | 获取指标标签列表 |  | [docs](https://cloud.tencent.com/document/api/614/126717) |
+
+## Metric collection config
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateHostMetricConfig | 创建主机指标采集配置 |  | [docs](https://cloud.tencent.com/document/api/614/126735) |
+| CreateMetricConfig | 创建指标采集配置 |  | [docs](https://cloud.tencent.com/document/api/614/126734) |
+| DeleteHostMetricConfig | 删除主机指标采集配置 |  | [docs](https://cloud.tencent.com/document/api/614/126733) |
+| ModifyHostMetricConfig | 修改主机指标采集配置 |  | [docs](https://cloud.tencent.com/document/api/614/126726) |
+| DeleteMetricConfig | 删除指标采集配置 |  | [docs](https://cloud.tencent.com/document/api/614/126732) |
+| ModifyMetricConfig | 修改指标采集配置 | 修改指标采集配置 | [docs](https://cloud.tencent.com/document/api/614/126725) |
+| DescribeClusterBaseMetricConfigs | 获取集群指标基础监控采集配置 | 获取指标订阅配置 | [docs](https://cloud.tencent.com/document/api/614/126731) |
+| DescribeClusterMetricConfigs | 获取集群指标采集配置 | 获取指标订阅配置 | [docs](https://cloud.tencent.com/document/api/614/126730) |
+| DescribeHostMetricConfigs | 获取主机指标采集配置列表 |  | [docs](https://cloud.tencent.com/document/api/614/126729) |
+| DescribeTopicBaseMetricConfigs | 获取指标基础监控采集配置 | 获取指标订阅配置 | [docs](https://cloud.tencent.com/document/api/614/126728) |
+| DescribeTopicMetricConfigs | 获取指标采集配置 | 获取指标订阅配置 | [docs](https://cloud.tencent.com/document/api/614/126727) |
+
+## Metric
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| QueryMetric | 指标查询（最新值查询） | 查询指定时刻指标的最新值 | [docs](https://cloud.tencent.com/document/api/614/98729) |
+| QueryRangeMetric | 指标查询（范围查询） |  | [docs](https://cloud.tencent.com/document/api/614/98728) |
+| DeleteRecordingRuleTask | 删除预聚合任务 |  | [docs](https://cloud.tencent.com/document/api/614/131369) |
+| DeleteRecordingRuleYamlTask | 删除YAML预聚合任务 | 删除YAML预聚合任务 | [docs](https://cloud.tencent.com/document/api/614/131368) |
+| DescribeRecordingRuleTask | 获取预聚合任务列表 | 获取预聚合任务列表默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/131367) |
+| DescribeRecordingRuleYamlTask | 获取YAML预聚合任务列表 | 获取yaml预聚合任务列表默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/131366) |
+| ModifyRecordingRuleTask | 修改预聚合任务 | 修改定时预聚合任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/131365) |
+| CreateRecordingRuleTask | 创建预聚合任务 |  | [docs](https://cloud.tencent.com/document/api/614/131371) |
+| CreateRecordingRuleYamlTask | 通过YAML批量创建预聚合任务 |  | [docs](https://cloud.tencent.com/document/api/614/131370) |
+| ModifyRecordingRuleYamlTask | 修改YAML创建预聚合任务 | 通过YAML文件修改指标预聚合任务 | [docs](https://cloud.tencent.com/document/api/614/131364) |
+
+## Service
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| OpenClsService | 开通日志服务 |  | [docs](https://cloud.tencent.com/document/api/614/132611) |
+| GetClsService | 查询日志服务是否开通 |  | [docs](https://cloud.tencent.com/document/api/614/132612) |
+
+## Alarm policy
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateAlarm | 创建告警策略 | 配置监控对象、触发条件、告警级别及通知渠道 | [docs](https://cloud.tencent.com/document/api/614/56466) |
+| ModifyAlarm | 修改告警策略 | 修改告警策略 | [docs](https://cloud.tencent.com/document/api/614/56459) |
+| DeleteAlarm | 删除告警策略 | 删除告警策略 | [docs](https://cloud.tencent.com/document/api/614/56464) |
+| DescribeAlarms | 获取告警策略列表 | 获取告警策略列表 | [docs](https://cloud.tencent.com/document/api/614/56461) |
+| CreateAlarmNotice | 创建通知渠道组 | 创建腾讯云日志服务（CLS）的通知渠道组 | [docs](https://cloud.tencent.com/document/api/614/56465) |
+| CreateAlarmShield | 创建告警屏蔽规则 | 创建告警屏蔽规则 | [docs](https://cloud.tencent.com/document/api/614/103652) |
+| DeleteAlarmShield | 删除告警屏蔽规则 | 删除告警屏蔽规则 | [docs](https://cloud.tencent.com/document/api/614/103651) |
+| ModifyAlarmShield | 修改告警屏蔽规则 | 修改告警屏蔽规则 | [docs](https://cloud.tencent.com/document/api/614/103649) |
+| CreateNoticeContent | 创建通知内容模板 | 创建通知内容 | [docs](https://cloud.tencent.com/document/api/614/111716) |
+| CreateWebCallback | 创建告警渠道回调配置 | 创建告警渠道回调配置 | [docs](https://cloud.tencent.com/document/api/614/115231) |
+| DeleteAlarmNotice | 删除通知渠道组 | 删除腾讯云CLS（日志服务）中的通知渠道组 | [docs](https://cloud.tencent.com/document/api/614/56463) |
+| DeleteNoticeContent | 删除通知内容模板 | 删除通知内容配置默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/111715) |
+| DeleteWebCallback | 删除告警渠道回调配置 | 删除告警渠道回调配置 | [docs](https://cloud.tencent.com/document/api/614/115230) |
+| ModifyAlarmNotice | 修改通知渠道组 | 修改通知渠道组 | [docs](https://cloud.tencent.com/document/api/614/56458) |
+| ModifyNoticeContent | 修改通知内容模板 | 修改通知内容模板配置 | [docs](https://cloud.tencent.com/document/api/614/111713) |
+| ModifyWebCallback | 修改告警渠道回调配置 | 修改告警渠道回调配置 | [docs](https://cloud.tencent.com/document/api/614/115228) |
+| DescribeAlarmNotices | 获取通知渠道组列表 | 获取腾讯云日志服务（CLS）的通知渠道组列表 | [docs](https://cloud.tencent.com/document/api/614/56462) |
+| DescribeNoticeContents | 获取通知内容模板 |  | [docs](https://cloud.tencent.com/document/api/614/111714) |
+| DescribeWebCallbacks | 获取告警渠道回调配置列表 |  | [docs](https://cloud.tencent.com/document/api/614/115229) |
+| DescribeAlertRecordHistory | 获取告警历史 |  | [docs](https://cloud.tencent.com/document/api/614/90291) |
+| GetAlarmLog | 获取告警策略执行详情 | 获取告警策略执行详情默认接口请求频率限制：30次/秒 | [docs](https://cloud.tencent.com/document/api/614/56460) |
+| DescribeAlarmShields | 获取告警屏蔽配置规则 |  | [docs](https://cloud.tencent.com/document/api/614/103650) |
+
+## Data processing
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DeleteDataTransform | 删除数据加工任务 | 删除数据加工任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/72183) |
+| CheckFunction | 语法校验接口 | 验证加工语句合法性 | [docs](https://cloud.tencent.com/document/api/614/101381) |
+| CreateDataTransform | 创建数据加工任务 | 创建数据加工任务 | [docs](https://cloud.tencent.com/document/api/614/72184) |
+| DescribeDataTransformInfo | 获取数据加工任务列表基本信息 | 获取数据加工任务列表基本信息默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/72182) |
+| ModifyDataTransform | 修改数据加工任务 | 修改数据加工任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/72181) |
+
+## Console customization
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateConsole | 创建DataSight控制台 | 创建DataSight控制台默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/129856) |
+| DeleteConsole | 删除DataSight控制台 | 删除DataSight控制台默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/129855) |
+| ModifyConsole | 编辑DataSight控制台 | 编辑DataSight控制台默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/129853) |
+| CreateMetricSubscribe | 创建指标订阅配置 |  | [docs](https://cloud.tencent.com/document/api/614/126723) |
+| DeleteMetricSubscribe | 删除指标订阅配置 |  | [docs](https://cloud.tencent.com/document/api/614/126722) |
+| DescribeMetricSubscribePreview | 指标订阅数据预览 | 创建指标订阅配置预览 | [docs](https://cloud.tencent.com/document/api/614/126720) |
+| ModifyMetricSubscribe | 修改指标订阅配置 | 更新指标采集任务 | [docs](https://cloud.tencent.com/document/api/614/126718) |
+| DescribeMetricCorrectDimension | 获取指标校准维度信息 |  | [docs](https://cloud.tencent.com/document/api/614/126721) |
+| DescribeMetricSubscribes | 获取指标订阅配置 |  | [docs](https://cloud.tencent.com/document/api/614/126719) |
+| DescribeConsoles | 查询DataSight控制台实例列表 | 查询DataSight控制台实例列表 | [docs](https://cloud.tencent.com/document/api/614/129854) |
+| CreateConsoleSharing | 创建免密分享 |  | [docs](https://cloud.tencent.com/document/api/614/109800) |
+| DeleteConsoleSharing | 删除免密分享 |  | [docs](https://cloud.tencent.com/document/api/614/109799) |
+| DescribeConsoleSharingList | 获取免密分享列表 |  | [docs](https://cloud.tencent.com/document/api/614/109798) |
+| ModifyConsoleSharing | 修改免密分享 |  | [docs](https://cloud.tencent.com/document/api/614/109797) |
+
+## Kafka protocol consumption
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CloseKafkaConsumer | 关闭Kafka协议消费 |  | [docs](https://cloud.tencent.com/document/api/614/72340) |
+| DescribeKafkaConsumerGroupDetail | 获取Kafka协议消费组详情 |  | [docs](https://cloud.tencent.com/document/api/614/123312) |
+| DescribeKafkaConsumerGroupList | 获取Kafka协议消费组列表 |  | [docs](https://cloud.tencent.com/document/api/614/123311) |
+| ModifyKafkaConsumer | 修改Kafka协议消费信息 |  | [docs](https://cloud.tencent.com/document/api/614/95720) |
+| ModifyKafkaConsumerGroupOffset | 修改Kafka协议消费组点位 |  | [docs](https://cloud.tencent.com/document/api/614/123310) |
+| OpenKafkaConsumer | 打开Kafka协议消费 |  | [docs](https://cloud.tencent.com/document/api/614/72339) |
+| DescribeKafkaConsumerPreview | kafka协议消费预览接口 | 预览日 | [docs](https://cloud.tencent.com/document/api/614/126751) |
+| DescribeKafkaConsumerTopics | 获取kafka协议消费主题信息列表 | 获取kafka协议消费主题信息列表默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/126750) |
+| DescribeKafkaConsumer | 获取Kafka协议消费信息 |  | [docs](https://cloud.tencent.com/document/api/614/95719) |
+
+## CKafka delivery task
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateConsumer | 创建投递Ckafka任务 | 创建投递CKafka任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/66228) |
+| DeleteConsumer | 删除投递Ckafka任务 |  | [docs](https://cloud.tencent.com/document/api/614/66227) |
+| DescribeConsumerPreview | 投递kafka数据预览 | kafka投递数据预览默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/126737) |
+| DescribeConsumers | 获取投递到Ckafka的任务配置列表 |  | [docs](https://cloud.tencent.com/document/api/614/126736) |
+| ModifyConsumer | 修改投递Ckafka任务 | 修改投递Ckafka任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/66225) |
+| DescribeConsumer | 获取投递配置 | 获取投递配置 | [docs](https://cloud.tencent.com/document/api/614/66226) |
+
+## Kafka data subscription
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DescribeKafkaRecharges | 获取Kafka数据订阅任务列表 | 获取Kafka数据订阅任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/94446) |
+| CreateKafkaRecharge | 创建Kafka数据订阅任务 | 创建Kafka数据订阅任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/94448) |
+| ModifyKafkaRecharge | 修改Kafka数据订阅任务 | 修改Kafka数据订阅任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/94445) |
+| DeleteKafkaRecharge | 删除Kafka数据订阅任务 | 删除Kafka数据订阅任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/94447) |
+| PreviewKafkaRecharge | Kafka数据订阅日志预览 | 预览Kafka数据订阅任务客户日志信息默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/94444) |
+| CheckRechargeKafkaServer | Kafka服务集群连通性校验 | 校验Kafka服务集群是否可以正常访问默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/94449) |
+
+## COS delivery task
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateShipper | 新建投递到COS的任务 |  | [docs](https://cloud.tencent.com/document/api/614/58747) |
+| DeleteShipper | 删除投递COS任务 |  | [docs](https://cloud.tencent.com/document/api/614/58746) |
+| DescribeShipperTasks | 获取投递任务列表 | 获取投递任务列表 | [docs](https://cloud.tencent.com/document/api/614/58745) |
+| DescribeShippers | 获取投递到COS的任务配置信息 |  | [docs](https://cloud.tencent.com/document/api/614/58744) |
+| ModifyShipper | 修改投递COS任务 | 修改现有投递规则 | [docs](https://cloud.tencent.com/document/api/614/58743) |
+| RetryShipperTask | 重试失败的投递任务 |  | [docs](https://cloud.tencent.com/document/api/614/58742) |
+
+## Dashboard
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DeleteDashboard | 删除仪表盘 | 删除仪表盘默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/127510) |
+| DescribeDashboards | 获取仪表盘 | 获取仪表盘默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/95636) |
+| CreateDashboard | 创建仪表盘 | 创建仪表盘默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/127511) |
+| ModifyDashboard | 修改仪表盘 | 修改仪表盘默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/127509) |
+
+## SCF delivery task
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateDeliverCloudFunction | 创建投递SCF任务 | 创建投递SCF任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/101967) |
+
+## Scheduled SQL analysis
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DeleteScheduledSql | 删除定时SQL分析任务 | 删除定时SQL分析任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/95520) |
+| DescribeScheduledSqlInfo | 获取定时SQL分析任务列表 | 获取腾讯云日志服务（CLS）的定时SQL分析任务列表 | [docs](https://cloud.tencent.com/document/api/614/95519) |
+| CreateScheduledSql | 创建定时SQL分析任务 | 创建定时SQL分析任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/95138) |
+| ModifyScheduledSql | 修改定时SQL分析任务 | 修改定时SQL分析任务 | [docs](https://cloud.tencent.com/document/api/614/95518) |
+
+## COS data import task
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| SearchCosRechargeInfo | 预览cos导入信息 | 预览cos导入信息默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/97126) |
+| CreateCosRecharge | 创建cos导入任务 | 创建cos导入任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/88100) |
+| DeleteCosRecharge | 删除cos导入任务 | 删除cos导入任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/117835) |
+| ModifyCosRecharge | 修改cos导入任务 | 修改cos导入任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/88098) |
+| DescribeCosRecharges | 获取cos导入配置 | 获取cos导入配置默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/88099) |
+
+## RemoteWrite
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DescribeRemoteWriteTasks | 获取RemoteWrite投递任务列表页 |  | [docs](https://cloud.tencent.com/document/api/614/134201) |
+| DeleteRemoteWriteTask | 删除RemoteWrite任务 |  | [docs](https://cloud.tencent.com/document/api/614/134202) |
+| CreateRemoteWriteTask | 创建RemoteWrite任务 |  | [docs](https://cloud.tencent.com/document/api/614/134203) |
+| ModifyRemoteWriteTask | 修改RemoteWrite任务 |  | [docs](https://cloud.tencent.com/document/api/614/134200) |
+
+## Cloud product ingestion
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DescribeCloudProductLogTasks | 查看云产品日志投递任务列表 |  | [docs](https://cloud.tencent.com/document/api/614/117419) |
+| CreateCloudProductLogCollection | 创建云产品日志投递 |  | [docs](https://cloud.tencent.com/document/api/614/117421) |
+| DeleteCloudProductLogCollection | 删除云产品日志投递 | 删除云产品日志投递任务 | [docs](https://cloud.tencent.com/document/api/614/117420) |
+| ModifyCloudProductLogCollection | 修改云产品日志投递 |  | [docs](https://cloud.tencent.com/document/api/614/117418) |
+
+## Unified consumption
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CommitConsumerOffsets | 提交消费点位 |  | [docs](https://cloud.tencent.com/document/api/614/126716) |
+| CreateConsumerGroup | 创建消费组 |  | [docs](https://cloud.tencent.com/document/api/614/126715) |
+| DeleteConsumerGroup | 删除消费组 |  | [docs](https://cloud.tencent.com/document/api/614/126714) |
+| DescribeConsumerGroups | 获取消费组列表 |  | [docs](https://cloud.tencent.com/document/api/614/126713) |
+| DescribeConsumerOffsets | 获取消费组点位信息 | 获取消费组点位信息 | [docs](https://cloud.tencent.com/document/api/614/126712) |
+| ModifyConsumerGroup | 更新消费组信息 |  | [docs](https://cloud.tencent.com/document/api/614/126711) |
+| SendConsumerHeartbeat | 消费组心跳 |  | [docs](https://cloud.tencent.com/document/api/614/126710) |
+
+## AI
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| ChatCompletions | 对话 |  | [docs](https://cloud.tencent.com/document/api/614/130043) |
+
+## DLC delivery task
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DescribeDlcDelivers | 获取DLC投递任务列表 |  | [docs](https://cloud.tencent.com/document/api/614/125884) |
+| CreateDlcDeliver | 创建DLC投递任务 | 创建DLC投递任务 | [docs](https://cloud.tencent.com/document/api/614/125886) |
+| DeleteDlcDeliver | 删除DLC投递任务 |  | [docs](https://cloud.tencent.com/document/api/614/125885) |
+| ModifyDlcDeliver | 修改DLC投递任务 |  | [docs](https://cloud.tencent.com/document/api/614/125883) |
+
+## Elasticsearch data import task
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateEsRecharge | 创建es导入任务 |  | [docs](https://cloud.tencent.com/document/api/614/126743) |
+| DescribeEsRechargePreview | es导入预览 |  | [docs](https://cloud.tencent.com/document/api/614/126741) |
+| ModifyEsRecharge | 修改es导入任务 |  | [docs](https://cloud.tencent.com/document/api/614/126739) |
+| DeleteEsRecharge | 删除es导入配置 |  | [docs](https://cloud.tencent.com/document/api/614/126742) |
+| DescribeEsRecharges | 获取es导入配置 |  | [docs](https://cloud.tencent.com/document/api/614/126740) |
+
+## Splunk delivery
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateSplunkDeliver | 创建Splunk投递任务 |  | [docs](https://cloud.tencent.com/document/api/614/126749) |
+| DeleteSplunkDeliver | 删除Splunk投递任务 |  | [docs](https://cloud.tencent.com/document/api/614/126748) |
+| DescribeSplunkDelivers | 获取Splunk投递任务列表 |  | [docs](https://cloud.tencent.com/document/api/614/126747) |
+| DescribeSplunkPreview | Splunk投递任务预览 |  | [docs](https://cloud.tencent.com/document/api/614/126746) |
+| ModifySplunkDeliver | 修改splunk任务投递信息 |  | [docs](https://cloud.tencent.com/document/api/614/126745) |
+
+## Resource graph
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateResourceGraph | 创建资源图谱 |  | [docs](https://cloud.tencent.com/document/api/614/137648) |
+| DeleteResourceGraph | 删除资源图谱 |  | [docs](https://cloud.tencent.com/document/api/614/137647) |
+| DescribeResourceGraphDetail | 查询资源图谱详情 |  | [docs](https://cloud.tencent.com/document/api/614/137646) |
+| DescribeResourceGraphs | 查询资源图谱列表 |  | [docs](https://cloud.tencent.com/document/api/614/137644) |
+| ModifyResourceGraph | 编辑资源图谱 |  | [docs](https://cloud.tencent.com/document/api/614/137643) |
+| DescribeResourceGraphFailureDetail | 查询资源图谱失败详情 |  | [docs](https://cloud.tencent.com/document/api/614/137645) |
+| RetryResourceGraph | 重试资源图谱 |  | [docs](https://cloud.tencent.com/document/api/614/137642) |
+
+## Resource graph - data ingestion
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateResourceGraphProductIngestTask | 创建资源图谱的产品接入任务 |  | [docs](https://cloud.tencent.com/document/api/614/137662) |
+| DescribeResourceGraphProductIngestTaskDetail | 查询资源图谱的产品接入任务详情 | 查询腾讯云日志服务（CLS）中单个云产品接入任务的详情 | [docs](https://cloud.tencent.com/document/api/614/137659) |
+| DescribeResourceGraphProductIngestTaskList | 查询资源图谱的产品接入任务列表 |  | [docs](https://cloud.tencent.com/document/api/614/137658) |
+| ModifyResourceGraphProductIngestTask | 编辑资源图谱的产品接入任务 |  | [docs](https://cloud.tencent.com/document/api/614/137656) |
+| DeleteResourceGraphProductIngestTask | 删除资源图谱的产品接入任务 |  | [docs](https://cloud.tencent.com/document/api/614/137661) |
+| DescribeResourceGraphIngestTaskFailureDetail | 查询资源图谱接入任务失败详情 |  | [docs](https://cloud.tencent.com/document/api/614/137660) |
+| DescribeResourceGraphTkeClusterStatus | 查询资源图谱tke集群接入状态 | 查询TKE集群接入状态 | [docs](https://cloud.tencent.com/document/api/614/137657) |
+| RetryResourceGraphProductIngestTask | 重试资源图谱接入任务 |  | [docs](https://cloud.tencent.com/document/api/614/137655) |
+
+## Resource graph - resource view
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DescribeResourceGraphEntities | 查询实体列表 |  | [docs](https://cloud.tencent.com/document/api/614/137653) |
+| DescribeResourceGraphEntityDependency | 查询实体依赖拓扑 |  | [docs](https://cloud.tencent.com/document/api/614/137652) |
+| DescribeResourceGraphEntityDetail | 查询实体详情 |  | [docs](https://cloud.tencent.com/document/api/614/137651) |
+| ModifyResourceGraphEntityTopicsRelation | 修改资源图谱实体与日志主题关系 |  | [docs](https://cloud.tencent.com/document/api/614/137650) |
+
+## Agent observability
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateAgentApplication | 创建Agent应用 | 创建Agent应用默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/134210) |
+| DeleteAgentApplication | 删除Agent应用 | 删除Agent应用默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/134209) |
+| ModifyAgentApplication | 修改Agent应用 | 修改Agent应用默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/134207) |
+| DescribeAgentApplications | 获取Agent应用列表 |  | [docs](https://cloud.tencent.com/document/api/614/134208) |
+
+## OpenClaw
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| OpenClawService | 创建OpenClaw服务 | 创建OpenClaw依赖的资源与索引默认接口请求频率限制：200次/秒 | [docs](https://cloud.tencent.com/document/api/614/129456) |
+
+## Cross-account delivery
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateCLSDeliverTask | 新建CLS投递任务 |  | [docs](https://cloud.tencent.com/document/api/614/138200) |
+| DeleteCLSDeliverTask | 删除CLS投递任务 |  | [docs](https://cloud.tencent.com/document/api/614/138199) |
+| ModifyCLSDeliverTask | 修改CLS投递任务 |  | [docs](https://cloud.tencent.com/document/api/614/138197) |
+| DescribeCLSDeliverTasks | 获取CLS投递任务列表 |  | [docs](https://cloud.tencent.com/document/api/614/138198) |
+
+## Query view
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| CreateSearchView | 新建查询视图 |  | [docs](https://cloud.tencent.com/document/api/614/130943) |
+| DeleteSearchView | 删除查询视图 |  | [docs](https://cloud.tencent.com/document/api/614/130942) |
+| ModifySearchView | 修改查询视图 |  | [docs](https://cloud.tencent.com/document/api/614/130940) |
+| DescribeSearchViews | 获取查询视图列表 |  | [docs](https://cloud.tencent.com/document/api/614/130941) |
+
+## AWS data import
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| SearchS3RechargeInfo | 预览aws导入信息 | 预览AWS S3导入信息 | [docs](https://cloud.tencent.com/document/api/614/134212) |
+| CreateS3Recharge | 创建aws导入任务 | 创建aws导入任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/134216) |
+| ModifyS3Recharge | 修改aws导入任务 | 修改aws导入任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/134213) |
+| DeleteS3Recharge | 删除aws导入任务 | 删除aws导入任务默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/134215) |
+| DescribeS3Recharges | 获取aws导入配置 | 获取cos导入配置默认接口请求频率限制：20次/秒 | [docs](https://cloud.tencent.com/document/api/614/134214) |
+
+## Network application
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DescribeNetworkApplicationDetail | 获取网络应用详情 |  | [docs](https://cloud.tencent.com/document/api/614/129004) |
+| DescribeNetworkApplications | 获取网络应用列表 | 获取网络应用列表 | [docs](https://cloud.tencent.com/document/api/614/129003) |
+| CreateNetworkApplication | 创建网络应用 |  | [docs](https://cloud.tencent.com/document/api/614/129006) |
+| DeleteNetworkApplication | 删除网络应用 | 删除网络应用 | [docs](https://cloud.tencent.com/document/api/614/129005) |
+| ModifyNetworkApplication | 修改网络应用 |  | [docs](https://cloud.tencent.com/document/api/614/129002) |
+
+## Log modification & deletion
+
+| Action | Name | Purpose | Link |
+| --- | --- | --- | --- |
+| DeleteLog | 删除日志 |  | [docs](https://cloud.tencent.com/document/api/614/135612) |
+| ModifyLog | 修改日志 |  | [docs](https://cloud.tencent.com/document/api/614/135611) |
+
+
