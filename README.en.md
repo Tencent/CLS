@@ -67,7 +67,7 @@ llms.txt       Chinese AI index (llms.en.txt for English)
 
 The official site is authoritative and complete; this repo is the AI interface
 layer: readable in one pass, runnable, and self-checking. Every doc links back
-via its front-matter `official:` field. See `BUILD-PLAN.md`.
+via its front-matter `official:` field.
 
 ## License
 
