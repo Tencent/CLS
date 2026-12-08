@@ -18,6 +18,7 @@ import gzip
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -73,8 +74,15 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (CLS repo sync)"}
 
 def fetch(url: str) -> str:
     req = urllib.request.Request(url, headers={**HEADERS, "Accept-Encoding": "gzip"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = resp.read()
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = resp.read()
+    except urllib.error.HTTPError as exc:
+        if exc.code == 567:
+            raise RuntimeError(
+                f"{url} 被腾讯边界风控拦截(HTTP 567)，请在可信网络/内网环境重跑。"
+            ) from exc
+        raise
     if data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
     return data.decode("utf-8", "ignore")
