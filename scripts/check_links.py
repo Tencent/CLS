@@ -42,7 +42,7 @@ def probe(url: str) -> tuple[str, int | str]:
             return url, resp.status
     except urllib.error.HTTPError as exc:
         return url, exc.code
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # pylint: disable=broad-except
         return url, str(exc)
 
 

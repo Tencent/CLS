@@ -28,4 +28,6 @@
 
 - 每个示例四件套：`README.md`、`.env.example`、`Makefile`、源码。
 - 凭证一律占位符：`<SecretId>` `<SecretKey>` `<Region>` `<LogsetId>` `<TopicId>`。
+- `python/common.py` 只抽取 `topic_crud` / `alarm_crud` 共用的 SDK 连接与请求样板，
+  两个示例的请求参数与 CRUD 流程仍各自完整写在 `main.py` 中。
 - 一键回归所有 dry-run：`python3 scripts/run_examples.py`。

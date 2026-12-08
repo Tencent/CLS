@@ -2,7 +2,6 @@
 """Validate front-matter for every docs/*.md and en/docs/*.md file."""
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
 
@@ -50,4 +49,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-

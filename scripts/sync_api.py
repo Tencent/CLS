@@ -139,7 +139,7 @@ def enrich(group: dict) -> dict:
             title, purpose = extract_info(fetch(ACTION_URL.format(doc=action["doc"])))
             action["name"] = title
             action["purpose"] = purpose
-        except Exception:  # noqa: BLE001
+        except Exception:  # pylint: disable=broad-except
             action["name"] = ""
             action["purpose"] = ""
     return group
@@ -249,4 +249,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-

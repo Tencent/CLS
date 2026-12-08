@@ -11,16 +11,14 @@ import json
 import os
 import sys
 
+from common import call, env, make_client
+
 try:
     from dotenv import load_dotenv
 
     load_dotenv()
 except ImportError:
     pass
-
-
-def env(name: str, default: str) -> str:
-    return os.environ.get(name, default)
 
 
 def build_requests() -> dict[str, dict]:
@@ -46,27 +44,6 @@ def build_requests() -> dict[str, dict]:
             "TopicId": env("CLS_TOPIC_ID", "<TopicId>"),
         },
     }
-
-
-def make_client():
-    from tencentcloud.common import credential
-    from tencentcloud.cls.v20201016 import cls_client
-
-    cred = credential.Credential(
-        os.environ["TENCENTCLOUD_SECRET_ID"],
-        os.environ["TENCENTCLOUD_SECRET_KEY"],
-    )
-    return cls_client.ClsClient(cred, os.environ["TENCENTCLOUD_REGION"])
-
-
-def call(action: str, payload: dict) -> dict:
-    from tencentcloud.cls.v20201016 import models
-
-    client = make_client()
-    req = getattr(models, f"{action}Request")()
-    req.from_json_string(json.dumps(payload))
-    resp = getattr(client, action)(req)
-    return json.loads(resp.to_json_string())
 
 
 def run_all() -> int:
