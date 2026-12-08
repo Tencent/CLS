@@ -60,7 +60,7 @@ def check_links(links: dict[str, str]) -> tuple[list[str], int, int]:
     drifts: list[str] = []
     unverifiable = 0
     ok = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         for url, status in pool.map(probe, links.keys()):
             kind = classify(status)
             if kind == "ok":

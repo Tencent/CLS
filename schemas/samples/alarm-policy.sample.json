@@ -1,11 +1,20 @@
 {
   "Name": "error-spike",
   "AlarmTargets": [
-    { "TopicId": "<TopicId>", "Query": "status:>=500 | SELECT count(*) AS c" }
+    {
+      "TopicId": "<TopicId>",
+      "Query": "status:>=500 | SELECT count(*) AS c",
+      "Number": 1,
+      "StartTimeOffset": -5,
+      "EndTimeOffset": 0,
+      "SyntaxRule": 1
+    }
   ],
+  "MonitorTime": { "Type": "Period", "Time": 5 },
   "Condition": "$1.c > 100",
   "TriggerCount": 1,
   "AlarmPeriod": 5,
-  "NoticeReceivers": ["<UIN>"]
+  "AlarmLevel": 2,
+  "AlarmNoticeIds": ["<NoticeGroupId>"],
+  "Status": true
 }
-

@@ -3,11 +3,12 @@
   "$id": "https://example.invalid/cls/alarm-policy.json",
   "title": "CLS Alarm Policy",
   "type": "object",
-  "required": ["Name", "AlarmTargets", "Condition", "TriggerCount", "AlarmPeriod", "NoticeReceivers"],
+  "required": ["Name", "AlarmTargets", "MonitorTime", "Condition", "TriggerCount", "AlarmPeriod"],
   "properties": {
-    "Name": { "type": "string" },
+    "Name": { "type": "string", "maxLength": 255 },
     "AlarmTargets": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "required": ["TopicId", "Query"],
@@ -15,15 +16,32 @@
           "TopicId": { "type": "string" },
           "Query": { "type": "string", "description": "CQL/SQL expression, e.g. status:>=500 | SELECT count(*) AS c" },
           "Number": { "type": "integer", "description": "Index of the value compared" },
-          "StartTimeOffset": { "type": "integer" },
-          "EndTimeOffset": { "type": "integer" }
+          "StartTimeOffset": { "type": "integer", "maximum": 0 },
+          "EndTimeOffset": { "type": "integer", "maximum": 0 },
+          "LogsetId": { "type": "string" },
+          "SyntaxRule": { "type": "integer", "enum": [0, 1] }
         }
       }
     },
+    "MonitorTime": {
+      "type": "object",
+      "required": ["Type"],
+      "properties": {
+        "Type": { "type": "string", "enum": ["Period", "Fixed", "Cron"] },
+        "Time": { "type": "integer", "minimum": 1, "maximum": 1440 },
+        "CronExpression": { "type": "string" }
+      }
+    },
     "Condition": { "type": "string", "description": "e.g. $1.c > 100" },
+    "AlarmLevel": { "type": "integer", "enum": [0, 1, 2] },
     "TriggerCount": { "type": "integer", "minimum": 1 },
-    "AlarmPeriod": { "type": "integer", "minimum": 1 },
-    "NoticeReceivers": { "type": "array", "items": { "type": "string" } }
+    "AlarmPeriod": { "type": "integer", "minimum": 0 },
+    "AlarmNoticeIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Notice channel group IDs; required for actual notifications"
+    },
+    "Status": { "type": "boolean" },
+    "MessageTemplate": { "type": "string" }
   }
 }
-

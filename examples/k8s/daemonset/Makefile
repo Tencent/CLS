@@ -1,8 +1,11 @@
-.PHONY: dry-run clean
+.PHONY: dry-run run clean
 
 dry-run:
-	@kubectl apply --dry-run=client -f daemonset.yaml -f configmap.yaml
+	@python3 -c 'import sys,yaml; [yaml.safe_load(open(f)) for f in sys.argv[1:]]; print("YAML OK:", " ".join(sys.argv[1:]))' daemonset.yaml configmap.yaml
+
+run:
+	@kubectl apply -f daemonset.yaml -f configmap.yaml
 
 clean:
-	@true
+	@kubectl delete -f daemonset.yaml -f configmap.yaml --ignore-not-found
 

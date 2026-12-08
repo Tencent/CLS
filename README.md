@@ -33,6 +33,8 @@ CLS（Cloud Log Service，日志服务）是一体化可观测 PaaS、AI 云原�
 所有示例默认 **dry-run**，不写真实凭证、不碰真实资源；填好 `.env` 后
 `make run` 才真正调用。
 
+17 个示例的全量索引见 [`examples/README.md`](examples/README.md)。
+
 > **API 参考会自动同步**：`docs/api-reference.md` 与 `schemas/api-index.json`
 > 由 `scripts/sync_api.py` 从官方 API 中心生成；研发更新官网后，运行
 > `python3 scripts/sync_api.py --descriptions` 重新生成即可，无需手改。

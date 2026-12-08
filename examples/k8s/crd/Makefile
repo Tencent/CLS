@@ -1,8 +1,11 @@
-.PHONY: dry-run clean
+.PHONY: dry-run run clean
 
 dry-run:
-	@kubectl apply --dry-run=client -f logconfig.yaml -f machinegroup.yaml
+	@python3 -c 'import sys,yaml; [yaml.safe_load(open(f)) for f in sys.argv[1:]]; print("YAML OK:", " ".join(sys.argv[1:]))' logconfig.yaml
+
+run:
+	@kubectl apply -f logconfig.yaml
 
 clean:
-	@true
+	@kubectl delete -f logconfig.yaml --ignore-not-found
 

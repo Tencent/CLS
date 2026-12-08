@@ -294,8 +294,8 @@ CLS/
 | `node/fluentbit_alternative` | 替代方案 | 轻量采集器最小实现 | 打印发送的 payload |
 | `java/logback_appender` | 零改造 | logback.xml 全文 + 一个 Spring Boot demo | `mvn test` 断言 appender 初始化成功 |
 | `java/log4j2_appender` | 零改造 | log4j2.xml 全文 | 同上 |
-| `k8s/crd` | GitOps | CRD 全套 YAML（LogConfig / MachineGroup） | `kubectl apply --dry-run=client` |
-| `k8s/daemonset` | 自建 | DaemonSet + ConfigMap 全量 | 同上 |
+| `k8s/crd` | GitOps | `LogConfig` CRD 最小 YAML | 离线 YAML 校验；`make run` 才 apply |
+| `k8s/daemonset` | 自建 | DaemonSet + ConfigMap 全量 | 离线 YAML 校验；`make run` 才 apply |
 | `docker/compose-nginx-fluentbit` | 全链路 | compose 起 nginx + fluentbit，日志进 CLS | `docker compose up` 后本地先写文件，凭证可选 |
 | `docker/compose-loglistener` | 全链路 | LogListener 容器化采集 | 同上 |
 

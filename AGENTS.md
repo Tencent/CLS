@@ -37,6 +37,7 @@
 ```bash
 python3 scripts/build_llms.py      # 生成 llms.txt / llms-full.txt
 python3 scripts/validate_frontmatter.py
-python3 scripts/check_links.py
+python3 scripts/check_links.py     # 正文内联链接（跳过代码块）
+python3 scripts/verify_official.py # official: + api-index.json 漂移检测
 ```
 
