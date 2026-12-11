@@ -59,18 +59,10 @@ scripts/       校验、生成索引、官网漂移检测
 llms.txt       中文 AI 索引（llms.en.txt 为英文索引）
 ```
 
-## 与官网文档平台的关系
-
-官网文档平台负责「完整、权威、合规」，本仓库负责「能被 AI 一次性读懂、能立刻
-跑起来、能自查对不对」。每篇文档的 front-matter `official:` 字段回链官网原文，
-正文为改写，关键结论保留原文出处。
-
 ## 许可
 
 - 文档（`docs/`、`*.md`）：[CC BY 4.0](LICENSE-docs)
 - 代码（`examples/`、`scripts/`、`schemas/`）：[Apache-2.0](LICENSE)
 
 ---
-
-对外镜像建议命名为 `tencentcloud-cls`。
 

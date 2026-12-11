@@ -63,18 +63,10 @@ scripts/       Validation, index generation, official-doc drift detection
 llms.txt       Chinese AI index (llms.en.txt for English)
 ```
 
-## Relationship to the official doc site
-
-The official site is authoritative and complete; this repo is the AI interface
-layer: readable in one pass, runnable, and self-checking. Every doc links back
-via its front-matter `official:` field.
-
 ## License
 
 - Docs (`docs/`, `*.md`): [CC BY 4.0](LICENSE-docs)
 - Code (`examples/`, `scripts/`, `schemas/`): [Apache-2.0](LICENSE)
 
 ---
-
-Suggested public mirror name: `tencentcloud-cls`.
 
